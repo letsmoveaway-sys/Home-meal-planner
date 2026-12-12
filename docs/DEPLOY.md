@@ -4,12 +4,12 @@ The app is a plain static site: GitHub Pages serves the files exactly as they ar
 
 ## 1. Turn on GitHub Pages (once)
 
-1. On GitHub, open the repo **letsmoveaway-sys/home-meal-planner**.
+1. On GitHub, open the repo **letsmoveaway-sys/Home-meal-planner**.
 2. Go to **Settings › Pages** (left sidebar, under "Code and automation").
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 4. Set **Branch** to **main** and the folder to **/ (root)**, then tap **Save**.
 5. Wait a minute or two, then refresh the page. It shows **Your site is live at**
-   `https://letsmoveaway-sys.github.io/home-meal-planner/`.
+   `https://letsmoveaway-sys.github.io/Home-meal-planner/`.
 
 The repo must be public for free GitHub Pages.
 

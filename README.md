@@ -2,7 +2,7 @@
 
 Plan a week of dinners for the household under a weekly budget, then get a shopping list for your UK supermarket that you can send straight to iPhone Reminders.
 
-**Live app:** https://letsmoveaway-sys.github.io/home-meal-planner/ (once GitHub Pages is on, see [docs/DEPLOY.md](docs/DEPLOY.md))
+**Live app:** https://letsmoveaway-sys.github.io/Home-meal-planner/ (once GitHub Pages is on, see [docs/DEPLOY.md](docs/DEPLOY.md))
 
 ## What it does
 
