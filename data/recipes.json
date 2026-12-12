@@ -1,0 +1,862 @@
+{
+ "version": 1,
+ "recipes": [
+  {
+   "id": "spag-bol",
+   "name": "Spaghetti bolognese",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "dairy-free"
+   ],
+   "kcal": 620,
+   "protein": 36,
+   "ingredients": [
+    {
+     "id": "beef-mince",
+     "qty": 500
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "carrot",
+     "qty": 150
+    },
+    {
+     "id": "chopped-tomatoes",
+     "qty": 800
+    },
+    {
+     "id": "spaghetti",
+     "qty": 400
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 30
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the chopped onion and grated carrot in the oil for 5 minutes, add the garlic.",
+    "Add the mince and brown it, breaking it up.",
+    "Stir in the tomato puree, tomatoes, herbs and crumbled stock cube. Simmer for 20 minutes.",
+    "Cook the spaghetti, drain and serve with the sauce."
+   ]
+  },
+  {
+   "id": "chicken-traybake",
+   "name": "Chicken, pepper and potato traybake",
+   "servings": 4,
+   "minutes": 50,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 560,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 600
+    },
+    {
+     "id": "potato",
+     "qty": 800
+    },
+    {
+     "id": "pepper",
+     "qty": 2
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    },
+    {
+     "id": "paprika",
+     "qty": 4
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (180C fan).",
+    "Cut the potatoes into chunks, the peppers and onion into wedges.",
+    "Toss everything with the oil, paprika, crushed garlic, salt and pepper in a large tray.",
+    "Roast for 40 to 45 minutes, turning halfway, until the chicken is cooked through."
+   ]
+  },
+  {
+   "id": "lentil-dhal",
+   "name": "Red lentil and spinach dhal",
+   "servings": 4,
+   "minutes": 35,
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "pescatarian",
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 520,
+   "protein": 21,
+   "ingredients": [
+    {
+     "id": "red-lentils",
+     "qty": 300
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "chopped-tomatoes",
+     "qty": 400
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "spinach",
+     "qty": 120
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "curry-powder",
+     "qty": 8
+    },
+    {
+     "id": "cumin",
+     "qty": 3
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the onion in the oil until soft, add the garlic, curry powder and cumin for a minute.",
+    "Add the rinsed lentils, tomatoes, coconut milk and 400ml water. Simmer for 20 minutes, stirring.",
+    "Meanwhile cook the rice.",
+    "Stir the spinach into the dhal until wilted and serve with the rice."
+   ]
+  },
+  {
+   "id": "chilli",
+   "name": "Chilli con carne",
+   "servings": 4,
+   "minutes": 45,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 640,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "beef-mince",
+     "qty": 500
+    },
+    {
+     "id": "kidney-beans",
+     "qty": 800
+    },
+    {
+     "id": "chopped-tomatoes",
+     "qty": 400
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 5
+    },
+    {
+     "id": "cumin",
+     "qty": 3
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 30
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the onion and chopped pepper in the oil for 5 minutes.",
+    "Add the mince and brown it, then the chilli powder, cumin and tomato puree.",
+    "Add the tomatoes, drained beans and crumbled stock cube with 150ml water. Simmer for 25 minutes.",
+    "Serve with the rice."
+   ]
+  },
+  {
+   "id": "sausage-mash",
+   "name": "Sausage and mash with peas and gravy",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "gluten-free"
+   ],
+   "kcal": 720,
+   "protein": 28,
+   "ingredients": [
+    {
+     "id": "pork-sausages",
+     "qty": 8
+    },
+    {
+     "id": "potato",
+     "qty": 1000
+    },
+    {
+     "id": "peas",
+     "qty": 300
+    },
+    {
+     "id": "butter",
+     "qty": 30
+    },
+    {
+     "id": "milk",
+     "qty": 100
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "gravy",
+     "qty": 40
+    }
+   ],
+   "method": [
+    "Grill or oven-bake the sausages for 20 to 25 minutes.",
+    "Boil the peeled potatoes for 15 to 20 minutes, drain and mash with the butter and milk.",
+    "Soften the sliced onion in a pan, then make up the gravy and add it to the onions.",
+    "Cook the peas and serve everything together."
+   ]
+  },
+  {
+   "id": "fajitas",
+   "name": "Chicken fajitas",
+   "servings": 4,
+   "minutes": 30,
+   "tags": [],
+   "kcal": 590,
+   "protein": 40,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 500
+    },
+    {
+     "id": "pepper",
+     "qty": 3
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "wraps",
+     "qty": 8
+    },
+    {
+     "id": "cheddar",
+     "qty": 100
+    },
+    {
+     "id": "yoghurt",
+     "qty": 150
+    },
+    {
+     "id": "paprika",
+     "qty": 4
+    },
+    {
+     "id": "cumin",
+     "qty": 3
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Slice the chicken, peppers and onion into strips.",
+    "Fry the chicken in the oil until browned, add the veg, paprika and cumin and cook until tender.",
+    "Warm the wraps and serve with grated cheese and yoghurt."
+   ]
+  },
+  {
+   "id": "tuna-pasta-bake",
+   "name": "Tuna and pea pasta bake",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "pescatarian"
+   ],
+   "kcal": 680,
+   "protein": 40,
+   "ingredients": [
+    {
+     "id": "pasta",
+     "qty": 400
+    },
+    {
+     "id": "tuna",
+     "qty": 2
+    },
+    {
+     "id": "peas",
+     "qty": 200
+    },
+    {
+     "id": "cheddar",
+     "qty": 120
+    },
+    {
+     "id": "milk",
+     "qty": 500
+    },
+    {
+     "id": "butter",
+     "qty": 30
+    },
+    {
+     "id": "flour",
+     "qty": 30
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (180C fan). Cook the pasta for 2 minutes less than the pack says, adding the peas at the end.",
+    "Melt the butter, stir in the flour, then whisk in the milk until thick. Stir in most of the cheese.",
+    "Mix the pasta, peas, drained tuna and sauce in a dish, top with the rest of the cheese.",
+    "Bake for 20 minutes until golden."
+   ]
+  },
+  {
+   "id": "chickpea-curry",
+   "name": "Chickpea and spinach curry",
+   "servings": 4,
+   "minutes": 30,
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "pescatarian",
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 560,
+   "protein": 17,
+   "ingredients": [
+    {
+     "id": "chickpeas",
+     "qty": 800
+    },
+    {
+     "id": "chopped-tomatoes",
+     "qty": 400
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "spinach",
+     "qty": 120
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "curry-powder",
+     "qty": 8
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the onion in the oil until soft, add the garlic and curry powder for a minute.",
+    "Add the drained chickpeas, tomatoes and coconut milk. Simmer for 15 minutes.",
+    "Meanwhile cook the rice.",
+    "Stir in the spinach until wilted and serve."
+   ]
+  },
+  {
+   "id": "cottage-pie",
+   "name": "Cottage pie",
+   "servings": 4,
+   "minutes": 70,
+   "tags": [
+    "gluten-free"
+   ],
+   "kcal": 650,
+   "protein": 34,
+   "ingredients": [
+    {
+     "id": "beef-mince",
+     "qty": 500
+    },
+    {
+     "id": "potato",
+     "qty": 1000
+    },
+    {
+     "id": "carrot",
+     "qty": 200
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "peas",
+     "qty": 150
+    },
+    {
+     "id": "milk",
+     "qty": 100
+    },
+    {
+     "id": "butter",
+     "qty": 30
+    },
+    {
+     "id": "gravy",
+     "qty": 30
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 30
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (180C fan). Boil the potatoes, then mash with the butter and milk.",
+    "Fry the onion and diced carrot in the oil, add the mince and brown it.",
+    "Add the tomato puree, the gravy granules and 300ml boiling water. Simmer for 15 minutes, then stir in the peas.",
+    "Put the mince in a dish, top with the mash and bake for 25 minutes."
+   ]
+  },
+  {
+   "id": "egg-fried-rice",
+   "name": "Vegetable egg fried rice",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "vegetarian",
+    "pescatarian",
+    "dairy-free"
+   ],
+   "kcal": 480,
+   "protein": 16,
+   "ingredients": [
+    {
+     "id": "eggs",
+     "qty": 4
+    },
+    {
+     "id": "mixed-veg",
+     "qty": 400
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 40
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    }
+   ],
+   "method": [
+    "Cook the rice, spread it out and let it cool (leftover rice is ideal).",
+    "Fry the garlic and frozen veg in half the oil for 4 minutes.",
+    "Push to one side, scramble the eggs, then add the rice and the rest of the oil.",
+    "Stir-fry for 3 minutes and season with the soy sauce."
+   ]
+  },
+  {
+   "id": "carbonara",
+   "name": "Bacon and mushroom carbonara",
+   "servings": 4,
+   "minutes": 25,
+   "tags": [],
+   "kcal": 690,
+   "protein": 34,
+   "ingredients": [
+    {
+     "id": "pasta",
+     "qty": 400
+    },
+    {
+     "id": "bacon",
+     "qty": 200
+    },
+    {
+     "id": "mushrooms",
+     "qty": 250
+    },
+    {
+     "id": "eggs",
+     "qty": 3
+    },
+    {
+     "id": "cheddar",
+     "qty": 60
+    },
+    {
+     "id": "garlic",
+     "qty": 0.25
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Cook the pasta.",
+    "Fry the chopped bacon until crisp, add the sliced mushrooms and garlic and cook for 5 minutes.",
+    "Beat the eggs with the grated cheese and plenty of pepper.",
+    "Drain the pasta, keeping a cup of water. Off the heat, toss with the bacon and the egg mix, loosening with a splash of pasta water."
+   ]
+  },
+  {
+   "id": "fish-chips",
+   "name": "Oven fish, chips and peas",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "pescatarian",
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 560,
+   "protein": 32,
+   "ingredients": [
+    {
+     "id": "white-fish",
+     "qty": 520
+    },
+    {
+     "id": "potato",
+     "qty": 1000
+    },
+    {
+     "id": "peas",
+     "qty": 300
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Heat the oven to 220C (200C fan). Cut the potatoes into chips, toss with the oil and salt and roast for 35 to 40 minutes.",
+    "Add the fish to the oven for the time on the pack.",
+    "Cook the peas and serve."
+   ]
+  },
+  {
+   "id": "sweet-potato-chilli",
+   "name": "Sweet potato and bean chilli",
+   "servings": 4,
+   "minutes": 45,
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "pescatarian",
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 540,
+   "protein": 16,
+   "ingredients": [
+    {
+     "id": "sweet-potato",
+     "qty": 800
+    },
+    {
+     "id": "kidney-beans",
+     "qty": 400
+    },
+    {
+     "id": "chopped-tomatoes",
+     "qty": 800
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 5
+    },
+    {
+     "id": "cumin",
+     "qty": 3
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the onion and pepper in the oil for 5 minutes, add the chilli powder and cumin.",
+    "Add the diced sweet potato, tomatoes and 200ml water. Simmer for 20 minutes.",
+    "Add the drained beans and cook for 5 more minutes.",
+    "Serve with the rice."
+   ]
+  },
+  {
+   "id": "chicken-noodles",
+   "name": "Chicken noodle stir-fry",
+   "servings": 4,
+   "minutes": 25,
+   "tags": [
+    "dairy-free"
+   ],
+   "kcal": 560,
+   "protein": 36,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 400
+    },
+    {
+     "id": "egg-noodles",
+     "qty": 300
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "broccoli",
+     "qty": 200
+    },
+    {
+     "id": "carrot",
+     "qty": 150
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 50
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Cook the noodles, drain and rinse in cold water.",
+    "Stir-fry the sliced chicken in the oil until cooked.",
+    "Add the garlic, sliced pepper, broccoli and carrot ribbons for 4 minutes.",
+    "Toss in the noodles and soy sauce and heat through."
+   ]
+  },
+  {
+   "id": "spanish-omelette",
+   "name": "Spanish omelette with spinach",
+   "servings": 4,
+   "minutes": 35,
+   "tags": [
+    "vegetarian",
+    "pescatarian",
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 430,
+   "protein": 22,
+   "ingredients": [
+    {
+     "id": "eggs",
+     "qty": 8
+    },
+    {
+     "id": "potato",
+     "qty": 600
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "spinach",
+     "qty": 100
+    },
+    {
+     "id": "oil",
+     "qty": 45
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Slice the potatoes thinly and cook gently in the oil with the onion and pepper for 15 minutes until soft.",
+    "Stir in the spinach to wilt.",
+    "Pour over the beaten, seasoned eggs and cook on a low heat for 8 minutes.",
+    "Finish under the grill until set and golden."
+   ]
+  },
+  {
+   "id": "lentil-bolognese",
+   "name": "Lentil and mushroom bolognese",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "pescatarian",
+    "dairy-free"
+   ],
+   "kcal": 560,
+   "protein": 24,
+   "ingredients": [
+    {
+     "id": "red-lentils",
+     "qty": 250
+    },
+    {
+     "id": "passata",
+     "qty": 500
+    },
+    {
+     "id": "carrot",
+     "qty": 150
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "mushrooms",
+     "qty": 250
+    },
+    {
+     "id": "spaghetti",
+     "qty": 400
+    },
+    {
+     "id": "garlic",
+     "qty": 0.5
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Fry the onion, grated carrot and chopped mushrooms in the oil for 8 minutes, add the garlic.",
+    "Add the rinsed lentils, passata, herbs, crumbled stock cube and 400ml water. Simmer for 20 minutes.",
+    "Cook the spaghetti and serve with the sauce."
+   ]
+  }
+ ]
+}
