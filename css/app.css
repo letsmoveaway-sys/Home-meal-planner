@@ -201,3 +201,16 @@ ol.steps li { margin: 6px 0; }
 code { background: var(--brand-soft); padding: 1px 5px; border-radius: 6px; font-size: 0.9em; }
 label.field.row { display: flex; align-items: flex-start; }
 label.field.row > span { display: block; color: var(--ink); font-size: 1rem; font-weight: 400; margin: 0; }
+.ing-block { margin-bottom: 8px; }
+.ing-block .ing-row { margin-bottom: 2px; }
+.ing-block .src { font-size: 0.8rem; color: var(--muted); padding: 0 4px 4px; }
+.ing-block.needs .ing-row input[data-draft-qty] { border-color: var(--accent); }
+.ing-block.needs .src strong { color: var(--accent); }
+.new-ing { background: var(--brand-soft); border-radius: 10px; padding: 8px; display: grid; gap: 6px; margin: 2px 0 6px; }
+.new-ing input, .new-ing select { padding: 8px; min-height: 40px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+textarea.paste { min-height: 110px; margin-bottom: 8px; }
+details.field summary { cursor: pointer; padding: 6px 0; }
+ol.method li { margin: 10px 0; line-height: 1.55; }
+.row input.grow { width: auto; }
+.compare { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
