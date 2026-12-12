@@ -1,0 +1,563 @@
+// Home Meal Planner: screens, routing and events.
+
+import * as store from './store.js';
+import { DIETS } from './store.js';
+import { DAYS, esc, money, qtyLabel, slug, now, clone } from './util.js';
+import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket } from './pricing.js';
+import { autoPlan, rankForSlot, eligible } from './planner.js';
+import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shopping.js';
+import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
+
+let state = null;
+const ui = { recipeQuery: '', priceQuery: '', paidMode: false, draft: null };
+
+const $view = document.getElementById('view');
+const $sheet = document.getElementById('sheet');
+const $toast = document.getElementById('toast');
+
+const ICON = {
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  unlock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',
+  swap: '<svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+};
+
+const storeName = (id = state.settings.store) => state.supermarkets.find((s) => s.id === id)?.name || id;
+const persist = () => store.save(state);
+
+function toast(msg) {
+  $toast.textContent = msg;
+  $toast.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { $toast.hidden = true; }, 2600);
+}
+
+function openSheet(title, body) {
+  $sheet.innerHTML = `<div class="sheet-head"><h3>${esc(title)}</h3><button class="icon-btn" data-act="close-sheet" aria-label="Close">${ICON.x}</button></div><div class="sheet-body">${body}</div>`;
+  if (!$sheet.open) $sheet.showModal();
+}
+const closeSheet = () => { if ($sheet.open) $sheet.close(); };
+$sheet.addEventListener('click', (e) => { if (e.target === $sheet) closeSheet(); });
+
+// ---------------------------------------------------------------- Plan ----
+function viewPlan() {
+  const ings = ingredientMap(state);
+  const recipes = recipeMap(state);
+  const { total, staples } = basket(state, planRecipeIds(state));
+  const budget = Number(state.settings.budget) || 0;
+  const pct = budget ? Math.min(100, (total / budget) * 100) : 0;
+  const over = total > budget;
+  const filled = state.plan.days.filter((d) => d.recipeId).length;
+
+  const days = state.plan.days.map((d, i) => {
+    const r = d.recipeId && recipes.get(d.recipeId);
+    if (!r) {
+      return `<li class="card day empty tap" data-act="pick" data-day="${i}">
+        <div class="grow"><div class="dname">${DAYS[i]}</div><div class="meal">+ Choose a dinner</div></div></li>`;
+    }
+    return `<li class="card day">
+      <div class="grow tap" data-act="open-recipe" data-id="${esc(r.id)}">
+        <div class="dname">${DAYS[i]}</div>
+        <div class="meal">${esc(r.name)}</div>
+        <div class="meta">${money(portionCost(state, r, ings))} of ingredients · ${r.minutes || '?'} min</div>
+      </div>
+      <button class="icon-btn ${d.locked ? 'on' : ''}" data-act="lock" data-day="${i}" aria-label="${d.locked ? 'Unlock' : 'Lock'} ${DAYS[i]}" aria-pressed="${d.locked}">${d.locked ? ICON.lock : ICON.unlock}</button>
+      <button class="icon-btn" data-act="pick" data-day="${i}" aria-label="Change ${DAYS[i]}">${ICON.swap}</button>
+      <button class="icon-btn" data-act="clear-day" data-day="${i}" aria-label="Clear ${DAYS[i]}">${ICON.x}</button>
+    </li>`;
+  }).join('');
+
+  return `
+  <header class="top"><div><h1>This week</h1><div class="sub">${filled} of 7 dinners · ${esc(storeName())} · ${state.settings.household} people</div></div></header>
+  <section class="card budget">
+    <div class="row spread"><span class="big">${money(total)}</span><span class="muted">of ${money(budget)}</span></div>
+    <div class="meter ${over ? 'over' : ''}"><i style="width:${pct}%"></i></div>
+    <div class="small">${over ? `<span class="over-text">${money(total - budget)} over budget</span>` : `${money(budget - total)} left`} · whole packs from the shopping list${staples.length ? ', pantry staples not included' : ''}</div>
+  </section>
+  <div class="btns">
+    <button class="btn primary" data-act="autoplan">Fill my week under ${money(budget)}</button>
+  </div>
+  <ul class="list">${days}</ul>
+  <div class="btns"><button class="btn ghost" data-act="clear-week">Clear unlocked days</button></div>
+  <p class="small muted">Lock a dinner to keep it when you auto-plan. Auto-plan prefers meals that share ingredients, so fewer packs go to waste.</p>`;
+}
+
+function pickSheet(day) {
+  const ranked = rankForSlot(state, day);
+  const current = state.plan.days[day].recipeId;
+  const body = ranked.map(({ recipe, adds, ok }) => `
+    <button class="card pick ${ok ? '' : 'no'}" data-act="choose" data-day="${day}" data-id="${esc(recipe.id)}">
+      <span class="grow"><strong>${esc(recipe.name)}</strong>${recipe.id === current ? ' <span class="tag">current</span>' : ''}<br>
+      <span class="small muted">${recipe.minutes || '?'} min${ok ? '' : ' · doesn’t match your settings'}</span></span>
+      <span class="adds">${adds < 0.005 ? 'free' : '+' + money(adds)}</span>
+    </button>`).join('');
+  openSheet(`${DAYS[day]}: choose a dinner`, `<p class="small muted">The price is what it adds to this week’s shop, after using up packs you’re already buying.</p>${body}`);
+}
+
+// ---------------------------------------------------------------- Shop ----
+function viewShop() {
+  const b = currentBasket(state);
+  const checked = state.shopping.checked;
+  const empty = !b.items.length && !b.staples.length;
+  if (empty) {
+    return `<header class="top"><h1>Shopping list</h1></header>
+      <div class="card"><p>Your list is empty. Add some dinners to the week first.</p><a class="btn primary block" href="#plan">Go to the plan</a></div>`;
+  }
+  const groups = byAisle(state, b.items).map(([aisle, list]) => `
+    <div class="aisle">${esc(aisle)}</div>
+    <div class="card">${list.map((it) => {
+      const id = it.ing.id;
+      const leftoverMeaningful = it.leftover > it.size * 0.1;
+      const leftover = leftoverMeaningful ? ` · about ${qtyLabel(it.leftover, it.ing.unit)} spare` : '';
+      const fb = it.fallback ? ` · <span class="tag warn">price from ${esc(storeName(it.fallback))}</span>` : '';
+      const paid = ui.paidMode ? `<span class="inline-money">£<input type="number" inputmode="decimal" step="0.01" min="0" placeholder="${it.cost.toFixed(2)}" value="${esc(state.shopping.paid[id] ?? '')}" data-paid="${esc(id)}" aria-label="Price paid for ${esc(it.ing.name)}"></span>` : `<span class="nowrap">${money(it.cost)}</span>`;
+      return `<div class="item ${checked[id] ? 'done' : ''}">
+        <label><input type="checkbox" data-check="${esc(id)}" ${checked[id] ? 'checked' : ''}>
+          <span class="grow"><span class="name">${esc(itemLine(it))}</span><br>
+          <span class="meta">${it.packs} × ${money(it.price)} · need ${qtyLabel(it.need, it.ing.unit)}${leftover}${fb}</span></span></label>
+        ${paid}
+      </div>`;
+    }).join('')}</div>`).join('');
+
+  const staples = b.staples.length ? `
+    <h2>Pantry check</h2>
+    <p class="small muted">Not in the total. Make sure you have these.</p>
+    <div class="card">${b.staples.sort((x, y) => x.ing.name.localeCompare(y.ing.name)).map((s) => `
+      <div class="item"><span class="grow"><span class="name">${esc(s.ing.name)}</span><br><span class="meta">about ${qtyLabel(s.need, s.ing.unit)} · ${esc(s.meals.join(', '))}</span></span></div>`).join('')}</div>` : '';
+
+  const missing = b.missing.length ? `<div class="notice">No price yet for: ${b.missing.map((m) => esc(m.ing.name)).join(', ')}. Add one in Prices.</div>` : '';
+  const left = b.items.filter((it) => !checked[it.ing.id]).length;
+
+  return `
+  <header class="top"><div><h1>Shopping list</h1><div class="sub">${esc(storeName())} · ${b.items.length} items, ${left} to get</div></div><div class="right"><strong>${money(b.total)}</strong></div></header>
+  <div class="btns">
+    <button class="btn primary" data-act="reminders">Send to Reminders</button>
+    <button class="btn" data-act="copy-list">Copy list</button>
+  </div>
+  ${missing}
+  ${ui.paidMode ? `<div class="notice info">Type what you paid for each item (the total for all its packs). Leave blank to keep the current price.</div>` : ''}
+  ${groups}
+  ${staples}
+  <h2>After shopping</h2>
+  <div class="btns">
+    ${ui.paidMode
+      ? `<button class="btn primary" data-act="save-paid">Update prices</button><button class="btn" data-act="paid-mode">Cancel</button>`
+      : `<button class="btn" data-act="paid-mode">Enter prices paid</button><button class="btn ghost" data-act="untick">Untick all</button>`}
+  </div>`;
+}
+
+// ------------------------------------------------------------- Recipes ----
+function viewRecipes() {
+  const ings = ingredientMap(state);
+  const q = ui.recipeQuery.trim().toLowerCase();
+  const list = state.recipes
+    .filter((r) => !q || r.name.toLowerCase().includes(q) || (r.tags || []).some((t) => t.includes(q)))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return `
+  <header class="top"><h1>Recipes</h1><a class="btn sm primary" href="#recipe-edit/new">+ Add</a></header>
+  <input class="search" type="search" placeholder="Search recipes" value="${esc(ui.recipeQuery)}" data-search="recipe" aria-label="Search recipes">
+  <ul class="list">${list.map((r) => `
+    <li class="card tap" data-act="open-recipe" data-id="${esc(r.id)}">
+      <div class="row spread"><h3>${esc(r.name)}</h3><span class="nowrap">${money(portionCost(state, r, ings))}</span></div>
+      <div class="small muted">${r.minutes || '?'} min · serves ${state.settings.household} (recipe serves ${r.servings})</div>
+      <div>${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${eligible(r, state.settings) ? '' : '<span class="tag warn">doesn’t match settings</span>'}</div>
+    </li>`).join('') || '<p class="muted">No recipes match.</p>'}</ul>`;
+}
+
+function viewRecipe(id) {
+  const r = recipeMap(state).get(id);
+  if (!r) return `<a class="back" href="#recipes">‹ Recipes</a><p>Recipe not found.</p>`;
+  const ings = ingredientMap(state);
+  const k = scaleFor(r, state.settings.household);
+  const rows = r.ingredients.map(({ id: iid, qty }) => {
+    const ing = ings.get(iid);
+    if (!ing) return `<li class="item"><span class="muted">Unknown ingredient (${esc(iid)})</span></li>`;
+    const p = packFor(ing, state.settings.store);
+    const cost = !ing.staple && p ? money((qty * k * p.price) / p.size) : '';
+    return `<li class="item"><span class="grow"><span class="name">${esc(ing.name)}</span> <span class="muted">${qtyLabel(qty * k, ing.unit)}${ing.unit === 'each' ? ' ×' : ''}</span>${ing.staple ? ' <span class="tag">pantry</span>' : ''}</span><span class="small muted">${cost}</span></li>`;
+  }).join('');
+  return `
+  <a class="back" href="#recipes">‹ Recipes</a>
+  <header class="top"><div><h1>${esc(r.name)}</h1><div class="sub">${r.minutes || '?'} min · for ${state.settings.household} · ${money(portionCost(state, r, ings))} of ingredients${r.kcal ? ` · ${r.kcal} kcal, ${r.protein || '?'}g protein each` : ''}</div></div></header>
+  <div>${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="btns"><button class="btn primary" data-act="add-to-plan" data-id="${esc(r.id)}">Add to this week</button><a class="btn" href="#recipe-edit/${esc(r.id)}">Edit</a></div>
+  <h2>Ingredients</h2>
+  <ul class="card list">${rows}</ul>
+  <h2>Method</h2>
+  <ol class="card steps">${(r.method || []).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="muted">No method yet.</li>'}</ol>`;
+}
+
+function viewRecipeEdit(id) {
+  if (id !== 'new' && !recipeMap(state).has(id)) return `<a class="back" href="#recipes">‹ Recipes</a><p>Recipe not found.</p>`;
+  if (!ui.draft || ui.draft._for !== id) {
+    const base = id === 'new'
+      ? { id: 'new', name: '', servings: 4, minutes: 30, tags: [], kcal: '', protein: '', ingredients: [{ id: '', qty: '' }], method: [] }
+      : clone(recipeMap(state).get(id) || {});
+    ui.draft = { ...base, _for: id };
+  }
+  const d = ui.draft;
+  d.tags = d.tags || [];
+  const options = [...state.ingredients].sort((a, b) => a.name.localeCompare(b.name));
+  const unitOf = (iid) => state.ingredients.find((i) => i.id === iid)?.unit || '';
+  const rows = d.ingredients.map((row, n) => `
+    <div class="ing-row">
+      <select data-draft-ing="${n}" aria-label="Ingredient ${n + 1}"><option value="">Choose…</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === row.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>
+      <input type="number" inputmode="decimal" step="any" min="0" value="${esc(row.qty)}" data-draft-qty="${n}" aria-label="Quantity ${n + 1}">
+      <span class="small muted">${esc(unitOf(row.id) === 'each' ? '×' : unitOf(row.id))}</span>
+      <button type="button" class="icon-btn" data-act="draft-remove" data-n="${n}" aria-label="Remove ingredient">${ICON.x}</button>
+    </div>`).join('');
+  return `
+  <a class="back" href="${id === 'new' ? '#recipes' : '#recipe/' + esc(id)}">‹ Cancel</a>
+  <h1>${id === 'new' ? 'New recipe' : 'Edit recipe'}</h1>
+  <form data-form="recipe">
+    <label class="field"><span>Name</span><input name="name" required value="${esc(d.name)}" data-draft="name"></label>
+    <div class="grid2">
+      <label class="field"><span>Serves</span><input name="servings" type="number" min="1" step="1" required value="${esc(d.servings)}" data-draft="servings"></label>
+      <label class="field"><span>Minutes</span><input name="minutes" type="number" min="0" step="5" value="${esc(d.minutes)}" data-draft="minutes"></label>
+      <label class="field"><span>kcal per serving</span><input name="kcal" type="number" min="0" value="${esc(d.kcal)}" data-draft="kcal"></label>
+      <label class="field"><span>Protein (g) per serving</span><input name="protein" type="number" min="0" value="${esc(d.protein)}" data-draft="protein"></label>
+    </div>
+    <div class="field"><span class="small muted"><strong>Suitable for</strong></span>
+      <div class="chips">${DIETS.map(([t, label]) => `<button type="button" class="chip diet ${d.tags.includes(t) ? 'on' : ''}" data-act="draft-tag" data-tag="${t}">${label}</button>`).join('')}</div></div>
+    <h2>Ingredients <span class="small muted">(amounts for the servings above)</span></h2>
+    ${rows}
+    <button type="button" class="btn sm" data-act="draft-add">+ Ingredient</button>
+    <p class="small muted">Missing an ingredient? Add it in <a href="#price-edit/new">Prices</a> first.</p>
+    <label class="field"><span>Method, one step per line</span><textarea data-draft="method">${esc((d.method || []).join('\n'))}</textarea></label>
+    <div class="btns"><button class="btn primary" type="submit">Save recipe</button></div>
+    ${id !== 'new' ? `<div class="btns"><button type="button" class="btn danger" data-act="delete-recipe" data-id="${esc(id)}">Delete recipe</button></div>` : ''}
+  </form>`;
+}
+
+// -------------------------------------------------------------- Prices ----
+function viewPrices() {
+  const s = state.settings.store;
+  const q = ui.priceQuery.trim().toLowerCase();
+  const list = state.ingredients.filter((i) => !q || i.name.toLowerCase().includes(q));
+  const groups = byAisle(state, list.map((ing) => ({ ing }))).map(([aisle, items]) => `
+    <div class="aisle">${esc(aisle)}</div>
+    <div class="card">${items.map(({ ing }) => {
+      const p = packFor(ing, s);
+      const unitPrice = p ? (ing.unit === 'each' ? `${money(p.price / p.size)} each` : ing.unit === 'g' ? `${money((p.price / p.size) * 1000)}/kg` : `${money((p.price / p.size) * 1000)}/L`) : '';
+      return `<div class="item tap" data-act="edit-price" data-id="${esc(ing.id)}">
+        <span class="grow"><span class="name">${esc(ing.name)}</span>${ing.staple ? ' <span class="tag">pantry</span>' : ''}<br>
+        <span class="meta">${p ? `${qtyLabel(p.size, ing.unit)}${ing.unit === 'each' ? ' pack' : ''} · ${unitPrice}` : 'No price'}${p?.fallback ? ` · from ${esc(storeName(p.store))}` : ''}</span></span>
+        <strong class="nowrap">${p ? money(p.price) : '–'}</strong></div>`;
+    }).join('')}</div>`).join('');
+  return `
+  <header class="top"><div><h1>Prices</h1><div class="sub">${esc(storeName())}</div></div><a class="btn sm primary" href="#price-edit/new">+ Add</a></header>
+  <div class="notice info small">${esc(state.priceNote || '')}</div>
+  <input class="search" type="search" placeholder="Search ingredients" value="${esc(ui.priceQuery)}" data-search="price" aria-label="Search ingredients">
+  ${groups || '<p class="muted">No ingredients match.</p>'}`;
+}
+
+function viewPriceEdit(id) {
+  const isNew = id === 'new';
+  const ing = isNew
+    ? { id: 'new', name: '', unit: 'g', aisle: state.aisles[0], staple: false, packs: {} }
+    : state.ingredients.find((i) => i.id === id);
+  if (!ing) return `<a class="back" href="#prices">‹ Prices</a><p>Ingredient not found.</p>`;
+  const used = isNew ? [] : state.recipes.filter((r) => r.ingredients.some((x) => x.id === id)).map((r) => r.name);
+  const rows = state.supermarkets.map((s) => `
+    <div class="price-row">
+      <span>${esc(s.name)}${s.id === state.settings.store ? ' <span class="tag">yours</span>' : ''}</span>
+      <input name="size-${s.id}" type="number" inputmode="decimal" step="any" min="0" placeholder="size" value="${esc(ing.packs?.[s.id]?.size ?? '')}" aria-label="${esc(s.name)} pack size">
+      <input name="price-${s.id}" type="number" inputmode="decimal" step="0.01" min="0" placeholder="£" value="${esc(ing.packs?.[s.id]?.price ?? '')}" aria-label="${esc(s.name)} pack price">
+    </div>`).join('');
+  return `
+  <a class="back" href="#prices">‹ Prices</a>
+  <h1>${isNew ? 'New ingredient' : esc(ing.name)}</h1>
+  <form data-form="price" data-id="${esc(id)}">
+    <label class="field"><span>Name</span><input name="name" required value="${esc(ing.name)}"></label>
+    <div class="grid2">
+      <label class="field"><span>Measured in</span><select name="unit">${[['g', 'grams'], ['ml', 'millilitres'], ['each', 'items']].map(([v, l]) => `<option value="${v}" ${ing.unit === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="field"><span>Aisle</span><select name="aisle">${state.aisles.map((a) => `<option ${ing.aisle === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+    </div>
+    <label class="row field"><input type="checkbox" name="staple" ${ing.staple ? 'checked' : ''}><span class="grow"><strong>Pantry staple</strong><br><span class="small muted">Listed as a pantry check and left out of the weekly total.</span></span></label>
+    <h2>Pack size and price</h2>
+    <div class="price-row small muted"><span>Supermarket</span><span>Pack size</span><span>Price £</span></div>
+    ${rows}
+    <p class="small muted">Leave a supermarket blank if you don’t shop there. The cheapest other price per unit is used as a fallback.</p>
+    <div class="btns"><button class="btn primary" type="submit">Save</button></div>
+    ${isNew ? '' : `<p class="small muted">${used.length ? `Used in: ${esc(used.join(', '))}` : 'Not used in any recipe.'}</p>
+    <div class="btns"><button type="button" class="btn danger" data-act="delete-ingredient" data-id="${esc(id)}" ${used.length ? 'disabled' : ''}>Delete ingredient</button></div>`}
+  </form>`;
+}
+
+// ------------------------------------------------------------ Settings ----
+function viewSettings() {
+  const s = state.settings;
+  const dislikeable = state.ingredients.filter((i) => !i.staple).sort((a, b) => a.name.localeCompare(b.name));
+  return `
+  <header class="top"><h1>Settings</h1></header>
+  <section class="card">
+    <div class="grid2">
+      <label class="field"><span>Weekly budget (£)</span><input type="number" inputmode="decimal" min="0" step="1" value="${esc(s.budget)}" data-setting="budget"></label>
+      <label class="field"><span>People</span><input type="number" inputmode="numeric" min="1" max="12" step="1" value="${esc(s.household)}" data-setting="household"></label>
+    </div>
+    <label class="field"><span>Supermarket</span><select data-setting="store">${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.store ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+  </section>
+  <h2>Diet</h2>
+  <p class="small muted">Auto-plan only picks recipes tagged with every diet you choose.</p>
+  <div class="chips">${DIETS.map(([t, label]) => `<button class="chip diet ${s.diets.includes(t) ? 'on' : ''}" data-act="toggle-diet" data-tag="${t}" aria-pressed="${s.diets.includes(t)}">${label}</button>`).join('')}</div>
+  <h2>Dislikes</h2>
+  <p class="small muted">Tap anything you won’t eat. Auto-plan skips recipes that use it.</p>
+  <div class="chips">${dislikeable.map((i) => `<button class="chip ${s.dislikes.includes(i.id) ? 'on' : ''}" data-act="toggle-dislike" data-id="${esc(i.id)}" aria-pressed="${s.dislikes.includes(i.id)}">${esc(i.name)}</button>`).join('')}</div>
+
+  <h2>iPhone Reminders</h2>
+  <div class="card">
+    <p>“Send to Reminders” runs a Shortcut called <strong>${SHORTCUT_NAME}</strong>. Build it once:</p>
+    <ol class="steps small">
+      <li>Open the <strong>Shortcuts</strong> app and tap <strong>+</strong>. Name it <code>${SHORTCUT_NAME}</code> exactly.</li>
+      <li>Tap <strong>ⓘ</strong>, turn on <strong>Show in Share Sheet</strong>, then set the input to <strong>Text</strong> only and “If there’s no input” to <strong>Get Clipboard</strong>.</li>
+      <li>Add <strong>Split Text</strong>. Set it to split <strong>Shortcut Input</strong> by <strong>New Lines</strong>.</li>
+      <li>Add <strong>Repeat with Each</strong> and pick <strong>Split Text</strong> as its list.</li>
+      <li>Inside the repeat, add <strong>Add New Reminder</strong>. Set the title to <strong>Repeat Item</strong> and the list to <strong>Shopping</strong>.</li>
+      <li>Tap Done. In the app, tap <strong>Send to Reminders</strong> and allow Shortcuts to add reminders the first time.</li>
+    </ol>
+    <p class="small muted">No Shortcut? “Copy list” copies one item per line. Paste it into a new reminder in your Shopping list and each line becomes its own item.</p>
+  </div>
+
+  <h2>Backup</h2>
+  <div class="card">
+    <p class="small muted">Everything is saved on this device only. Export a backup now and then, or to move to another device.</p>
+    <div class="btns">
+      <button class="btn" data-act="export">Export backup</button>
+      <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
+    </div>
+    <div class="btns"><button class="btn danger" data-act="reset">Reset everything</button></div>
+  </div>
+  <p class="small muted">Prices are estimates for December 2026. Last saved ${esc(new Date(state.meta?.updatedAt || Date.now()).toLocaleString('en-GB'))}.</p>`;
+}
+
+// -------------------------------------------------------------- Router ----
+function route() {
+  const [name = 'plan', arg] = location.hash.replace(/^#/, '').split('/');
+  return { name, arg: arg ? decodeURIComponent(arg) : undefined };
+}
+
+function render() {
+  if (!state) return;
+  const { name, arg } = route();
+  const views = {
+    plan: viewPlan,
+    shop: viewShop,
+    recipes: viewRecipes,
+    recipe: () => viewRecipe(arg),
+    'recipe-edit': () => viewRecipeEdit(arg || 'new'),
+    prices: viewPrices,
+    'price-edit': () => viewPriceEdit(arg || 'new'),
+    settings: viewSettings,
+  };
+  const tab = { recipe: 'recipes', 'recipe-edit': 'recipes', 'price-edit': 'prices' }[name] || name;
+  if (!name.startsWith('recipe-edit')) ui.draft = null;
+  $view.innerHTML = (views[name] || viewPlan)();
+  document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
+}
+
+const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };
+
+// -------------------------------------------------------------- Actions ----
+const actions = {
+  'close-sheet': closeSheet,
+  pick: (el) => pickSheet(+el.dataset.day),
+  choose: (el) => {
+    state.plan.days[+el.dataset.day] = { recipeId: el.dataset.id, locked: state.plan.days[+el.dataset.day].locked };
+    persist(); closeSheet(); render();
+  },
+  lock: (el) => { const d = state.plan.days[+el.dataset.day]; d.locked = !d.locked; persist(); render(); },
+  'clear-day': (el) => { state.plan.days[+el.dataset.day] = { recipeId: null, locked: false }; persist(); render(); },
+  'clear-week': () => {
+    state.plan.days = state.plan.days.map((d) => (d.locked ? d : { recipeId: null, locked: false }));
+    persist(); render();
+  },
+  autoplan: () => {
+    const res = autoPlan(state);
+    if (res.error) return toast(res.error);
+    state.plan.days = res.days;
+    state.shopping.checked = {};
+    persist(); render();
+    toast(res.overBudget ? `Cheapest week found is ${money(res.total)}, over your budget` : `Planned for ${money(res.total)}`);
+  },
+  'open-recipe': (el) => go(`#recipe/${encodeURIComponent(el.dataset.id)}`),
+  'add-to-plan': (el) => {
+    const i = state.plan.days.findIndex((d) => !d.recipeId);
+    if (i < 0) return toast('Every day is full. Clear one on the plan first.');
+    state.plan.days[i] = { recipeId: el.dataset.id, locked: false };
+    persist(); toast(`Added to ${DAYS[i]}`);
+  },
+  'draft-add': () => { ui.draft.ingredients.push({ id: '', qty: '' }); render(); },
+  'draft-remove': (el) => { ui.draft.ingredients.splice(+el.dataset.n, 1); render(); },
+  'draft-tag': (el) => {
+    const t = el.dataset.tag; const tags = ui.draft.tags;
+    ui.draft.tags = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t];
+    render();
+  },
+  'delete-recipe': (el) => {
+    if (!confirm('Delete this recipe?')) return;
+    const id = el.dataset.id;
+    state.recipes = state.recipes.filter((r) => r.id !== id);
+    state.plan.days = state.plan.days.map((d) => (d.recipeId === id ? { recipeId: null, locked: false } : d));
+    persist(); go('#recipes'); toast('Recipe deleted');
+  },
+  'edit-price': (el) => go(`#price-edit/${encodeURIComponent(el.dataset.id)}`),
+  'delete-ingredient': (el) => {
+    if (!confirm('Delete this ingredient?')) return;
+    const id = el.dataset.id;
+    state.ingredients = state.ingredients.filter((i) => i.id !== id);
+    state.settings.dislikes = state.settings.dislikes.filter((x) => x !== id);
+    persist(); go('#prices'); toast('Ingredient deleted');
+  },
+  'toggle-diet': (el) => {
+    const t = el.dataset.tag; const d = state.settings.diets;
+    state.settings.diets = d.includes(t) ? d.filter((x) => x !== t) : [...d, t];
+    persist(); render();
+  },
+  'toggle-dislike': (el) => {
+    const id = el.dataset.id; const d = state.settings.dislikes;
+    state.settings.dislikes = d.includes(id) ? d.filter((x) => x !== id) : [...d, id];
+    persist(); render();
+  },
+  reminders: () => {
+    const lines = listLines(state);
+    if (!lines.length) return toast('Nothing left to buy');
+    location.href = shortcutUrl(lines);
+  },
+  'copy-list': async () => {
+    const lines = listLines(state);
+    if (!lines.length) return toast('Nothing left to buy');
+    toast((await copyText(lines.join('\n'))) ? `Copied ${lines.length} items` : 'Couldn’t copy. Try again.');
+  },
+  'paid-mode': () => { ui.paidMode = !ui.paidMode; if (!ui.paidMode) { state.shopping.paid = {}; persist(); } render(); },
+  'save-paid': () => {
+    const n = applyPaid(state);
+    ui.paidMode = false; persist(); render();
+    toast(n ? `Updated ${n} price${n === 1 ? '' : 's'} for ${storeName()}` : 'No prices entered');
+  },
+  untick: () => { state.shopping.checked = {}; persist(); render(); },
+  export: () => {
+    const blob = new Blob([store.exportJson(state)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `meal-planner-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  },
+  reset: async () => {
+    if (!confirm('Reset everything to the starting recipes and prices? Your plan, edits and prices paid will be lost. Export a backup first if unsure.')) return;
+    state = await store.reset(); go('#plan'); toast('Reset done');
+  },
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const fn = actions[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el); }
+});
+
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.dataset.setting) {
+    const k = t.dataset.setting;
+    let v = t.value;
+    if (k === 'budget') v = Math.max(0, parseFloat(v) || 0);
+    if (k === 'household') v = Math.min(12, Math.max(1, parseInt(v, 10) || 1));
+    state.settings[k] = v;
+    persist(); render();
+  } else if (t.dataset.check) {
+    state.shopping.checked[t.dataset.check] = t.checked;
+    persist(); render();
+  } else if (t.matches('[data-import]') && t.files?.[0]) {
+    try {
+      state = await store.importJson(await t.files[0].text());
+      toast('Backup imported'); go('#plan');
+    } catch (err) { toast(err.message || 'Import failed'); }
+  } else if (t.dataset.draftIng !== undefined) {
+    ui.draft.ingredients[+t.dataset.draftIng].id = t.value; render();
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.search === 'recipe' || t.dataset.search === 'price') {
+    ui[t.dataset.search === 'recipe' ? 'recipeQuery' : 'priceQuery'] = t.value;
+    const pos = t.selectionStart;
+    render();
+    const again = $view.querySelector(`[data-search="${t.dataset.search}"]`);
+    again.focus(); again.setSelectionRange(pos, pos);
+  } else if (t.dataset.paid) {
+    if (t.value === '') delete state.shopping.paid[t.dataset.paid]; else state.shopping.paid[t.dataset.paid] = t.value;
+    persist();
+  } else if (t.dataset.draft) {
+    const k = t.dataset.draft;
+    ui.draft[k] = k === 'method' ? t.value.split('\n') : t.value;
+  } else if (t.dataset.draftQty !== undefined) {
+    ui.draft.ingredients[+t.dataset.draftQty].qty = t.value;
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  e.preventDefault();
+  if (f.dataset.form === 'recipe') saveRecipe();
+  if (f.dataset.form === 'price') savePrice(f);
+});
+
+function saveRecipe() {
+  const d = ui.draft;
+  const ingredients = d.ingredients.filter((x) => x.id && parseFloat(x.qty) > 0).map((x) => ({ id: x.id, qty: parseFloat(x.qty) }));
+  if (!d.name.trim()) return toast('Give the recipe a name');
+  if (!ingredients.length) return toast('Add at least one ingredient with an amount');
+  const rec = {
+    id: d._for === 'new' ? slug(d.name) : d._for,
+    name: d.name.trim(),
+    servings: Math.max(1, parseInt(d.servings, 10) || 4),
+    minutes: parseInt(d.minutes, 10) || 0,
+    tags: d.tags,
+    kcal: parseInt(d.kcal, 10) || null,
+    protein: parseInt(d.protein, 10) || null,
+    ingredients,
+    method: (d.method || []).map((s) => s.trim()).filter(Boolean),
+    updatedAt: now(),
+  };
+  const i = state.recipes.findIndex((r) => r.id === rec.id);
+  if (i >= 0) state.recipes[i] = rec; else state.recipes.push(rec);
+  ui.draft = null;
+  persist(); go(`#recipe/${encodeURIComponent(rec.id)}`); toast('Recipe saved');
+}
+
+function savePrice(f) {
+  const fd = new FormData(f);
+  const id = f.dataset.id;
+  const name = String(fd.get('name') || '').trim();
+  if (!name) return toast('Give it a name');
+  const packs = {};
+  for (const s of state.supermarkets) {
+    const size = parseFloat(fd.get(`size-${s.id}`));
+    const price = parseFloat(fd.get(`price-${s.id}`));
+    if (size > 0 && price >= 0) packs[s.id] = { size, price };
+  }
+  if (!Object.keys(packs).length) return toast('Add a pack size and price for at least one supermarket');
+  const ing = { id: id === 'new' ? slug(name) : id, name, unit: fd.get('unit'), aisle: fd.get('aisle'), staple: fd.get('staple') === 'on', packs, updatedAt: now() };
+  const i = state.ingredients.findIndex((x) => x.id === ing.id);
+  if (i >= 0) state.ingredients[i] = ing; else state.ingredients.push(ing);
+  persist(); go('#prices'); toast('Saved');
+}
+
+// ---------------------------------------------------------------- Boot ----
+window.addEventListener('hashchange', () => { closeSheet(); render(); });
+
+(async function boot() {
+  try {
+    state = await store.load();
+    render();
+  } catch (err) {
+    console.error(err);
+    $view.innerHTML = `<div class="card"><h1>Couldn’t start</h1><p>${esc(err.message)}</p><p class="small muted">If you opened index.html straight from your files, run it from a web server instead (see README).</p></div>`;
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
