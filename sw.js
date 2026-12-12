@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever you change any file below, so phones pick up the update.
-const VERSION = 'hmp-v1';
+const VERSION = 'hmp-v2';
 const SHELL = [
   './',
   'index.html',
@@ -13,6 +13,8 @@ const SHELL = [
   'js/shopping.js',
   'js/ios.js',
   'js/util.js',
+  'js/parse.js',
+  'js/importer.js',
   'data/recipes.json',
   'data/prices.json',
   'icons/icon.svg',

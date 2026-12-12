@@ -23,6 +23,8 @@ js/pricing.js           Pack lookup, scaling, basket and leftovers maths
 js/planner.js           Auto-plan: fill the week under budget, preferring shared ingredients
 js/shopping.js          Shopping list grouping, Reminders text, price correction
 js/ios.js               "Send to Reminders" Shortcut link and "Copy list"
+js/parse.js             Reads pasted recipe text and ingredient lines, matches them to the price table
+js/importer.js          Imports a recipe from a link (schema.org Recipe data)
 js/util.js              Small helpers (escaping, money formatting, ids)
 data/recipes.json       Seed recipes (16 cheap UK family dinners)
 data/prices.json        Seed ingredients, aisles and prices for 6 UK supermarkets

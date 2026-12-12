@@ -6,8 +6,8 @@ Plan a week of dinners for the household under a weekly budget, then get a shopp
 
 ## What it does
 
-- **Settings:** weekly budget, number of people, supermarket (Aldi, Lidl, Tesco, Sainsbury's, Asda, Morrisons), diets and dislikes.
-- **Recipes:** 16 cheap UK family dinners to start, scaled to your household. Add and edit your own.
+- **Settings:** weekly budget, number of people, supermarket (Lidl by default, plus Morrisons, Tesco, Sainsbury's, Asda and Aldi), a second supermarket to compare against (Morrisons by default), diets and dislikes.
+- **Recipes:** 16 cheap UK family dinners to start, scaled to your household, each with step-by-step method. Add your own by pasting a recipe link, pasting the recipe text, or picking ingredients by hand.
 - **Prices:** pack size and pack price for every ingredient at every supermarket. All editable.
 - **Plan:** 7 dinners with a running total against your budget. Lock the ones you want to keep.
 - **Auto-plan:** "Fill my week under £X" picks dinners that share ingredients, so you buy fewer packs and waste less.
@@ -18,6 +18,12 @@ Plan a week of dinners for the household under a weekly budget, then get a shopp
 - Installable, works offline, and backs up to a JSON file.
 
 The weekly total is what you'll pay at the till for whole packs, not the cost of the portions you eat.
+
+## Importing recipes from a link
+
+Paste a recipe link on the New recipe screen and tap Import. Most recipe sites include the recipe as structured data for Google (name, servings, time, ingredients and method), and the app reads that. Ingredients are matched to the price table; anything it doesn't recognise becomes a new ingredient you can price on the spot.
+
+A website on GitHub Pages can't load other websites directly, so the page is fetched through public read-only services (allorigins.win, then corsproxy.io, then r.jina.ai). Only the recipe link is sent to them. If a site blocks them, copy the recipe from the page and paste it into the text box instead, which works with any recipe.
 
 ## About the prices
 

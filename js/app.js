@@ -7,6 +7,8 @@ import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds
 import { autoPlan, rankForSlot, eligible } from './planner.js';
 import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shopping.js';
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
+import { parseLine, matchIngredient, toQty, splitRecipeText } from './parse.js';
+import { importFromUrl, normaliseUrl } from './importer.js';
 
 let state = null;
 const ui = { recipeQuery: '', priceQuery: '', paidMode: false, draft: null };
@@ -49,6 +51,9 @@ function viewPlan() {
   const pct = budget ? Math.min(100, (total / budget) * 100) : 0;
   const over = total > budget;
   const filled = state.plan.days.filter((d) => d.recipeId).length;
+  const cmp = state.settings.compareStore;
+  const cmpTotal = cmp && cmp !== state.settings.store && filled
+    ? basket({ ...state, settings: { ...state.settings, store: cmp } }, planRecipeIds(state)).total : null;
 
   const days = state.plan.days.map((d, i) => {
     const r = d.recipeId && recipes.get(d.recipeId);
@@ -74,6 +79,7 @@ function viewPlan() {
     <div class="row spread"><span class="big">${money(total)}</span><span class="muted">of ${money(budget)}</span></div>
     <div class="meter ${over ? 'over' : ''}"><i style="width:${pct}%"></i></div>
     <div class="small">${over ? `<span class="over-text">${money(total - budget)} over budget</span>` : `${money(budget - total)} left`} · whole packs from the shopping list${staples.length ? ', pantry staples not included' : ''}</div>
+    ${cmpTotal != null ? `<div class="small compare">Same week at ${esc(storeName(cmp))}: <strong>${money(cmpTotal)}</strong> ${cmpTotal < total ? `<span class="tag">${money(total - cmpTotal)} cheaper</span>` : cmpTotal > total ? `<span class="muted">(${money(cmpTotal - total)} more)</span>` : ''}</div>` : ''}
   </section>
   <div class="btns">
     <button class="btn primary" data-act="autoplan">Fill my week under ${money(budget)}</button>
@@ -184,50 +190,147 @@ function viewRecipe(id) {
   <div class="btns"><button class="btn primary" data-act="add-to-plan" data-id="${esc(r.id)}">Add to this week</button><a class="btn" href="#recipe-edit/${esc(r.id)}">Edit</a></div>
   <h2>Ingredients</h2>
   <ul class="card list">${rows}</ul>
-  <h2>Method</h2>
-  <ol class="card steps">${(r.method || []).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="muted">No method yet.</li>'}</ol>`;
+  <h2>How to make it</h2>
+  <ol class="card steps method">${(r.method || []).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="muted">No method yet. Tap Edit to add the steps.</li>'}</ol>
+  ${r.servings !== state.settings.household && (r.method || []).length ? `<p class="small muted">Amounts in the steps are for ${r.servings} servings; the ingredient list above is for ${state.settings.household}.</p>` : ''}
+  ${r.source ? `<p class="small"><a href="${esc(r.source)}" target="_blank" rel="noopener">Original recipe</a> · ${esc(new URL(r.source).hostname.replace(/^www\./, ''))}</p>` : ''}`;
 }
 
 function viewRecipeEdit(id) {
   if (id !== 'new' && !recipeMap(state).has(id)) return `<a class="back" href="#recipes">‹ Recipes</a><p>Recipe not found.</p>`;
   if (!ui.draft || ui.draft._for !== id) {
     const base = id === 'new'
-      ? { id: 'new', name: '', servings: 4, minutes: 30, tags: [], kcal: '', protein: '', ingredients: [{ id: '', qty: '' }], method: [] }
+      ? { id: 'new', name: '', servings: state.settings.household || 4, minutes: 30, tags: [], kcal: '', protein: '', ingredients: [], method: [] }
       : clone(recipeMap(state).get(id) || {});
-    ui.draft = { ...base, _for: id };
+    ui.draft = { ...base, paste: '', _for: id };
   }
   const d = ui.draft;
   d.tags = d.tags || [];
+  const isNew = id === 'new';
   const options = [...state.ingredients].sort((a, b) => a.name.localeCompare(b.name));
   const unitOf = (iid) => state.ingredients.find((i) => i.id === iid)?.unit || '';
-  const rows = d.ingredients.map((row, n) => `
-    <div class="ing-row">
-      <select data-draft-ing="${n}" aria-label="Ingredient ${n + 1}"><option value="">Choose…</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === row.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>
-      <input type="number" inputmode="decimal" step="any" min="0" value="${esc(row.qty)}" data-draft-qty="${n}" aria-label="Quantity ${n + 1}">
-      <span class="small muted">${esc(unitOf(row.id) === 'each' ? '×' : unitOf(row.id))}</span>
-      <button type="button" class="icon-btn" data-act="draft-remove" data-n="${n}" aria-label="Remove ingredient">${ICON.x}</button>
-    </div>`).join('');
+  const unitLabel = (u) => (u === 'each' ? '×' : u);
+  const rows = d.ingredients.map((row, n) => {
+    const isNewIng = row.id === NEW_ING;
+    const missingQty = row.id && !(parseFloat(row.qty) > 0);
+    return `
+    <div class="ing-block ${missingQty ? 'needs' : ''}">
+      <div class="ing-row">
+        <select data-draft-ing="${n}" aria-label="Ingredient ${n + 1}"><option value="">Choose…</option><option value="${NEW_ING}" ${isNewIng ? 'selected' : ''}>+ New ingredient</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === row.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>
+        <input type="number" inputmode="decimal" step="any" min="0" value="${esc(row.qty)}" placeholder="?" data-draft-qty="${n}" aria-label="Quantity ${n + 1}">
+        <span class="small muted">${esc(unitLabel(isNewIng ? row.newUnit : unitOf(row.id)))}</span>
+        <button type="button" class="icon-btn" data-act="draft-remove" data-n="${n}" aria-label="Remove ingredient">${ICON.x}</button>
+      </div>
+      ${row.src ? `<div class="src">from “${esc(row.src)}”${missingQty ? ' · <strong>add an amount</strong>' : ''}</div>` : ''}
+      ${isNewIng ? `<div class="new-ing">
+        <input placeholder="Ingredient name" value="${esc(row.newName || '')}" data-draft-new="${n}" data-k="newName" aria-label="New ingredient name">
+        <div class="grid3">
+          <select data-draft-new="${n}" data-k="newUnit" aria-label="Measured in">${[['g', 'grams'], ['ml', 'ml'], ['each', 'items']].map(([v, l]) => `<option value="${v}" ${row.newUnit === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          <input type="number" inputmode="decimal" step="any" min="0" placeholder="Pack size" value="${esc(row.newSize || '')}" data-draft-new="${n}" data-k="newSize" aria-label="Pack size">
+          <input type="number" inputmode="decimal" step="0.01" min="0" placeholder="£ at ${esc(storeName())}" value="${esc(row.newPrice || '')}" data-draft-new="${n}" data-k="newPrice" aria-label="Pack price">
+        </div>
+        <select data-draft-new="${n}" data-k="newAisle" aria-label="Aisle">${state.aisles.map((a) => `<option ${row.newAisle === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+  const fromLink = `
+    <div class="field"><span class="small muted"><strong>From a website</strong></span>
+      <div class="row"><input type="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://www.bbcgoodfood.com/recipes/…" value="${esc(d.url || '')}" data-draft="url" aria-label="Recipe link" class="grow">
+      <button type="button" class="btn primary" data-act="import-url" ${ui.importing ? 'disabled' : ''}>${ui.importing ? 'Getting…' : 'Import'}</button></div>
+      ${ui.importFailed ? `<div class="notice small">That page couldn’t be read. Open it, select the ingredients and method, copy, and paste them below. <a href="${esc(ui.importFailed)}" target="_blank" rel="noopener">Open the page</a></div>` : ''}
+    </div>`;
+  const quick = `
+    <div class="field"><span class="small muted"><strong>${isNew ? 'Or paste the recipe text' : 'Add ingredients from text'}</strong></span>
+      <textarea class="paste" data-draft="paste" placeholder="${isNew ? 'Paste a whole recipe from a website or Notes, or type the ingredients one per line:\n500g beef mince\n2 onions\n1 tin chopped tomatoes\n300g spaghetti' : 'One per line, e.g.\n2 carrots\n1 tin chickpeas'}">${esc(d.paste || '')}</textarea>
+      <button type="button" class="btn block" data-act="parse-paste">${isNew ? 'Fill in the recipe' : 'Add these ingredients'}</button>
+    </div>`;
   return `
-  <a class="back" href="${id === 'new' ? '#recipes' : '#recipe/' + esc(id)}">‹ Cancel</a>
-  <h1>${id === 'new' ? 'New recipe' : 'Edit recipe'}</h1>
+  <a class="back" href="${isNew ? '#recipes' : '#recipe/' + esc(id)}">‹ Cancel</a>
+  <h1>${isNew ? 'New recipe' : 'Edit recipe'}</h1>
   <form data-form="recipe">
+    ${isNew ? fromLink + quick : ''}
     <label class="field"><span>Name</span><input name="name" required value="${esc(d.name)}" data-draft="name"></label>
     <div class="grid2">
-      <label class="field"><span>Serves</span><input name="servings" type="number" min="1" step="1" required value="${esc(d.servings)}" data-draft="servings"></label>
-      <label class="field"><span>Minutes</span><input name="minutes" type="number" min="0" step="5" value="${esc(d.minutes)}" data-draft="minutes"></label>
-      <label class="field"><span>kcal per serving</span><input name="kcal" type="number" min="0" value="${esc(d.kcal)}" data-draft="kcal"></label>
-      <label class="field"><span>Protein (g) per serving</span><input name="protein" type="number" min="0" value="${esc(d.protein)}" data-draft="protein"></label>
+      <label class="field"><span>Serves</span><input name="servings" type="number" inputmode="numeric" min="1" step="1" required value="${esc(d.servings)}" data-draft="servings"></label>
+      <label class="field"><span>Minutes</span><input name="minutes" type="number" inputmode="numeric" min="0" step="5" value="${esc(d.minutes)}" data-draft="minutes"></label>
     </div>
-    <div class="field"><span class="small muted"><strong>Suitable for</strong></span>
-      <div class="chips">${DIETS.map(([t, label]) => `<button type="button" class="chip diet ${d.tags.includes(t) ? 'on' : ''}" data-act="draft-tag" data-tag="${t}">${label}</button>`).join('')}</div></div>
-    <h2>Ingredients <span class="small muted">(amounts for the servings above)</span></h2>
-    ${rows}
+    <h2>Ingredients <span class="small muted">(for ${esc(d.servings || '?')} servings)</span></h2>
+    ${rows || '<p class="small muted">None yet. Paste above, or add them one at a time.</p>'}
     <button type="button" class="btn sm" data-act="draft-add">+ Ingredient</button>
-    <p class="small muted">Missing an ingredient? Add it in <a href="#price-edit/new">Prices</a> first.</p>
-    <label class="field"><span>Method, one step per line</span><textarea data-draft="method">${esc((d.method || []).join('\n'))}</textarea></label>
+    ${isNew ? '' : quick}
+    <label class="field"><span>Method, one step per line (optional)</span><textarea data-draft="method">${esc((d.method || []).join('\n'))}</textarea></label>
+    <details class="field"><summary class="small"><strong>Diet tags and nutrition</strong> (optional)</summary>
+      <div class="chips" style="margin-top:10px">${DIETS.map(([t, label]) => `<button type="button" class="chip diet ${d.tags.includes(t) ? 'on' : ''}" data-act="draft-tag" data-tag="${t}">${label}</button>`).join('')}</div>
+      <div class="grid2">
+        <label class="field"><span>kcal per serving</span><input name="kcal" type="number" inputmode="numeric" min="0" value="${esc(d.kcal ?? '')}" data-draft="kcal"></label>
+        <label class="field"><span>Protein (g) per serving</span><input name="protein" type="number" inputmode="numeric" min="0" value="${esc(d.protein ?? '')}" data-draft="protein"></label>
+      </div>
+    </details>
     <div class="btns"><button class="btn primary" type="submit">Save recipe</button></div>
-    ${id !== 'new' ? `<div class="btns"><button type="button" class="btn danger" data-act="delete-recipe" data-id="${esc(id)}">Delete recipe</button></div>` : ''}
+    ${isNew ? '' : `<div class="btns"><button type="button" class="btn danger" data-act="delete-recipe" data-id="${esc(id)}">Delete recipe</button></div>`}
   </form>`;
+}
+
+const NEW_ING = '__new';
+
+// Read pasted text into the draft: name, servings, ingredients, method.
+function parsePaste() {
+  const text = (ui.draft.paste || '').trim();
+  if (!text) return toast('Paste a recipe or some ingredients first');
+  ui.draft.paste = '';
+  applyParsed(splitRecipeText(text));
+}
+
+async function importUrl() {
+  const d = ui.draft;
+  const url = normaliseUrl(d.url);
+  if (!url) return toast('Paste a recipe link first, starting https://');
+  ui.importing = true; render();
+  try {
+    const rec = await importFromUrl(url);
+    ui.draft.url = '';
+    applyParsed(rec);
+  } catch (err) {
+    ui.importFailed = url;
+    toast(`${err.message}. Copy the recipe from the page and paste it instead.`);
+  } finally { ui.importing = false; render(); }
+}
+
+function applyParsed({ name, servings, minutes, ingLines, method, source }) {
+  const d = ui.draft;
+  const store = state.settings.store;
+  if (name && !d.name) d.name = name;
+  if (servings && d._for === 'new') d.servings = servings;
+  if (minutes && d._for === 'new') d.minutes = minutes;
+  if (source) d.source = source;
+  if (method.length && !(d.method || []).some(Boolean)) d.method = method;
+  const rows = d.ingredients.filter((r) => r.id || r.qty);
+  let matched = 0;
+  let unknown = 0;
+  for (const line of ingLines) {
+    const p = parseLine(line);
+    const ing = matchIngredient(p.text, state.ingredients);
+    if (ing) {
+      const qty = toQty(p, ing, store);
+      const same = rows.find((r) => r.id === ing.id);
+      if (same && qty != null && parseFloat(same.qty) > 0) { same.qty = Math.round((parseFloat(same.qty) + qty) * 100) / 100; same.src += `; ${p.raw}`; } else rows.push({ id: ing.id, qty: qty ?? '', src: p.raw });
+      matched++;
+    } else {
+      const u = p.unit === 'kg' || p.unit === 'g' ? 'g' : p.unit === 'l' || p.unit === 'ml' ? 'ml' : 'each';
+      const amt = isNaN(p.amount) ? '' : p.amount * p.count * (p.unit === 'kg' || p.unit === 'l' ? 1000 : 1);
+      const nm = p.text.replace(/^./, (c) => c.toUpperCase());
+      rows.push({ id: NEW_ING, qty: amt, src: p.raw, newName: nm, newUnit: u, newAisle: state.aisles[0] });
+      unknown++;
+    }
+  }
+  d.ingredients = rows;
+  ui.importFailed = null;
+  render();
+  const missing = rows.filter((r) => r.id && !(parseFloat(r.qty) > 0)).length;
+  const bits = [`${matched} ingredient${matched === 1 ? '' : 's'} found`];
+  if (unknown) bits.push(`${unknown} new`);
+  if (missing) bits.push(`${missing} need an amount`);
+  toast(bits.join(' · '));
 }
 
 // -------------------------------------------------------------- Prices ----
@@ -296,7 +399,10 @@ function viewSettings() {
       <label class="field"><span>Weekly budget (£)</span><input type="number" inputmode="decimal" min="0" step="1" value="${esc(s.budget)}" data-setting="budget"></label>
       <label class="field"><span>People</span><input type="number" inputmode="numeric" min="1" max="12" step="1" value="${esc(s.household)}" data-setting="household"></label>
     </div>
-    <label class="field"><span>Supermarket</span><select data-setting="store">${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.store ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+    <div class="grid2">
+      <label class="field"><span>Supermarket</span><select data-setting="store">${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.store ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Compare with</span><select data-setting="compareStore"><option value="">None</option>${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.compareStore ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+    </div>
   </section>
   <h2>Diet</h2>
   <p class="small muted">Auto-plan only picks recipes tagged with every diet you choose.</p>
@@ -387,6 +493,8 @@ const actions = {
     state.plan.days[i] = { recipeId: el.dataset.id, locked: false };
     persist(); toast(`Added to ${DAYS[i]}`);
   },
+  'parse-paste': parsePaste,
+  'import-url': importUrl,
   'draft-add': () => { ui.draft.ingredients.push({ id: '', qty: '' }); render(); },
   'draft-remove': (el) => { ui.draft.ingredients.splice(+el.dataset.n, 1); render(); },
   'draft-tag': (el) => {
@@ -475,7 +583,12 @@ document.addEventListener('change', async (e) => {
       toast('Backup imported'); go('#plan');
     } catch (err) { toast(err.message || 'Import failed'); }
   } else if (t.dataset.draftIng !== undefined) {
-    ui.draft.ingredients[+t.dataset.draftIng].id = t.value; render();
+    const row = ui.draft.ingredients[+t.dataset.draftIng];
+    row.id = t.value;
+    if (t.value === NEW_ING) { row.newUnit = row.newUnit || 'g'; row.newAisle = row.newAisle || state.aisles[0]; }
+    render();
+  } else if (t.dataset.draftNew !== undefined && t.tagName === 'SELECT') {
+    ui.draft.ingredients[+t.dataset.draftNew][t.dataset.k] = t.value; render();
   }
 });
 
@@ -495,6 +608,8 @@ document.addEventListener('input', (e) => {
     ui.draft[k] = k === 'method' ? t.value.split('\n') : t.value;
   } else if (t.dataset.draftQty !== undefined) {
     ui.draft.ingredients[+t.dataset.draftQty].qty = t.value;
+  } else if (t.dataset.draftNew !== undefined && t.tagName === 'INPUT') {
+    ui.draft.ingredients[+t.dataset.draftNew][t.dataset.k] = t.value;
   }
 });
 
@@ -507,9 +622,29 @@ document.addEventListener('submit', (e) => {
 
 function saveRecipe() {
   const d = ui.draft;
-  const ingredients = d.ingredients.filter((x) => x.id && parseFloat(x.qty) > 0).map((x) => ({ id: x.id, qty: parseFloat(x.qty) }));
   if (!d.name.trim()) return toast('Give the recipe a name');
-  if (!ingredients.length) return toast('Add at least one ingredient with an amount');
+  const rows = d.ingredients.filter((x) => x.id);
+  const noQty = rows.find((x) => !(parseFloat(x.qty) > 0));
+  if (noQty) {
+    const nm = noQty.id === NEW_ING ? noQty.newName : state.ingredients.find((i) => i.id === noQty.id)?.name;
+    return toast(`Add an amount for ${nm || 'every ingredient'}`);
+  }
+  const unnamed = rows.find((x) => x.id === NEW_ING && !String(x.newName || '').trim());
+  if (unnamed) return toast('Give each new ingredient a name');
+  if (!rows.length) return toast('Add at least one ingredient');
+  // Create any new ingredients first, with a price for this supermarket if given.
+  const store = state.settings.store;
+  const ingredients = rows.map((x) => {
+    if (x.id !== NEW_ING) return { id: x.id, qty: parseFloat(x.qty) };
+    const size = parseFloat(x.newSize);
+    const price = parseFloat(x.newPrice);
+    const name = x.newName.trim();
+    const existing = state.ingredients.find((i) => i.name.toLowerCase() === name.toLowerCase());
+    if (existing) return { id: existing.id, qty: parseFloat(x.qty) };
+    const ing = { id: slug(name), name, unit: x.newUnit || 'g', aisle: x.newAisle || state.aisles[0], staple: false, packs: size > 0 && price >= 0 ? { [store]: { size, price } } : {}, aliases: [], updatedAt: now() };
+    state.ingredients.push(ing);
+    return { id: ing.id, qty: parseFloat(x.qty) };
+  });
   const rec = {
     id: d._for === 'new' ? slug(d.name) : d._for,
     name: d.name.trim(),
@@ -520,6 +655,7 @@ function saveRecipe() {
     protein: parseInt(d.protein, 10) || null,
     ingredients,
     method: (d.method || []).map((s) => s.trim()).filter(Boolean),
+    ...(d.source ? { source: d.source } : {}),
     updatedAt: now(),
   };
   const i = state.recipes.findIndex((r) => r.id === rec.id);
