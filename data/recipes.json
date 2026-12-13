@@ -179,7 +179,7 @@
    "id": "chilli",
    "name": "Chilli con carne",
    "servings": 4,
-   "minutes": 45,
+   "minutes": 60,
    "tags": [
     "gluten-free",
     "dairy-free"
@@ -188,56 +188,70 @@
    "protein": 38,
    "ingredients": [
     {
-     "id": "beef-mince",
-     "qty": 500
-    },
-    {
-     "id": "kidney-beans",
-     "qty": 800
-    },
-    {
-     "id": "chopped-tomatoes",
-     "qty": 400
-    },
-    {
      "id": "onion",
-     "qty": 150
+     "qty": 300
     },
     {
      "id": "pepper",
      "qty": 1
     },
     {
-     "id": "rice",
-     "qty": 300
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "oil",
+     "qty": 15
     },
     {
      "id": "chilli-powder",
-     "qty": 5
+     "qty": 4
+    },
+    {
+     "id": "paprika",
+     "qty": 3
     },
     {
      "id": "cumin",
      "qty": 3
     },
     {
-     "id": "tomato-puree",
-     "qty": 30
+     "id": "beef-mince",
+     "qty": 500
     },
     {
      "id": "stock-cube",
      "qty": 1
     },
     {
-     "id": "oil",
-     "qty": 15
+     "id": "chopped-tomatoes",
+     "qty": 400
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 1
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 30
+    },
+    {
+     "id": "kidney-beans",
+     "qty": 800
+    },
+    {
+     "id": "rice",
+     "qty": 300
     }
    ],
    "method": [
-    "Fry the onion and chopped pepper in the oil for 5 minutes.",
-    "Add the mince and brown it, then the chilli powder, cumin and tomato puree.",
-    "Add the tomatoes, drained beans and crumbled stock cube with 150ml water. Simmer for 25 minutes.",
-    "Serve with the rice."
-   ]
+    "Chop the onions and pepper and crush the garlic. Soften the onions in the oil in a large pan for about 5 minutes, then add the garlic, pepper, chilli powder, paprika and cumin and cook for 5 more minutes.",
+    "Turn up the heat, add the mince and brown it well, breaking it up as it cooks.",
+    "Crumble the stock cube into 300ml hot water and pour it in with the chopped tomatoes, oregano (or mixed herbs), a teaspoon of sugar if you have it, and the tomato puree. Bring to the boil, then cover and simmer gently for 20 minutes, stirring now and then.",
+    "Drain and rinse the kidney beans, stir them in and simmer uncovered for 10 more minutes. Season, then rest for 10 minutes before serving with the rice."
+   ],
+   "source": "https://www.bbcgoodfood.com/recipes/chilli-con-carne-recipe",
+   "sourceName": "BBC Good Food"
   },
   {
    "id": "sausage-mash",
@@ -1626,6 +1640,200 @@
    "sourceName": "HelloFresh",
    "rating": 4.5,
    "ratingCount": 3800
+  },
+  {
+   "id": "salmon-wine-cream",
+   "name": "Salmon in white wine and cream sauce",
+   "servings": 4,
+   "minutes": 25,
+   "tags": [
+    "pescatarian",
+    "gluten-free"
+   ],
+   "kcal": 640,
+   "protein": 34,
+   "ingredients": [
+    {
+     "id": "salmon",
+     "qty": 480
+    },
+    {
+     "id": "butter",
+     "qty": 30
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "white-wine",
+     "qty": 120
+    },
+    {
+     "id": "double-cream",
+     "qty": 120
+    },
+    {
+     "id": "sundried-tomatoes",
+     "qty": 60
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 0.5
+    },
+    {
+     "id": "spinach",
+     "qty": 40
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Put the rice on. Pat the salmon dry and season with salt and pepper.",
+    "Melt the butter in a frying pan on a high heat. Sear the salmon skin side down first, then turn and brown the other side; it doesn't need to be cooked through yet. Lift it out.",
+    "Turn the heat to low, soften the garlic, then add the wine (or 120ml stock), the cream and the sun-dried tomatoes. Simmer gently.",
+    "Put the salmon back in, season the sauce with salt and a pinch of cayenne or chilli powder.",
+    "Add the spinach and lemon juice. As soon as the spinach wilts and the salmon is cooked through, serve with the rice (or new potatoes)."
+   ]
+  },
+  {
+   "id": "lettuce-wraps",
+   "name": "Chinese pork lettuce wraps",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 420,
+   "protein": 26,
+   "ingredients": [
+    {
+     "id": "pork-mince",
+     "qty": 450
+    },
+    {
+     "id": "water-chestnuts",
+     "qty": 110
+    },
+    {
+     "id": "onion",
+     "qty": 80
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    },
+    {
+     "id": "ginger",
+     "qty": 15
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "mushrooms",
+     "qty": 60
+    },
+    {
+     "id": "iceberg",
+     "qty": 1
+    },
+    {
+     "id": "oil",
+     "qty": 20
+    },
+    {
+     "id": "oyster-sauce",
+     "qty": 30
+    },
+    {
+     "id": "white-wine",
+     "qty": 30
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 15
+    },
+    {
+     "id": "sesame-oil",
+     "qty": 5
+    },
+    {
+     "id": "rice",
+     "qty": 200
+    }
+   ],
+   "method": [
+    "Mix the sauce: oyster sauce, Shaoxing wine (or dry sherry or white wine), soy sauce and sesame oil. Put the rice on if you're having some.",
+    "Finely chop the water chestnuts, onion, mushrooms and spring onion. Separate the lettuce into whole cup-shaped leaves, rinse and pat dry.",
+    "Heat the oil in a wok on a high heat. Fry the ginger and garlic for a few seconds, then add the pork and fry, breaking it up, until browned.",
+    "Add the onion, mushrooms and water chestnuts and stir-fry for 2 minutes, then pour in the sauce and toss until glossy. Stir in the spring onion.",
+    "Spoon into the lettuce cups at the table. Works just as well with chicken or turkey mince."
+   ]
+  },
+  {
+   "id": "crispy-chicken-rice",
+   "name": "Crispy chicken and rice with plum sauce",
+   "servings": 4,
+   "minutes": 25,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 650,
+   "protein": 40,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 500
+    },
+    {
+     "id": "garlic-powder",
+     "qty": 3
+    },
+    {
+     "id": "paprika",
+     "qty": 3
+    },
+    {
+     "id": "cornflour",
+     "qty": 40
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 45
+    },
+    {
+     "id": "oil",
+     "qty": 60
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "plum-sauce",
+     "qty": 80
+    }
+   ],
+   "method": [
+    "Put the rice on. Slice the chicken into thin strips and toss with 1 tbsp soy sauce, the garlic granules and paprika.",
+    "Add the cornflour and toss until every piece is coated and dry.",
+    "Heat the oil (groundnut is ideal) in a large frying pan or wok on a high heat. Fry the chicken in batches for 4 to 5 minutes, turning, until crisp and golden and cooked through. Drain on kitchen paper.",
+    "Serve on the rice, drizzled with plum sauce and the rest of the soy sauce."
+   ]
   },
   {
    "id": "cheesy-bean-jackets",

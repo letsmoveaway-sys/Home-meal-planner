@@ -1754,6 +1754,387 @@
    ]
   },
   {
+   "id": "pork-mince",
+   "name": "Pork mince",
+   "unit": "g",
+   "aisle": "Meat & fish",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 500,
+     "price": 2.44
+    },
+    "morrisons": {
+     "size": 500,
+     "price": 2.79
+    },
+    "tesco": {
+     "size": 500,
+     "price": 2.75
+    },
+    "sainsburys": {
+     "size": 500,
+     "price": 2.74
+    },
+    "asda": {
+     "size": 500,
+     "price": 2.69
+    },
+    "aldi": {
+     "size": 500,
+     "price": 2.34
+    }
+   },
+   "aliases": [
+    "pork mince",
+    "minced pork",
+    "ground pork"
+   ]
+  },
+  {
+   "id": "iceberg",
+   "name": "Iceberg lettuce",
+   "unit": "each",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 1,
+     "price": 0.54
+    },
+    "morrisons": {
+     "size": 1,
+     "price": 0.64
+    },
+    "tesco": {
+     "size": 1,
+     "price": 0.65
+    },
+    "sainsburys": {
+     "size": 1,
+     "price": 0.64
+    },
+    "asda": {
+     "size": 1,
+     "price": 0.64
+    },
+    "aldi": {
+     "size": 1,
+     "price": 0.59
+    }
+   },
+   "aliases": [
+    "iceberg lettuce",
+    "iceberg",
+    "lettuce",
+    "little gem",
+    "little gem lettuce"
+   ]
+  },
+  {
+   "id": "water-chestnuts",
+   "name": "Water chestnuts (225g tin)",
+   "unit": "g",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 140,
+     "price": 0.84
+    },
+    "morrisons": {
+     "size": 140,
+     "price": 0.94
+    },
+    "tesco": {
+     "size": 140,
+     "price": 0.95
+    },
+    "sainsburys": {
+     "size": 140,
+     "price": 0.99
+    },
+    "asda": {
+     "size": 140,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 140,
+     "price": 0.79
+    }
+   },
+   "aliases": [
+    "water chestnuts",
+    "water chestnut"
+   ]
+  },
+  {
+   "id": "oyster-sauce",
+   "name": "Oyster sauce",
+   "unit": "ml",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 150,
+     "price": 1.04
+    },
+    "morrisons": {
+     "size": 150,
+     "price": 1.19
+    },
+    "tesco": {
+     "size": 150,
+     "price": 1.2
+    },
+    "sainsburys": {
+     "size": 150,
+     "price": 1.19
+    },
+    "asda": {
+     "size": 150,
+     "price": 1.14
+    },
+    "aldi": {
+     "size": 150,
+     "price": 1.04
+    }
+   },
+   "aliases": [
+    "oyster sauce"
+   ]
+  },
+  {
+   "id": "plum-sauce",
+   "name": "Plum sauce",
+   "unit": "ml",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 150,
+     "price": 1.04
+    },
+    "morrisons": {
+     "size": 150,
+     "price": 1.29
+    },
+    "tesco": {
+     "size": 150,
+     "price": 1.25
+    },
+    "sainsburys": {
+     "size": 150,
+     "price": 1.29
+    },
+    "asda": {
+     "size": 150,
+     "price": 1.14
+    },
+    "aldi": {
+     "size": 150,
+     "price": 1.09
+    }
+   },
+   "aliases": [
+    "plum sauce",
+    "hoisin sauce",
+    "hoisin"
+   ]
+  },
+  {
+   "id": "sundried-tomatoes",
+   "name": "Sun-dried tomatoes in oil",
+   "unit": "g",
+   "aisle": "Tins & jars",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 280,
+     "price": 1.64
+    },
+    "morrisons": {
+     "size": 280,
+     "price": 1.84
+    },
+    "tesco": {
+     "size": 280,
+     "price": 1.85
+    },
+    "sainsburys": {
+     "size": 280,
+     "price": 1.99
+    },
+    "asda": {
+     "size": 280,
+     "price": 1.79
+    },
+    "aldi": {
+     "size": 280,
+     "price": 1.59
+    }
+   },
+   "aliases": [
+    "sun dried tomatoes",
+    "sun-dried tomatoes",
+    "sundried tomatoes"
+   ]
+  },
+  {
+   "id": "cornflour",
+   "name": "Cornflour",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 250,
+     "price": 0.79
+    },
+    "morrisons": {
+     "size": 250,
+     "price": 0.99
+    },
+    "tesco": {
+     "size": 250,
+     "price": 0.95
+    },
+    "sainsburys": {
+     "size": 250,
+     "price": 0.99
+    },
+    "asda": {
+     "size": 250,
+     "price": 0.89
+    },
+    "aldi": {
+     "size": 250,
+     "price": 0.79
+    }
+   },
+   "aliases": [
+    "cornflour",
+    "cornstarch",
+    "corn flour"
+   ]
+  },
+  {
+   "id": "garlic-powder",
+   "name": "Garlic granules",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 50,
+     "price": 0.84
+    },
+    "morrisons": {
+     "size": 50,
+     "price": 0.94
+    },
+    "tesco": {
+     "size": 50,
+     "price": 0.95
+    },
+    "sainsburys": {
+     "size": 50,
+     "price": 0.99
+    },
+    "asda": {
+     "size": 50,
+     "price": 0.89
+    },
+    "aldi": {
+     "size": 50,
+     "price": 0.79
+    }
+   },
+   "aliases": [
+    "garlic powder",
+    "garlic granules"
+   ]
+  },
+  {
+   "id": "sesame-oil",
+   "name": "Toasted sesame oil",
+   "unit": "ml",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 250,
+     "price": 1.54
+    },
+    "morrisons": {
+     "size": 250,
+     "price": 1.79
+    },
+    "tesco": {
+     "size": 250,
+     "price": 1.7
+    },
+    "sainsburys": {
+     "size": 250,
+     "price": 1.79
+    },
+    "asda": {
+     "size": 250,
+     "price": 1.69
+    },
+    "aldi": {
+     "size": 250,
+     "price": 1.49
+    }
+   },
+   "aliases": [
+    "sesame oil",
+    "toasted sesame oil"
+   ]
+  },
+  {
+   "id": "white-wine",
+   "name": "Dry white wine (for cooking)",
+   "unit": "ml",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 750,
+     "price": 4.29
+    },
+    "morrisons": {
+     "size": 750,
+     "price": 5.14
+    },
+    "tesco": {
+     "size": 750,
+     "price": 5.0
+    },
+    "sainsburys": {
+     "size": 750,
+     "price": 5.04
+    },
+    "asda": {
+     "size": 750,
+     "price": 4.79
+    },
+    "aldi": {
+     "size": 750,
+     "price": 4.44
+    }
+   },
+   "aliases": [
+    "white wine",
+    "dry white wine",
+    "cooking wine",
+    "shaoxing wine",
+    "shaoxing",
+    "rice wine",
+    "dry sherry"
+   ]
+  },
+  {
    "id": "ginger",
    "name": "Ginger paste",
    "unit": "g",
@@ -1908,7 +2289,10 @@
     "olive oil",
     "vegetable oil",
     "sunflower oil",
-    "rapeseed oil"
+    "rapeseed oil",
+    "groundnut oil",
+    "peanut oil",
+    "nut oil"
    ]
   },
   {

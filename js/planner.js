@@ -23,7 +23,7 @@ export const PROTEINS = [
   ['chicken', 'Chicken', ['chicken-thigh', 'chicken-breast']],
   ['fish', 'Salmon & fish', ['salmon', 'white-fish', 'tuna', 'fish-fingers']],
   ['beef', 'Beef', ['beef-mince']],
-  ['pork', 'Pork', ['pork-sausages', 'bacon']],
+  ['pork', 'Pork', ['pork-sausages', 'bacon', 'pork-mince']],
   ['veggie', 'Veggie', []],
 ];
 export function proteinOf(recipe) {
