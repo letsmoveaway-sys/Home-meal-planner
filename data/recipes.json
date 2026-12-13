@@ -1569,6 +1569,65 @@
    ]
   },
   {
+   "id": "bacon-pesto-pasta",
+   "name": "Creamy bacon pesto pasta",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "easy"
+   ],
+   "kcal": 760,
+   "protein": 32,
+   "ingredients": [
+    {
+     "id": "pasta",
+     "qty": 400
+    },
+    {
+     "id": "bacon",
+     "qty": 200
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "double-cream",
+     "qty": 150
+    },
+    {
+     "id": "peas",
+     "qty": 240
+    },
+    {
+     "id": "pesto",
+     "qty": 100
+    },
+    {
+     "id": "parmesan",
+     "qty": 60
+    },
+    {
+     "id": "oil",
+     "qty": 10
+    }
+   ],
+   "method": [
+    "Cook the pasta, adding the frozen peas for the last 2 minutes. Drain, keeping a mug of the water.",
+    "Meanwhile fry the chopped bacon in the oil until golden, 4 to 5 minutes. Pour off any extra fat and add the garlic for 30 seconds.",
+    "Crumble in the stock cube, add the cream and 150ml of the pasta water and bubble for 2 minutes.",
+    "Take off the heat, stir in the pasta and peas, the pesto and most of the cheese. Serve with the rest of the cheese on top."
+   ],
+   "source": "https://www.hellofresh.co.uk/recipes/creamy-bacon-pesto-pasta-634ec931d60c92f32eff1cb1",
+   "sourceName": "HelloFresh",
+   "rating": 4.5,
+   "ratingCount": 3800
+  },
+  {
    "id": "cheesy-bean-jackets",
    "name": "Jacket potatoes with cheesy beans",
    "servings": 4,

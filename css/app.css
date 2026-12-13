@@ -216,3 +216,5 @@ ol.method li { margin: 10px 0; line-height: 1.55; }
 .compare { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .rating { color: #b7791f; font-weight: 600; white-space: nowrap; }
 .tag.easy { background: var(--accent-soft); color: var(--accent); }
+.receipt-line select { margin: 6px 0 2px; padding: 8px; min-height: 40px; }
+.receipt-line.off .name { color: var(--muted); }
