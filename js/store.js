@@ -185,12 +185,14 @@ function migrate(s, seed) {
   }
   if ((s.schema || 1) < 7) {
     // v7: batch cooking (Dan's spag bol and the chilli make two dinners), and
-    // meat amounts rounded to standard packs (chicken thighs now 600g packs).
+    // meat amounts rounded to standard packs, chicken breast instead of thighs
+    // (the household rarely buys thighs).
     // Only recipes and prices that were never edited are updated. Adds celery.
     addNewSeed(s, seed);
     const sig = (r) => r.ingredients.map((x) => `${x.id}:${x.qty}`).join('|');
     const OLD = {
       'spag-bol': 'beef-mince:500|onion:150|carrot:150|chopped-tomatoes:800|spaghetti:400|garlic:0.5|tomato-puree:30|mixed-herbs:2|stock-cube:1|oil:15',
+      'chicken-traybake': 'chicken-thigh:600|potato:800|pepper:2|onion:150|oil:30|paprika:4|garlic:0.5|salt-pepper:2',
       chilli: 'onion:300|pepper:1|garlic:0.2|oil:15|chilli-powder:4|paprika:3|cumin:3|beef-mince:500|stock-cube:1|chopped-tomatoes:400|mixed-herbs:1|tomato-puree:30|kidney-beans:800|rice:300',
       fajitas: 'chicken-breast:500|pepper:3|onion:150|wraps:8|cheddar:100|yoghurt:150|paprika:4|cumin:3|oil:15',
       carbonara: 'pasta:400|bacon:200|mushrooms:250|eggs:3|cheddar:60|garlic:0.25|salt-pepper:2',

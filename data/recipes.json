@@ -87,8 +87,8 @@
    "protein": 38,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "potato",
@@ -744,8 +744,8 @@
    "protein": 36,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "egg-noodles",
@@ -906,8 +906,8 @@
    "protein": 44,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "yoghurt",
@@ -986,8 +986,8 @@
      "qty": 75
     },
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "coconut-milk",
@@ -1046,8 +1046,8 @@
    "protein": 30,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "thai-curry-paste",
@@ -1104,8 +1104,8 @@
    "protein": 33,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "onion",
@@ -1297,8 +1297,8 @@
    "protein": 46,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "yoghurt",
@@ -1373,8 +1373,8 @@
    "protein": 42,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "lemon",
@@ -2031,6 +2031,84 @@
    "leftover": [
     "chicken-breast"
    ]
+  },
+  {
+   "id": "satay-traybake",
+   "name": "Chicken satay traybake",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "dairy-free"
+   ],
+   "kcal": 775,
+   "protein": 48,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "pepper",
+     "qty": 3
+    },
+    {
+     "id": "onion",
+     "qty": 75
+    },
+    {
+     "id": "thai-curry-paste",
+     "qty": 60
+    },
+    {
+     "id": "curry-powder",
+     "qty": 3
+    },
+    {
+     "id": "lemon",
+     "qty": 1
+    },
+    {
+     "id": "fish-sauce",
+     "qty": 30
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 300
+    },
+    {
+     "id": "peanut-butter",
+     "qty": 60
+    },
+    {
+     "id": "garlic",
+     "qty": 0.3
+    },
+    {
+     "id": "ginger",
+     "qty": 15
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (or the air fryer to 200C). Dice the chicken, slice the peppers and onion (red onion is best).",
+    "In a baking tray, toss the chicken, peppers and onion with 2 tbsp of the red curry paste, the curry powder, half the lime juice, half the fish sauce and 4 tbsp of the coconut milk (or coconut cream) until coated.",
+    "Bake for 20 to 25 minutes (air fryer 12 to 15 minutes) until the chicken is cooked through and the peppers are tender. Put the rice on.",
+    "Mix the rest of the curry paste with the garlic, ginger, peanut butter, the rest of the lime juice and fish sauce, the rest of the coconut milk, and the chilli (fresh, sliced, or a pinch of flakes). Stir it through the tray.",
+    "Return to the oven for the last 10 minutes (air fryer 5 minutes) to heat the sauce through.",
+    "Serve with the rice, spooning over the extra sauce, topped with sliced spring onion."
+   ],
+   "sourceName": "Food In 5 | Bill"
   },
   {
    "id": "cheesy-bean-jackets",
