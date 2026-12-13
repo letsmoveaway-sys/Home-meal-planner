@@ -533,7 +533,8 @@ function viewSettings() {
       <button class="btn" data-act="export">Export backup</button>
       <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
     </div>
-    <div class="btns"><button class="btn danger" data-act="reset">Reset everything</button></div>
+    <div class="btns"><button class="btn" data-act="hard-reload">Get the latest version</button><button class="btn danger" data-act="reset">Reset everything</button></div>
+    <p class="small muted">“Get the latest version” refreshes the app itself and keeps your data.</p>
   </div>
   <p class="small muted">Prices are estimates for December 2026. Last saved ${esc(new Date(state.meta?.updatedAt || Date.now()).toLocaleString('en-GB'))}.</p>`;
 }
@@ -656,6 +657,7 @@ const actions = {
     readReceipt(text);
   },
   'receipt-apply': applyReceipt,
+  'hard-reload': () => window.hmpHardReload?.(),
   'receipt-reset': () => { ui.receipt = null; render(); },
   untick: () => { state.shopping.checked = {}; persist(); render(); },
   export: () => {
@@ -825,11 +827,19 @@ window.addEventListener('hashchange', () => { closeSheet(); render(); });
   try {
     state = await store.load();
     render();
+    clearTimeout(window.__hmpBoot);
   } catch (err) {
     console.error(err);
-    $view.innerHTML = `<div class="card"><h1>Couldn’t start</h1><p>${esc(err.message)}</p><p class="small muted">If you opened index.html straight from your files, run it from a web server instead (see README).</p></div>`;
+    $view.innerHTML = `<div class="card"><h1>Couldn’t start</h1><p>${esc(err.message)}</p><p class="small muted">Your data is safe. Try fetching a fresh copy of the app.</p><button class="btn primary block" onclick="window.hmpHardReload && window.hmpHardReload()">Fix and reload</button></div>`;
+    clearTimeout(window.__hmpBoot);
   }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // When a new version takes over, reload once so this page runs it too.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
   }
 })();

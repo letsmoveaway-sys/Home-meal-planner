@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever you change any file below, so phones pick up the update.
-const VERSION = 'hmp-v4';
+const VERSION = 'hmp-v5';
 const SHELL = [
   './',
   'index.html',
@@ -25,7 +25,11 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache, so every file in the new
+  // copy comes from the same deploy (a mix of old and new files breaks the app).
+  e.waitUntil(caches.open(VERSION)
+    .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -36,18 +40,29 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Stale-while-revalidate: answer from the cache straight away (works offline),
-// and refresh the cached copy in the background when online.
+// Network first: when online always use the latest files, so the app never
+// runs a mix of old and new code. Offline (or on a very slow connection) fall
+// back to the saved copy.
+const TIMEOUT_MS = 4000;
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    caches.open(VERSION).then(async (cache) => {
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    try {
+      const fresh = req.mode === 'navigate' ? req : new Request(req, { cache: 'no-cache' });
+      const res = await Promise.race([
+        fetch(fresh),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), TIMEOUT_MS)),
+      ]);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch {
       const cached = await cache.match(req, { ignoreSearch: true });
-      const network = fetch(req)
-        .then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })
-        .catch(() => cached || (req.mode === 'navigate' ? cache.match('index.html') : undefined));
-      return cached || network;
-    })
-  );
+      if (cached) return cached;
+      if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
 });

@@ -46,6 +46,29 @@
   <dialog id="sheet" class="sheet"></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 
+  <script>
+    // If the app hasn't started after a few seconds, offer a fix that clears
+    // the saved copy of the app (not your plan, recipes or prices) and reloads.
+    (function () {
+      var errors = [];
+      window.addEventListener('error', function (e) { errors.push(e.message || String(e)); });
+      window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason && e.reason.message || e.reason)); });
+      window.__hmpBoot = setTimeout(function () {
+        var v = document.getElementById('view');
+        if (!v || !/Loading/.test(v.textContent)) return;
+        v.innerHTML = '<div class="card"><h1>The app didn\u2019t load</h1><p>Your plan, recipes and prices are safe on this phone. Tap below to fetch a fresh copy of the app.</p>'
+          + '<button class="btn primary block" id="hmp-fix">Fix and reload</button>'
+          + (errors.length ? '<p class="small muted" style="margin-top:10px">Details: ' + errors.join(' | ').replace(/[<>&]/g, '') + '</p>' : '') + '</div>';
+        document.getElementById('hmp-fix').onclick = window.hmpHardReload;
+      }, 6000);
+      window.hmpHardReload = function () {
+        var jobs = [];
+        if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+        if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+        Promise.all(jobs).then(function () { location.replace(location.pathname + '?r=' + Date.now() + '#plan'); }, function () { location.reload(); });
+      };
+    })();
+  </script>
   <noscript><p class="loading">This app needs JavaScript turned on.</p></noscript>
   <script type="module" src="js/app.js"></script>
 </body>
