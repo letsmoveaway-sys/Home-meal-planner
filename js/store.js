@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 5;
+export const SCHEMA = 6;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -168,6 +168,10 @@ function migrate(s, seed) {
     const i = s.recipes.findIndex((r) => r.id === 'chilli');
     const fresh = seed.recipes.find((r) => r.id === 'chilli');
     if (i >= 0 && fresh && s.recipes[i].ingredients.map((x) => `${x.id}:${x.qty}`).join('|') === OLD_CHILLI) s.recipes[i] = fresh;
+  }
+  if ((s.schema || 1) < 6) {
+    // v6: roast chicken dinner with Yorkshire puddings and stuffing.
+    addNewSeed(s, seed);
   }
   s.schema = SCHEMA;
   return s;
