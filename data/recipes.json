@@ -331,7 +331,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "pepper",
@@ -602,7 +602,7 @@
     },
     {
      "id": "bacon",
-     "qty": 200
+     "qty": 300
     },
     {
      "id": "mushrooms",
@@ -745,7 +745,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 400
+     "qty": 600
     },
     {
      "id": "egg-noodles",
@@ -907,7 +907,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 750
+     "qty": 600
     },
     {
      "id": "yoghurt",
@@ -987,7 +987,7 @@
     },
     {
      "id": "chicken-thigh",
-     "qty": 500
+     "qty": 600
     },
     {
      "id": "coconut-milk",
@@ -1047,7 +1047,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 450
+     "qty": 600
     },
     {
      "id": "thai-curry-paste",
@@ -1105,7 +1105,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 500
+     "qty": 600
     },
     {
      "id": "onion",
@@ -1169,7 +1169,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "flour",
@@ -1233,7 +1233,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "flour",
@@ -1298,7 +1298,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 800
+     "qty": 600
     },
     {
      "id": "yoghurt",
@@ -1374,7 +1374,7 @@
    "ingredients": [
     {
      "id": "chicken-thigh",
-     "qty": 800
+     "qty": 600
     },
     {
      "id": "lemon",
@@ -1577,7 +1577,7 @@
     },
     {
      "id": "chicken-breast",
-     "qty": 300
+     "qty": 650
     },
     {
      "id": "pesto",
@@ -1619,7 +1619,7 @@
     },
     {
      "id": "bacon",
-     "qty": 200
+     "qty": 300
     },
     {
      "id": "garlic",
@@ -1740,7 +1740,7 @@
    "ingredients": [
     {
      "id": "pork-mince",
-     "qty": 450
+     "qty": 500
     },
     {
      "id": "water-chestnuts",
@@ -1817,7 +1817,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "garlic-powder",

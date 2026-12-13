@@ -48,28 +48,28 @@
    "staple": false,
    "packs": {
     "lidl": {
-     "size": 1000,
-     "price": 5.04
+     "size": 600,
+     "price": 3.34
     },
     "morrisons": {
-     "size": 1000,
-     "price": 5.84
+     "size": 600,
+     "price": 3.89
     },
     "tesco": {
-     "size": 1000,
-     "price": 5.6
+     "size": 600,
+     "price": 3.75
     },
     "sainsburys": {
-     "size": 1000,
-     "price": 5.99
+     "size": 600,
+     "price": 3.99
     },
     "asda": {
-     "size": 1000,
-     "price": 5.49
+     "size": 600,
+     "price": 3.64
     },
     "aldi": {
-     "size": 1000,
-     "price": 4.99
+     "size": 600,
+     "price": 3.34
     }
    },
    "aliases": [

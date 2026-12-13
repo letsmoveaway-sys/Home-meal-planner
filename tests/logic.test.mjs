@@ -165,4 +165,15 @@ test('recipe amounts read as counts and spoons', async () => {
   assert.equal(friendlyQty(ing('onion'), 75).main, '½ medium');
   assert.equal(friendlyQty(ing('beef-mince'), 750).main, '750g');
   assert.equal(friendlyQty(ing('eggs'), 4).main, '4');
+  assert.deepEqual(friendlyQty(ing('chicken-breast'), 650, 650), { main: '1 pack', extra: '650g, about 4' });
+  assert.deepEqual(friendlyQty(ing('salmon'), 480, 480), { main: '1 pack', extra: '480g, about 4 fillets' });
+});
+
+test('seed meat amounts are whole standard packs', () => {
+  for (const r of recipes.recipes) for (const x of r.ingredients) {
+    const ing = prices.ingredients.find((i) => i.id === x.id);
+    if (ing.aisle !== 'Meat & fish' || ing.unit !== 'g' || x.id === 'beef-mince') continue;
+    const size = ing.packs.lidl.size;
+    assert.ok(Math.abs(x.qty / size - Math.round(x.qty / size)) < 0.02, `${r.id}: ${x.qty}g of ${x.id} (packs of ${size}g)`);
+  }
 });

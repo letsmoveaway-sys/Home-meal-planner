@@ -176,13 +176,29 @@ function migrate(s, seed) {
     addNewSeed(s, seed);
   }
   if ((s.schema || 1) < 7) {
-    // v7: batch cooking. Dan's spag bol and the chilli become batch cooks that
-    // make two dinners, unless they were edited. Adds celery.
+    // v7: batch cooking (Dan's spag bol and the chilli make two dinners), and
+    // meat amounts rounded to standard packs (chicken thighs now 600g packs).
+    // Only recipes and prices that were never edited are updated. Adds celery.
     addNewSeed(s, seed);
     const sig = (r) => r.ingredients.map((x) => `${x.id}:${x.qty}`).join('|');
     const OLD = {
       'spag-bol': 'beef-mince:500|onion:150|carrot:150|chopped-tomatoes:800|spaghetti:400|garlic:0.5|tomato-puree:30|mixed-herbs:2|stock-cube:1|oil:15',
       chilli: 'onion:300|pepper:1|garlic:0.2|oil:15|chilli-powder:4|paprika:3|cumin:3|beef-mince:500|stock-cube:1|chopped-tomatoes:400|mixed-herbs:1|tomato-puree:30|kidney-beans:800|rice:300',
+      fajitas: 'chicken-breast:500|pepper:3|onion:150|wraps:8|cheddar:100|yoghurt:150|paprika:4|cumin:3|oil:15',
+      carbonara: 'pasta:400|bacon:200|mushrooms:250|eggs:3|cheddar:60|garlic:0.25|salt-pepper:2',
+      'chicken-noodles': 'chicken-thigh:400|egg-noodles:300|pepper:1|broccoli:200|carrot:150|soy-sauce:50|garlic:0.5|oil:15',
+      'butter-chicken': 'chicken-thigh:750|yoghurt:125|lemon:0.5|curry-powder:10|cumin:2|chilli-powder:1|ginger:15|garlic:0.2|butter:30|passata:250|double-cream:250|rice:300|salt-pepper:3',
+      'thai-red-curry': 'thai-curry-paste:75|chicken-thigh:500|coconut-milk:400|sweet-potato:300|green-beans:120|garlic:0.2|ginger:10|stock-cube:1|rice:300|oil:30',
+      'thai-green-curry': 'chicken-thigh:450|thai-curry-paste:40|coconut-milk:400|potato:225|green-beans:100|garlic:0.1|lemon:0.5|rice:300|oil:15',
+      'easy-chicken-curry': 'chicken-thigh:500|onion:75|curry-powder:20|coconut-milk:400|peas:100|stock-cube:1|garlic:0.2|ginger:10|rice:300|oil:20',
+      'honey-garlic-chicken': 'chicken-breast:500|flour:30|oil:30|garlic:0.2|soy-sauce:15|honey:110|lemon:0.5|rice:300|broccoli:360|salt-pepper:2',
+      'sticky-chilli-chicken': 'chicken-breast:500|flour:20|oil:25|garlic:0.2|ginger:10|sweet-chilli:120|soy-sauce:15|honey:30|lemon:0.5|spring-onions:1|rice:300',
+      'tandoori-traybake': 'chicken-thigh:800|yoghurt:300|lemon:0.5|curry-powder:15|paprika:8|cumin:4|chilli-powder:1|ginger:10|garlic:0.4|onion:300|pepper:2|naan:4|oil:30',
+      'lemon-garlic-traybake': 'chicken-thigh:800|lemon:2|garlic:0.6|honey:30|mixed-herbs:4|paprika:4|potato:700|onion:300|stock-cube:1|green-beans:200|oil:20|salt-pepper:3',
+      'pesto-chicken-pasta': 'pasta:400|chicken-breast:300|pesto:190|broccoli:360|oil:15|parmesan:30',
+      'bacon-pesto-pasta': 'pasta:400|bacon:200|garlic:0.2|stock-cube:1|double-cream:150|peas:240|pesto:100|parmesan:60|oil:10',
+      'lettuce-wraps': 'pork-mince:450|water-chestnuts:110|onion:80|spring-onions:1|ginger:15|garlic:0.2|mushrooms:60|iceberg:1|oil:20|oyster-sauce:30|white-wine:30|soy-sauce:15|sesame-oil:5|rice:200',
+      'crispy-chicken-rice': 'chicken-breast:500|garlic-powder:3|paprika:3|cornflour:40|soy-sauce:45|oil:60|rice:300|plum-sauce:80',
     };
     for (const [id, old] of Object.entries(OLD)) {
       const i = s.recipes.findIndex((r) => r.id === id);
@@ -190,6 +206,10 @@ function migrate(s, seed) {
       if (i >= 0 && fresh && sig(s.recipes[i]) === old) s.recipes[i] = fresh;
     }
     s.freezer = s.freezer || [];
+    const thigh = s.ingredients.find((i) => i.id === 'chicken-thigh');
+    const newThigh = seed.ingredients.find((i) => i.id === 'chicken-thigh');
+    const paidFor = (s.priceLog || []).some((l) => l.id === 'chicken-thigh' || l.ingredientId === 'chicken-thigh');
+    if (thigh && newThigh && !paidFor && Object.values(thigh.packs || {}).every((p) => +p.size === 1000)) thigh.packs = newThigh.packs;
   }
   s.schema = SCHEMA;
   return s;

@@ -75,9 +75,19 @@ function spoons(tsp) {
 }
 
 // { main, extra }: main is what to show, extra (optional) the exact weight.
-export function friendlyQty(ing, qty) {
+// packSize: the pack you buy at your supermarket. Meat and fish that come to
+// whole packs read as packs: "1 pack (650g, about 4)".
+export function friendlyQty(ing, qty, packSize) {
   const m = M[ing.id];
   const unit = ing.unit;
+  if (packSize > 0 && unit !== 'each' && ing.aisle === 'Meat & fish') {
+    const n = qty / packSize;
+    if (n >= 0.98 && Math.abs(n - Math.round(n)) < 0.02) {
+      const k = Math.round(n);
+      const count = m?.per ? Math.round(qty / m.per) : 0;
+      return { main: `${k} pack${k === 1 ? '' : 's'}`, extra: `${weight(qty, unit)}${count > 1 ? `, about ${count}${m.one ? ' ' + m.many : ''}` : ''}` };
+    }
+  }
   if (m?.taste) return { main: 'to taste' };
   if (m?.cloves) {
     const c = Math.max(1, Math.round(qty * m.cloves));

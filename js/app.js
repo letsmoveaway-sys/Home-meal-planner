@@ -3,7 +3,7 @@
 import * as store from './store.js';
 import { DIETS } from './store.js';
 import { DAYS, esc, money, qtyLabel, slug, now, clone } from './util.js';
-import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket, isBatch, freezerWaiting, startNextWeek } from './pricing.js';
+import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket, isBatch, freezerWaiting, startNextWeek, leftovers } from './pricing.js';
 import { autoPlan, rankForSlot, eligible, PROTEINS } from './planner.js';
 import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shopping.js';
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
@@ -95,9 +95,28 @@ function viewPlan() {
     <button class="btn primary" data-act="autoplan">Fill my week under ${money(budget)}</button>
   </div>
   <ul class="list">${days}</ul>
+  ${filled ? wasteHtml(recipes) : ''}
   ${freezerHtml(recipes)}
   <div class="btns"><button class="btn ghost" data-act="clear-week">Clear unlocked days</button><button class="btn ghost" data-act="start-week">Start next week</button></div>
   <p class="small muted">Lock a dinner to keep it when you auto-plan. Auto-plan prefers meals that share ingredients, so fewer packs go to waste. When the week is done, tap Start next week: batch-cooked dinners go in the freezer and are planned in for the following week.</p>`;
+}
+
+// Fresh food the plan leaves over, with dinners that would use it up.
+function wasteHtml(recipes) {
+  const left = leftovers(state).slice(0, 5);
+  if (!left.length) return `<p class="small muted waste-ok">No fresh food left over this week. Nice.</p>`;
+  const planned = new Set(state.plan.days.map((d) => d.recipeId));
+  const total = left.reduce((n, it) => n + it.value, 0);
+  const rows = left.map((it) => {
+    const f = friendlyQty(it.ing, it.leftover, it.size);
+    const uses = state.recipes.filter((r) => !planned.has(r.id) && r.ingredients.some((x) => x.id === it.ing.id)).slice(0, 2);
+    return `<li class="item"><span class="grow"><span class="name">${esc(it.ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> ${esc(f.main)}${f.extra && f.extra !== f.main ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}
+      ${uses.length ? `<br><span class="small muted">Use it in ${uses.map((r) => `<a href="#recipe/${esc(r.id)}">${esc(r.name)}</a>`).join(' or ')}</span>` : ''}</span>
+      <span class="small muted">${money(it.value)}</span></li>`;
+  }).join('');
+  return `<h2>Left over this week <span class="small muted">about ${money(total)} of fresh food</span></h2>
+  <ul class="card list">${rows}</ul>
+  <p class="small muted">Swap a dinner for one that uses these up, or freeze them. Auto-plan already picks dinners that share fresh ingredients.</p>`;
 }
 
 // Batch dinners in the freezer, and the ones not on this week's plan yet.
@@ -308,7 +327,7 @@ function viewRecipe(id) {
     const p = packFor(ing, state.settings.store);
     const cost = !ing.staple && p ? money((qty * k * p.price) / p.size) : '';
     const fresh = batch && (r.fresh || []).includes(iid) ? ' <span class="tag">per dinner, cook fresh</span>' : '';
-    const f = friendlyQty(ing, qty * k);
+    const f = friendlyQty(ing, qty * k, p?.size);
     return `<li class="item"><span class="grow"><span class="name">${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> <span>${esc(f.main)}</span>${f.extra ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}</span><span class="small muted">${cost}</span></li>`;
   }).join('');
   return `

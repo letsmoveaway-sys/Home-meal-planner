@@ -72,17 +72,33 @@ export function needs(state, recipeIds, recipes = recipeMap(state)) {
   return out;
 }
 
-// Fast total for the auto-planner.
-export function basketTotal(state, recipeIds, ings, recipes) {
+// Fresh food that goes off within the week if it isn't used up.
+export const PERISHABLE = new Set(['Fruit & veg', 'Meat & fish', 'Dairy & eggs', 'Bakery']);
+
+// Fast total for the auto-planner. With { waste: true } it returns
+// { total, waste }, where waste is the value of fresh food left over.
+export function basketTotal(state, recipeIds, ings, recipes, { waste: wantWaste = false } = {}) {
   const store = state.settings.store;
   let total = 0;
+  let waste = 0;
   for (const [id, { qty }] of needs(state, recipeIds, recipes)) {
     const ing = ings.get(id);
     if (!ing || ing.staple) continue;
     const p = packFor(ing, store);
-    if (p) total += Math.ceil(qty / p.size - EPS) * p.price;
+    if (!p) continue;
+    const packs = Math.ceil(qty / p.size - EPS);
+    total += packs * p.price;
+    if (PERISHABLE.has(ing.aisle)) waste += ((packs * p.size - qty) / p.size) * p.price;
   }
-  return total;
+  return wantWaste ? { total, waste } : total;
+}
+
+// Fresh food this week's plan leaves over, most valuable first.
+export function leftovers(state, recipeIds = planRecipeIds(state)) {
+  return basket(state, recipeIds).items
+    .filter((it) => PERISHABLE.has(it.ing.aisle) && it.leftover / it.size > 0.1)
+    .map((it) => ({ ...it, value: (it.leftover / it.size) * it.price }))
+    .sort((a, b) => b.value - a.value);
 }
 
 // Full shopping basket with packs, leftovers and staples split out.

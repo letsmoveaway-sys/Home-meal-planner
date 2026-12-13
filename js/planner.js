@@ -33,6 +33,10 @@ export function proteinOf(recipe) {
 }
 export const isEasy = (r) => (r.tags || []).includes('easy');
 
+// Fresh food left over counts as this share of its value again when choosing,
+// so the planner picks meals that use up the onions and spinach it buys.
+const WASTE_WEIGHT = 0.6;
+
 // Each preferred meal counts as this much cheaper when choosing, so the
 // planner spends the budget on what you like rather than the cheapest food.
 const PREFER_BONUS = 4;
@@ -79,7 +83,10 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
   for (let pass = 0; pass < passes; pass++) {
     const noise = pass === 0 ? 0 : 0.6;
     const chosen = [...locked];
-    let base = basketTotal(state, chosen, ings, recipes);
+    const cost = (ids) => { const b = basketTotal(state, ids, ings, recipes, { waste: true }); return { t: b.total, c: b.total + WASTE_WEIGHT * b.waste }; };
+    let start = cost(chosen);
+    let base = start.t;
+    let baseC = start.c;
     for (let s = 0; s < openIdx.length; s++) {
       const from = s < easyNeeded ? easyPool : pool; // easy nights first
       let cands = from.filter((id) => !chosen.includes(id));
@@ -87,16 +94,17 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
       let best = null;
       let bestScore = Infinity;
       for (const id of cands) {
-        const t = basketTotal(state, [...chosen, id], ings, recipes);
-        const score = (t - base) * (1 + Math.random() * noise) - bonus(id) + Math.random() * 0.01;
-        if (score < bestScore) { bestScore = score; best = { id, t }; }
+        const { t, c } = cost([...chosen, id]);
+        const score = (c - baseC) * (1 + Math.random() * noise) - bonus(id) + Math.random() * 0.01;
+        if (score < bestScore) { bestScore = score; best = { id, t, c }; }
       }
       chosen.push(best.id);
       base = best.t;
+      baseC = best.c;
     }
     const picked = chosen.slice(locked.length);
     const key = [...picked].sort().join('|');
-    const rank = base - picked.reduce((n, id) => n + bonus(id), 0);
+    const rank = baseC - picked.reduce((n, id) => n + bonus(id), 0);
     if (!seen.has(key)) seen.set(key, { picked, total: base, rank });
   }
 
