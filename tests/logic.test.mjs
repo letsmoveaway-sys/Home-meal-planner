@@ -153,3 +153,16 @@ test('auto-plan puts waiting freezer dinners on the plan', () => {
   assert.equal(res.days.filter((d) => d.freezer && d.recipeId === 'chilli').length, 1);
   assert.equal(res.days.filter((d) => d.recipeId === 'chilli').length, 1);
 });
+
+test('recipe amounts read as counts and spoons', async () => {
+  const { friendlyQty } = await import('../js/measures.js');
+  const ing = (id) => prices.ingredients.find((i) => i.id === id);
+  assert.deepEqual(friendlyQty(ing('onion'), 300), { main: '2 medium', extra: '300g' });
+  assert.deepEqual(friendlyQty(ing('chopped-tomatoes'), 800), { main: '2 tins', extra: '800g' });
+  assert.equal(friendlyQty(ing('garlic'), 0.3).main, '3 cloves');
+  assert.equal(friendlyQty(ing('soy-sauce'), 45).main, '3 tbsp');
+  assert.equal(friendlyQty(ing('sesame-oil'), 5).main, '1 tsp');
+  assert.equal(friendlyQty(ing('onion'), 75).main, '½ medium');
+  assert.equal(friendlyQty(ing('beef-mince'), 750).main, '750g');
+  assert.equal(friendlyQty(ing('eggs'), 4).main, '4');
+});

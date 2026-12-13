@@ -15,6 +15,7 @@ const SHELL = [
   'js/util.js',
   'js/parse.js',
   'js/importer.js',
+  'js/measures.js',
   'js/receipt.js',
   'data/recipes.json',
   'data/prices.json',

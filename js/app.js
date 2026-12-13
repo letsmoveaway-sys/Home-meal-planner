@@ -9,6 +9,7 @@ import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shoppi
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
 import { parseLine, matchIngredient, toQty, splitRecipeText } from './parse.js';
 import { importFromUrl, normaliseUrl } from './importer.js';
+import { friendlyQty } from './measures.js';
 import { ocrImage, parseReceipt, guessStore, matchReceiptLine, packPriceFor, normName } from './receipt.js';
 
 let state = null;
@@ -307,7 +308,8 @@ function viewRecipe(id) {
     const p = packFor(ing, state.settings.store);
     const cost = !ing.staple && p ? money((qty * k * p.price) / p.size) : '';
     const fresh = batch && (r.fresh || []).includes(iid) ? ' <span class="tag">per dinner, cook fresh</span>' : '';
-    return `<li class="item"><span class="grow"><span class="name">${esc(ing.name)}</span> <span class="muted">${qtyLabel(qty * k, ing.unit)}${ing.unit === 'each' ? ' ×' : ''}</span>${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}</span><span class="small muted">${cost}</span></li>`;
+    const f = friendlyQty(ing, qty * k);
+    return `<li class="item"><span class="grow"><span class="name">${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> <span>${esc(f.main)}</span>${f.extra ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}</span><span class="small muted">${cost}</span></li>`;
   }).join('');
   return `
   <a class="back" href="#recipes">‹ Recipes</a>
