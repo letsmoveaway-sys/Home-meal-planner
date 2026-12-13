@@ -7,13 +7,13 @@ Plan a week of dinners for the household under a weekly budget, then get a shopp
 ## What it does
 
 - **Settings:** weekly budget, number of people, supermarket (Lidl by default, plus Morrisons, Tesco, Sainsbury's, Asda and Aldi), a second supermarket to compare against (Morrisons by default), diets and dislikes.
-- **Recipes:** 29 UK family dinners to start (lots of chicken, salmon, curries, Asian dishes, tray bakes and easy nights, many based on highly rated recipes with the rating shown), scaled to your household, each with step-by-step method. Add your own by pasting a recipe link, pasting the recipe text, or picking ingredients by hand.
+- **Recipes:** 30 UK family dinners to start (lots of chicken, salmon, curries, Asian dishes, tray bakes and easy nights, many based on highly rated recipes with the rating shown), scaled to your household, each with step-by-step method. Add your own by pasting a recipe link, pasting the recipe text, or picking ingredients by hand.
 - **Prices:** pack size and pack price for every ingredient at every supermarket. All editable.
 - **Plan:** 7 dinners with a running total against your budget. Lock the ones you want to keep.
 - **Auto-plan:** "Fill my week under £X" picks dinners that share ingredients, so you buy fewer packs and waste less.
 - **Shopping list:** merges every meal's ingredients, rounds up to whole packs, groups by aisle and shows what will be left over.
 - **Pantry staples** (oil, spices, rice, stock) are listed as a check and left out of the weekly total.
-- **After shopping:** enter what you actually paid and the price table corrects itself.
+- **After shopping:** scan your receipt (or paste its text from the photo with iPhone Live Text), check the matches, and the price table updates. Matches are remembered for next time. You can also type prices paid on the shopping list.
 - **iPhone:** "Send to Reminders" via an Apple Shortcut ([how to build it](docs/SHORTCUT.md)), or "Copy list" to paste into Reminders.
 - Installable, works offline, and backs up to a JSON file.
 

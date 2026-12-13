@@ -9,6 +9,7 @@ import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shoppi
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
 import { parseLine, matchIngredient, toQty, splitRecipeText } from './parse.js';
 import { importFromUrl, normaliseUrl } from './importer.js';
+import { ocrImage, parseReceipt, guessStore, matchReceiptLine, packPriceFor, normName } from './receipt.js';
 
 let state = null;
 const ui = { recipeQuery: '', priceQuery: '', paidMode: false, draft: null };
@@ -152,8 +153,99 @@ function viewShop() {
   <div class="btns">
     ${ui.paidMode
       ? `<button class="btn primary" data-act="save-paid">Update prices</button><button class="btn" data-act="paid-mode">Cancel</button>`
-      : `<button class="btn" data-act="paid-mode">Enter prices paid</button><button class="btn ghost" data-act="untick">Untick all</button>`}
+      : `<a class="btn primary" href="#receipt">Scan a receipt</a><button class="btn" data-act="paid-mode">Type prices paid</button>`}
+  </div>
+  <div class="btns">${ui.paidMode ? '' : '<button class="btn ghost" data-act="untick">Untick all</button>'}
   </div>`;
+}
+
+// ------------------------------------------------------------- Receipt ----
+function viewReceipt() {
+  const r = ui.receipt || (ui.receipt = { store: state.settings.store, text: '', lines: null, busy: false, progress: 0 });
+  const storeSel = `<label class="field"><span>Supermarket</span><select data-receipt="store">${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === r.store ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>`;
+  if (!r.lines) {
+    return `
+    <a class="back" href="#shop">‹ Shopping list</a>
+    <h1>Prices from a receipt</h1>
+    <p class="small muted">Read your receipt, check the matches, and the price table updates for that supermarket.</p>
+    ${storeSel}
+    <div class="card">
+      <h3>Scan a photo</h3>
+      <p class="small muted">Lay the receipt flat in good light. The first scan downloads the text reader (about 10 MB), so do it on Wi-Fi.</p>
+      ${r.busy ? `<div class="meter"><i style="width:${Math.round(r.progress * 100)}%"></i></div><p class="small">Reading the receipt… ${Math.round(r.progress * 100)}%</p>`
+        : `<label class="btn primary block">Take or choose a photo<input type="file" accept="image/*" data-receipt-photo hidden></label>`}
+    </div>
+    <div class="card">
+      <h3>Or paste the text (most accurate on iPhone)</h3>
+      <ol class="steps small"><li>Take a photo of the receipt and open it in Photos.</li><li>Press and hold on the text, tap <strong>Select All</strong>, then <strong>Copy</strong>.</li><li>Paste it here.</li></ol>
+      <textarea class="paste" data-receipt="text" placeholder="Paste receipt text">${esc(r.text)}</textarea>
+      <button class="btn block" data-act="receipt-read">Read receipt</button>
+    </div>`;
+  }
+  const options = [...state.ingredients].sort((a, b) => a.name.localeCompare(b.name));
+  const ings = new Map(state.ingredients.map((i) => [i.id, i]));
+  const rows = r.lines.map((l, n) => {
+    const ing = ings.get(l.id);
+    const newPrice = ing ? packPriceFor(l, ing, r.store) : null;
+    const old = ing?.packs?.[r.store]?.price;
+    return `<div class="item receipt-line ${l.include && ing ? '' : 'off'}">
+      <input type="checkbox" data-receipt-inc="${n}" ${l.include && ing ? 'checked' : ''} ${ing ? '' : 'disabled'} aria-label="Use this line">
+      <div class="grow">
+        <div class="name">${esc(l.name)} <span class="muted nowrap">${money(l.paid)}${l.count > 1 ? ` for ${l.count}` : ''}${l.perKg ? ` · ${money(l.perKg)}/kg` : ''}</span></div>
+        <select data-receipt-ing="${n}" aria-label="Ingredient for ${esc(l.name)}"><option value="">Ignore this line</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === l.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>
+        ${ing ? `<div class="meta">Pack price ${old != null ? `${money(old)} → ` : ''}<strong>${money(newPrice)}</strong>${l.remembered ? ' · matched before' : ''}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  const n = r.lines.filter((l) => l.include && l.id).length;
+  return `
+  <a class="back" href="#shop">‹ Shopping list</a>
+  <h1>Check the matches</h1>
+  ${storeSel}
+  <p class="small muted">${r.lines.length} lines read. Fix any wrong matches, or untick them. Your fixes are remembered for next time. Prices assume you bought the pack size shown in Prices.</p>
+  <div class="card">${rows || '<p class="muted">No items found. Try pasting the text instead.</p>'}</div>
+  <div class="btns"><button class="btn primary" data-act="receipt-apply" ${n ? '' : 'disabled'}>Update ${n} price${n === 1 ? '' : 's'}</button><button class="btn" data-act="receipt-reset">Start again</button></div>`;
+}
+
+function readReceipt(text) {
+  const r = ui.receipt;
+  r.text = text;
+  const store = guessStore(text);
+  if (store && state.supermarkets.some((m) => m.id === store)) r.store = store;
+  r.lines = parseReceipt(text).map((l) => {
+    const m = matchReceiptLine(l.name, state);
+    return { ...l, id: m.id, remembered: m.remembered, include: !!m.id };
+  });
+  render();
+  const found = r.lines.filter((l) => l.id).length;
+  toast(r.lines.length ? `Matched ${found} of ${r.lines.length} lines` : 'Couldn’t find any items in that text');
+}
+
+function applyReceipt() {
+  const r = ui.receipt;
+  const ings = new Map(state.ingredients.map((i) => [i.id, i]));
+  state.receiptMap = state.receiptMap || {};
+  let n = 0;
+  for (const l of r.lines) {
+    const ing = ings.get(l.id);
+    if (!ing || !l.include) continue;
+    const price = packPriceFor(l, ing, r.store);
+    const size = ing.packs?.[r.store]?.size ?? Object.values(ing.packs || {})[0]?.size;
+    if (!(size > 0) || !(price >= 0)) continue;
+    const old = ing.packs?.[r.store]?.price ?? null;
+    ing.packs = { ...(ing.packs || {}), [r.store]: { size, price } };
+    ing.updatedAt = now();
+    state.priceLog.push({ ingredientId: ing.id, store: r.store, size, oldPrice: old, newPrice: price, at: now(), from: 'receipt' });
+    state.receiptMap[normName(l.name)] = ing.id;
+    n++;
+  }
+  // Lines the user set to "ignore" are remembered too, so they stay ignored.
+  for (const l of r.lines) if (!l.id) state.receiptMap[normName(l.name)] = state.receiptMap[normName(l.name)] || '';
+  if (state.priceLog.length > 500) state.priceLog = state.priceLog.slice(-500);
+  persist();
+  ui.receipt = null;
+  go('#prices');
+  toast(`Updated ${n} price${n === 1 ? '' : 's'} for ${storeName(r.store)}`);
 }
 
 // ------------------------------------------------------------- Recipes ----
@@ -464,8 +556,9 @@ function render() {
     prices: viewPrices,
     'price-edit': () => viewPriceEdit(arg || 'new'),
     settings: viewSettings,
+    receipt: viewReceipt,
   };
-  const tab = { recipe: 'recipes', 'recipe-edit': 'recipes', 'price-edit': 'prices' }[name] || name;
+  const tab = { recipe: 'recipes', 'recipe-edit': 'recipes', 'price-edit': 'prices', receipt: 'shop' }[name] || name;
   if (!name.startsWith('recipe-edit')) ui.draft = null;
   $view.innerHTML = (views[name] || viewPlan)();
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
@@ -557,6 +650,13 @@ const actions = {
     ui.paidMode = false; persist(); render();
     toast(n ? `Updated ${n} price${n === 1 ? '' : 's'} for ${storeName()}` : 'No prices entered');
   },
+  'receipt-read': () => {
+    const text = (ui.receipt?.text || '').trim();
+    if (!text) return toast('Paste the receipt text first');
+    readReceipt(text);
+  },
+  'receipt-apply': applyReceipt,
+  'receipt-reset': () => { ui.receipt = null; render(); },
   untick: () => { state.shopping.checked = {}; persist(); render(); },
   export: () => {
     const blob = new Blob([store.exportJson(state)], { type: 'application/json' });
@@ -602,6 +702,25 @@ document.addEventListener('change', async (e) => {
     row.id = t.value;
     if (t.value === NEW_ING) { row.newUnit = row.newUnit || 'g'; row.newAisle = row.newAisle || state.aisles[0]; }
     render();
+  } else if (t.dataset.receipt === 'store') {
+    ui.receipt.store = t.value; render();
+  } else if (t.dataset.receiptIng !== undefined) {
+    const l = ui.receipt.lines[+t.dataset.receiptIng]; l.id = t.value; l.include = !!t.value; l.remembered = false; render();
+  } else if (t.dataset.receiptInc !== undefined) {
+    ui.receipt.lines[+t.dataset.receiptInc].include = t.checked; render();
+  } else if (t.matches('[data-receipt-photo]') && t.files?.[0]) {
+    const r = ui.receipt; r.busy = true; r.progress = 0; render();
+    try {
+      const text = await ocrImage(t.files[0], (p) => {
+        r.progress = p;
+        const bar = $view.querySelector('.meter > i'); if (bar) bar.style.width = `${Math.round(p * 100)}%`;
+      });
+      r.busy = false;
+      readReceipt(text);
+    } catch (err) {
+      console.error(err); r.busy = false; render();
+      toast('Couldn’t read the photo. Check you’re online, or paste the text instead.');
+    }
   } else if (t.dataset.draftNew !== undefined && t.tagName === 'SELECT') {
     ui.draft.ingredients[+t.dataset.draftNew][t.dataset.k] = t.value; render();
   }
@@ -615,6 +734,8 @@ document.addEventListener('input', (e) => {
     render();
     const again = $view.querySelector(`[data-search="${t.dataset.search}"]`);
     again.focus(); again.setSelectionRange(pos, pos);
+  } else if (t.dataset.receipt === 'text') {
+    ui.receipt.text = t.value;
   } else if (t.dataset.paid) {
     if (t.value === '') delete state.shopping.paid[t.dataset.paid]; else state.shopping.paid[t.dataset.paid] = t.value;
     persist();

@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 3;
+export const SCHEMA = 4;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -63,6 +63,8 @@ export function freshState(seed) {
     plan: emptyPlan(),
     shopping: emptyShopping(),
     priceLog: [],
+    receiptMap: {}, // normalised receipt line -> ingredient id, learned when you confirm a receipt
+    seedSeen: [...seed.recipes.map((r) => r.id), ...seed.ingredients.map((i) => i.id)],
     meta: { createdAt: now(), updatedAt: now() },
   };
 }
@@ -153,8 +155,24 @@ function migrate(s, seed) {
       if (from && (from.tags || []).includes('easy') && !(r.tags || []).includes('easy')) r.tags = [...(r.tags || []), 'easy'];
     }
   }
+  if ((s.schema || 1) < 4) {
+    // v4: bacon pesto pasta, and receipt name -> ingredient memory.
+    addNewSeed(s, seed);
+    s.receiptMap = s.receiptMap || {};
+  }
   s.schema = SCHEMA;
   return s;
+}
+
+// Add seed recipes and ingredients this save has never had. Ones the user
+// deleted stay deleted, because every seed id they have seen is remembered.
+function addNewSeed(s, seed) {
+  const seen = new Set(s.seedSeen || [...s.recipes.map((r) => r.id), ...s.ingredients.map((i) => i.id)]);
+  const haveIng = new Set(s.ingredients.map((i) => i.id));
+  for (const ing of seed.ingredients) if (!haveIng.has(ing.id) && !seen.has(ing.id)) s.ingredients.push(ing);
+  const haveRec = new Set(s.recipes.map((r) => r.id));
+  for (const r of seed.recipes) if (!haveRec.has(r.id) && !seen.has(r.id)) s.recipes.push(r);
+  s.seedSeen = [...new Set([...seen, ...seed.recipes.map((r) => r.id), ...seed.ingredients.map((i) => i.id)])];
 }
 
 // --- Backup ---------------------------------------------------------------
