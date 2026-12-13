@@ -3,61 +3,75 @@
  "recipes": [
   {
    "id": "spag-bol",
-   "name": "Spaghetti bolognese",
+   "name": "Spag bol (batch cook)",
    "servings": 4,
-   "minutes": 40,
+   "minutes": 60,
    "tags": [
-    "dairy-free"
+    "dairy-free",
+    "batch"
    ],
    "kcal": 620,
    "protein": 36,
    "ingredients": [
     {
      "id": "beef-mince",
-     "qty": 500
+     "qty": 750
     },
     {
      "id": "onion",
-     "qty": 150
+     "qty": 300
     },
     {
      "id": "carrot",
-     "qty": 150
+     "qty": 200
+    },
+    {
+     "id": "celery",
+     "qty": 80
+    },
+    {
+     "id": "garlic",
+     "qty": 0.3
     },
     {
      "id": "chopped-tomatoes",
      "qty": 800
     },
     {
-     "id": "spaghetti",
-     "qty": 400
-    },
-    {
-     "id": "garlic",
-     "qty": 0.5
-    },
-    {
      "id": "tomato-puree",
-     "qty": 30
-    },
-    {
-     "id": "mixed-herbs",
-     "qty": 2
+     "qty": 60
     },
     {
      "id": "stock-cube",
      "qty": 1
     },
     {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
      "id": "oil",
      "qty": 15
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    },
+    {
+     "id": "spaghetti",
+     "qty": 400
     }
    ],
    "method": [
-    "Fry the chopped onion and grated carrot in the oil for 5 minutes, add the garlic.",
-    "Add the mince and brown it, breaking it up.",
-    "Stir in the tomato puree, tomatoes, herbs and crumbled stock cube. Simmer for 20 minutes.",
-    "Cook the spaghetti, drain and serve with the sauce."
+    "This makes enough sauce for two dinners: eat half tonight and freeze half for next week.",
+    "Finely chop the onions, carrots and celery. Soften them in the oil in a large pan for 8 to 10 minutes, then add the crushed garlic for a minute.",
+    "Turn up the heat, add the mince and brown it well, breaking it up.",
+    "Stir in the tomato paste, the tinned tomatoes, the beef stock cube dissolved in 250ml hot water, and the herbs. Simmer gently for 30 to 40 minutes, stirring now and then, until rich and thick. Season to taste.",
+    "Cook the spaghetti and serve with half the sauce. Cool the other half and freeze it in a labelled tub.",
+    "Freezer night: defrost the sauce in the fridge overnight (or in the microwave), reheat until piping hot, and cook fresh spaghetti."
+   ],
+   "fresh": [
+    "spaghetti"
    ]
   },
   {
@@ -177,67 +191,68 @@
   },
   {
    "id": "chilli",
-   "name": "Chilli con carne",
+   "name": "Chilli con carne (batch cook)",
    "servings": 4,
-   "minutes": 60,
+   "minutes": 70,
    "tags": [
     "gluten-free",
-    "dairy-free"
+    "dairy-free",
+    "batch"
    ],
    "kcal": 640,
    "protein": 38,
    "ingredients": [
     {
      "id": "onion",
-     "qty": 300
+     "qty": 600
     },
     {
      "id": "pepper",
-     "qty": 1
+     "qty": 2
     },
     {
      "id": "garlic",
-     "qty": 0.2
+     "qty": 0.4
     },
     {
      "id": "oil",
-     "qty": 15
-    },
-    {
-     "id": "chilli-powder",
-     "qty": 4
-    },
-    {
-     "id": "paprika",
-     "qty": 3
-    },
-    {
-     "id": "cumin",
-     "qty": 3
-    },
-    {
-     "id": "beef-mince",
-     "qty": 500
-    },
-    {
-     "id": "stock-cube",
-     "qty": 1
-    },
-    {
-     "id": "chopped-tomatoes",
-     "qty": 400
-    },
-    {
-     "id": "mixed-herbs",
-     "qty": 1
-    },
-    {
-     "id": "tomato-puree",
      "qty": 30
     },
     {
-     "id": "kidney-beans",
+     "id": "chilli-powder",
+     "qty": 8
+    },
+    {
+     "id": "paprika",
+     "qty": 6
+    },
+    {
+     "id": "cumin",
+     "qty": 6
+    },
+    {
+     "id": "beef-mince",
+     "qty": 1000
+    },
+    {
+     "id": "stock-cube",
+     "qty": 2
+    },
+    {
+     "id": "chopped-tomatoes",
      "qty": 800
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 60
+    },
+    {
+     "id": "kidney-beans",
+     "qty": 1600
     },
     {
      "id": "rice",
@@ -245,10 +260,15 @@
     }
    ],
    "method": [
-    "Chop the onions and pepper and crush the garlic. Soften the onions in the oil in a large pan for about 5 minutes, then add the garlic, pepper, chilli powder, paprika and cumin and cook for 5 more minutes.",
-    "Turn up the heat, add the mince and brown it well, breaking it up as it cooks.",
-    "Crumble the stock cube into 300ml hot water and pour it in with the chopped tomatoes, oregano (or mixed herbs), a teaspoon of sugar if you have it, and the tomato puree. Bring to the boil, then cover and simmer gently for 20 minutes, stirring now and then.",
-    "Drain and rinse the kidney beans, stir them in and simmer uncovered for 10 more minutes. Season, then rest for 10 minutes before serving with the rice."
+    "This is the BBC Good Food chilli doubled: eat half tonight and freeze half for next week.",
+    "Chop the onions and peppers and crush the garlic. Soften the onions in the oil in a large pan for about 5 minutes, then add the garlic, peppers, chilli powder, paprika and cumin and cook for 5 more minutes.",
+    "Turn up the heat, add the mince and brown it well in two batches, breaking it up as it cooks.",
+    "Crumble the stock cubes into 600ml hot water and pour it in with the chopped tomatoes, oregano (or mixed herbs), a teaspoon of sugar if you have it, and the tomato puree. Bring to the boil, then cover and simmer gently for 25 minutes, stirring now and then.",
+    "Drain and rinse the kidney beans, stir them in and simmer uncovered for 10 more minutes. Season, then rest for 10 minutes. Serve half with the rice; cool the rest and freeze it in a labelled tub.",
+    "Freezer night: defrost in the fridge overnight (or in the microwave), reheat until piping hot, and cook fresh rice."
+   ],
+   "fresh": [
+    "rice"
    ],
    "source": "https://www.bbcgoodfood.com/recipes/chilli-con-carne-recipe",
    "sourceName": "BBC Good Food"

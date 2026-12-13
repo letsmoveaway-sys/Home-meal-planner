@@ -9,7 +9,7 @@
 // first picks can be reserved for easy nights. We keep the distinct weeks
 // that fit the budget and pick one of the best at random, so pressing the button again gives a different good week.
 
-import { basketTotal, ingredientMap, recipeMap } from './pricing.js';
+import { basketTotal, ingredientMap, recipeMap, dayKey, freezerWaiting } from './pricing.js';
 
 export function eligible(recipe, settings) {
   const tags = recipe.tags || [];
@@ -49,18 +49,31 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
   const ings = ingredientMap(state);
   const recipes = recipeMap(state);
   const budget = Number(state.settings.budget) || 0;
-  const days = state.plan.days;
-  const locked = days.filter((d) => d.locked && d.recipeId && recipes.has(d.recipeId)).map((d) => d.recipeId);
-  const openIdx = days.map((d, i) => (d.locked && d.recipeId && recipes.has(d.recipeId) ? -1 : i)).filter((i) => i >= 0);
-  const pool = state.recipes.filter((r) => eligible(r, state.settings)).map((r) => r.id);
+  // Freezer nights stay put, and batch dinners waiting in the freezer go on
+  // the first open days, so last week's second half gets eaten.
+  const days = state.plan.days.map((d) => ({ ...d }));
+  for (const f of freezerWaiting(state)) {
+    const i = days.findIndex((d) => !(d.recipeId && recipes.has(d.recipeId) && (d.locked || d.freezer)));
+    if (i < 0) break;
+    days[i] = { recipeId: f.recipeId, locked: false, freezer: true };
+  }
+  const kept = (d) => d.recipeId && recipes.has(d.recipeId) && (d.locked || d.freezer);
+  const locked = days.filter(kept).map(dayKey);
+  const openIdx = days.map((d, i) => (kept(d) ? -1 : i)).filter((i) => i >= 0);
+  const thawing = new Set(days.filter((d) => d.freezer && d.recipeId).map((d) => d.recipeId));
+  const pool = state.recipes.filter((r) => eligible(r, state.settings) && !thawing.has(r.id)).map((r) => r.id);
   const prefer = new Set(state.settings.prefer || []);
   const bonus = (id) => (prefer.size && prefer.has(proteinOf(recipes.get(id))) ? PREFER_BONUS : 0);
   const easyPool = pool.filter((id) => isEasy(recipes.get(id)));
-  const lockedEasy = locked.filter((id) => isEasy(recipes.get(id))).length;
+  // A freezer night is no effort, so it counts as an easy night.
+  const lockedEasy = days.filter((d) => kept(d) && (d.freezer || isEasy(recipes.get(d.recipeId)))).length;
   const easyNeeded = easyPool.length ? Math.min(openIdx.length, Math.max(0, (Number(state.settings.easyNights) || 0) - lockedEasy)) : 0;
 
   if (!pool.length) return { error: 'No recipes match your diet and dislikes. Loosen them in Settings, or add a recipe.' };
-  if (!openIdx.length) return { error: 'Every day is locked. Unlock a day to let auto-plan fill it.' };
+  if (!openIdx.length) {
+    if (days.some((d, i) => d.freezer && !state.plan.days[i].freezer)) return { days, total: basketTotal(state, locked, ings, recipes), overBudget: false };
+    return { error: 'Every day is locked. Unlock a day to let auto-plan fill it.' };
+  }
 
   const seen = new Map();
   for (let pass = 0; pass < passes; pass++) {
@@ -94,7 +107,7 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
   const cheapest = [...results].sort((a, b) => a.total - b.total)[0];
   const choice = fits.length ? shortlist[Math.floor(Math.random() * shortlist.length)] : cheapest;
 
-  const assignment = days.map((d) => ({ ...d }));
+  const assignment = days;
   const order = shuffle([...choice.picked]);
   openIdx.forEach((i, n) => { assignment[i] = { recipeId: order[n], locked: false }; });
   return { days: assignment, total: choice.total, overBudget: !fits.length };
@@ -104,7 +117,7 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
 export function rankForSlot(state, dayIndex) {
   const ings = ingredientMap(state);
   const recipes = recipeMap(state);
-  const others = state.plan.days.filter((_, i) => i !== dayIndex).map((d) => d.recipeId).filter(Boolean);
+  const others = state.plan.days.filter((_, i) => i !== dayIndex).map(dayKey).filter(Boolean);
   const base = basketTotal(state, others, ings, recipes);
   return state.recipes
     .map((r) => ({ recipe: r, adds: basketTotal(state, [...others, r.id], ings, recipes) - base, ok: eligible(r, state.settings) }))

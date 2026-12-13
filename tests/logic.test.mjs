@@ -29,15 +29,15 @@ test('shopping list rounds up to whole packs and shares packs between meals', ()
   const s = fresh();
   const one = basket(s, ['spag-bol']);
   const mince = one.items.find((x) => x.ing.id === 'beef-mince');
-  assert.equal(mince.packs, 1);
+  assert.equal(mince.packs, 2); // 750g batch from 500g packs
   const two = basket(s, ['spag-bol', 'chilli']);
-  assert.equal(two.items.find((x) => x.ing.id === 'beef-mince').packs, 2);
-  // chopped tomatoes: 800 + 400 = 1200g = 3 tins
-  assert.equal(two.items.find((x) => x.ing.id === 'chopped-tomatoes').packs, 3);
-  // onions: 150 + 150 from one 1kg bag, with leftovers
+  assert.equal(two.items.find((x) => x.ing.id === 'beef-mince').packs, 4); // 750 + 1000g
+  // chopped tomatoes: 800 + 800 = 1600g = 4 tins
+  assert.equal(two.items.find((x) => x.ing.id === 'chopped-tomatoes').packs, 4);
+  // onions: 300 + 600 from one 1kg bag, with leftovers
   const onion = two.items.find((x) => x.ing.id === 'onion');
   assert.equal(onion.packs, 1);
-  assert.equal(onion.leftover, 550); // 150g (bolognese) + 300g (chilli) from a 1kg bag
+  assert.equal(onion.leftover, 100);
 });
 
 test('staples are listed separately and not in the total', () => {
@@ -89,7 +89,7 @@ test('auto-plan flags an impossible budget', () => {
 test('price paid updates the price table per pack', () => {
   const s = fresh();
   s.plan.days[0].recipeId = 'chilli';
-  s.shopping.paid['kidney-beans'] = '1.00'; // 2 tins
+  s.shopping.paid['kidney-beans'] = '2.00'; // 4 tins (batch chilli)
   assert.equal(applyPaid(s), 1);
   assert.equal(s.ingredients.find((i) => i.id === 'kidney-beans').packs.aldi.price, 0.5);
   assert.equal(s.priceLog.length, 1);
@@ -99,7 +99,7 @@ test('list lines and Shortcut link', () => {
   const s = fresh();
   s.plan.days[0].recipeId = 'chilli';
   const lines = listLines(s);
-  assert.ok(lines.includes('2 x Red kidney beans 400g'));
+  assert.ok(lines.includes('4 x Red kidney beans 400g'), lines.join());
   s.shopping.checked['onion'] = true;
   assert.ok(!listLines(s).some((l) => l.includes('onions')));
   const url = shortcutUrl(['a', 'b c']);
@@ -122,4 +122,34 @@ test('new recipes have rated sources', () => {
   const rated = recipes.recipes.filter((r) => r.rating);
   assert.ok(rated.length >= 9);
   for (const r of rated) assert.ok(r.source.startsWith('https://') && r.ratingCount > 0 && r.rating >= 4.5, r.id);
+});
+
+test('batch cooking: the freezer night only buys the fresh extras', async () => {
+  const { startNextWeek, planRecipeIds } = await import('../js/pricing.js');
+  const s = fresh({ store: 'lidl' });
+  s.freezer = [];
+  s.plan.days[2] = { recipeId: 'spag-bol', locked: false };
+  startNextWeek(s, '2026-12-13');
+  assert.deepEqual(s.freezer.map((f) => f.recipeId), ['spag-bol']);
+  assert.deepEqual(s.plan.days[0], { recipeId: 'spag-bol', locked: false, freezer: true });
+  assert.deepEqual(planRecipeIds(s), ['~spag-bol']);
+  const b = basket(s, planRecipeIds(s));
+  assert.deepEqual(b.items.map((x) => x.ing.id), ['spaghetti']);
+  assert.ok(b.items[0].meals[0].includes('freezer'));
+  // Auto-plan keeps the freezer night, doesn't cook spag bol again, and counts it as easy.
+  const res = autoPlan({ ...s, settings: { ...s.settings, easyNights: 1 } });
+  assert.equal(res.days.filter((d) => d.freezer).length, 1);
+  assert.equal(res.days.filter((d) => d.recipeId === 'spag-bol').length, 1);
+  // The week after, it has been eaten.
+  s.plan.days = res.days;
+  startNextWeek(s, '2026-12-20');
+  assert.equal(s.freezer.filter((f) => f.recipeId === 'spag-bol').length, 0);
+});
+
+test('auto-plan puts waiting freezer dinners on the plan', () => {
+  const s = fresh({ store: 'lidl' });
+  s.freezer = [{ recipeId: 'chilli', made: 'x' }];
+  const res = autoPlan(s);
+  assert.equal(res.days.filter((d) => d.freezer && d.recipeId === 'chilli').length, 1);
+  assert.equal(res.days.filter((d) => d.recipeId === 'chilli').length, 1);
 });

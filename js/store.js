@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 6;
+export const SCHEMA = 7;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -63,6 +63,7 @@ export function freshState(seed) {
     plan: emptyPlan(),
     shopping: emptyShopping(),
     priceLog: [],
+    freezer: [], // batch-cooked dinners waiting to be eaten: { recipeId, made }
     receiptMap: {}, // normalised receipt line -> ingredient id, learned when you confirm a receipt
     seedSeen: [...seed.recipes.map((r) => r.id), ...seed.ingredients.map((i) => i.id)],
     meta: { createdAt: now(), updatedAt: now() },
@@ -76,6 +77,7 @@ function normalise(s, seed) {
   if (!out.plan?.days || out.plan.days.length !== 7) out.plan = emptyPlan();
   out.shopping = { ...emptyShopping(), ...(s.shopping || {}) };
   out.priceLog = Array.isArray(s.priceLog) ? s.priceLog : [];
+  out.freezer = Array.isArray(s.freezer) ? s.freezer : [];
   return out;
 }
 
@@ -172,6 +174,22 @@ function migrate(s, seed) {
   if ((s.schema || 1) < 6) {
     // v6: roast chicken dinner with Yorkshire puddings and stuffing.
     addNewSeed(s, seed);
+  }
+  if ((s.schema || 1) < 7) {
+    // v7: batch cooking. Dan's spag bol and the chilli become batch cooks that
+    // make two dinners, unless they were edited. Adds celery.
+    addNewSeed(s, seed);
+    const sig = (r) => r.ingredients.map((x) => `${x.id}:${x.qty}`).join('|');
+    const OLD = {
+      'spag-bol': 'beef-mince:500|onion:150|carrot:150|chopped-tomatoes:800|spaghetti:400|garlic:0.5|tomato-puree:30|mixed-herbs:2|stock-cube:1|oil:15',
+      chilli: 'onion:300|pepper:1|garlic:0.2|oil:15|chilli-powder:4|paprika:3|cumin:3|beef-mince:500|stock-cube:1|chopped-tomatoes:400|mixed-herbs:1|tomato-puree:30|kidney-beans:800|rice:300',
+    };
+    for (const [id, old] of Object.entries(OLD)) {
+      const i = s.recipes.findIndex((r) => r.id === id);
+      const fresh = seed.recipes.find((r) => r.id === id);
+      if (i >= 0 && fresh && sig(s.recipes[i]) === old) s.recipes[i] = fresh;
+    }
+    s.freezer = s.freezer || [];
   }
   s.schema = SCHEMA;
   return s;

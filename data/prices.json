@@ -1981,6 +1981,45 @@
    ]
   },
   {
+   "id": "celery",
+   "name": "Celery",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 400,
+     "price": 0.64
+    },
+    "morrisons": {
+     "size": 400,
+     "price": 0.74
+    },
+    "tesco": {
+     "size": 400,
+     "price": 0.75
+    },
+    "sainsburys": {
+     "size": 400,
+     "price": 0.79
+    },
+    "asda": {
+     "size": 400,
+     "price": 0.69
+    },
+    "aldi": {
+     "size": 400,
+     "price": 0.64
+    }
+   },
+   "aliases": [
+    "celery",
+    "celery stick",
+    "celery sticks"
+   ],
+   "eachWeight": 40
+  },
+  {
    "id": "whole-chicken",
    "name": "Whole chicken (about 1.6kg)",
    "unit": "each",

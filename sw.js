@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever you change any file below, so phones pick up the update.
-const VERSION = 'hmp-v7';
+const VERSION = 'hmp-v8';
 const SHELL = [
   './',
   'index.html',
