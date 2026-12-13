@@ -3,7 +3,7 @@
 import * as store from './store.js';
 import { DIETS } from './store.js';
 import { DAYS, esc, money, qtyLabel, slug, now, clone } from './util.js';
-import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket, isBatch, freezerWaiting, startNextWeek, leftovers } from './pricing.js';
+import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket, isBatch, freezerWaiting, startNextWeek, leftovers, planKeys, LEFTOVER } from './pricing.js';
 import { autoPlan, rankForSlot, eligible, PROTEINS } from './planner.js';
 import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shopping.js';
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
@@ -60,14 +60,18 @@ function viewPlan() {
   const cmpTotal = cmp && cmp !== state.settings.store && filled
     ? basket({ ...state, settings: { ...state.settings, store: cmp } }, planRecipeIds(state)).total : null;
 
+  const keys = planKeys(state.plan.days, recipes);
   const days = state.plan.days.map((d, i) => {
     const r = d.recipeId && recipes.get(d.recipeId);
+    const fromLeftovers = keys[i]?.startsWith(LEFTOVER);
     if (!r) {
       return `<li class="card day empty tap" data-act="pick" data-day="${i}">
         <div class="grow"><div class="dname">${DAYS[i]}</div><div class="meal">+ Choose a dinner</div></div></li>`;
     }
     const meta = d.freezer
       ? `<span class="tag easy">from the freezer</span> · reheat${portionCost(state, r, ings, { freezer: true }) > 0.005 ? ` + ${money(portionCost(state, r, ings, { freezer: true }))} fresh` : ''}`
+      : fromLeftovers
+        ? `${money(portionCost(state, r, ings, { leftover: true }))} of ingredients · ${r.minutes || '?'} min · <span class="tag easy">uses leftovers</span> from ${esc(recipes.get(r.leftoverOf)?.name || '')}`
       : isBatch(r)
         ? `${money(portionCost(state, r, ings))} for 2 dinners · ${r.minutes || '?'} min · <span class="tag easy">batch cook</span> half goes in the freezer`
         : `${money(portionCost(state, r, ings))} of ingredients · ${r.minutes || '?'} min${(r.tags || []).includes('easy') ? ' · <span class="tag easy">easy night</span>' : ''}`;
@@ -326,7 +330,8 @@ function viewRecipe(id) {
     if (!ing) return `<li class="item"><span class="muted">Unknown ingredient (${esc(iid)})</span></li>`;
     const p = packFor(ing, state.settings.store);
     const cost = !ing.staple && p ? money((qty * k * p.price) / p.size) : '';
-    const fresh = batch && (r.fresh || []).includes(iid) ? ' <span class="tag">per dinner, cook fresh</span>' : '';
+    const fresh = (batch && (r.fresh || []).includes(iid) ? ' <span class="tag">per dinner, cook fresh</span>' : '')
+      + ((r.leftover || []).includes(iid) ? ' <span class="tag easy">or leftover roast chicken</span>' : '');
     const f = friendlyQty(ing, qty * k, p?.size);
     return `<li class="item"><span class="grow"><span class="name">${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> <span>${esc(f.main)}</span>${f.extra ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}</span><span class="small muted">${cost}</span></li>`;
   }).join('');
@@ -335,6 +340,7 @@ function viewRecipe(id) {
   <header class="top"><div><h1>${esc(r.name)}</h1><div class="sub">${r.minutes || '?'} min · for ${state.settings.household} · ${money(portionCost(state, r, ings))} of ingredients${batch ? ' for 2 dinners' : ''}${r.kcal ? ` · ${r.kcal} kcal, ${r.protein || '?'}g protein each` : ''}</div></div></header>
   <div>${(r.tags || []).map(tagHtml).join('')}</div>
   ${r.source ? `<p class="small">Based on <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.sourceName || 'the original recipe')}</a>${r.rating ? ` · ${ratingHtml(r)} ratings there` : ''}</p>` : ''}
+  ${r.leftoverOf ? `<p class="notice small"><strong>Uses up leftovers</strong> from the ${esc(recipeMap(state).get(r.leftoverOf)?.name || 'roast')}. Plan it later in the same week and the ${esc((r.leftover || []).map((x) => ings.get(x)?.name.toLowerCase() || x).join(', '))} comes off the shopping list; auto-plan does this for you.</p>` : ''}
   ${batch ? `<p class="notice small"><strong>Batch cook: makes 2 dinners.</strong> Cook it all, eat half and freeze half. When you tap Start next week on the plan, the frozen half is planned in for the following week${(r.fresh || []).length ? ', and only the fresh extras go on that week’s list' : ''}.${inFreezer ? ` You have ${inFreezer} in the freezer.` : ''}</p>` : ''}
   <div class="btns"><button class="btn primary" data-act="add-to-plan" data-id="${esc(r.id)}">Add to this week</button><a class="btn" href="#recipe-edit/${esc(r.id)}">Edit</a>${batch ? `<button class="btn" data-act="freezer-add" data-id="${esc(r.id)}">I have one in the freezer</button>` : ''}</div>
   <h2>Ingredients${batch ? ' <span class="small muted">(whole batch)</span>' : ''}</h2>

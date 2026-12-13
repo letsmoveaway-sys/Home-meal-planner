@@ -1919,6 +1919,120 @@
    ]
   },
   {
+   "id": "leftover-chicken-pie",
+   "name": "Chicken and leek pie (leftover roast)",
+   "servings": 4,
+   "minutes": 50,
+   "tags": [],
+   "kcal": 720,
+   "protein": 42,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "leek",
+     "qty": 250
+    },
+    {
+     "id": "mixed-veg",
+     "qty": 300
+    },
+    {
+     "id": "gravy",
+     "qty": 40
+    },
+    {
+     "id": "puff-pastry",
+     "qty": 320
+    },
+    {
+     "id": "butter",
+     "qty": 15
+    },
+    {
+     "id": "potato",
+     "qty": 800
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Made with the chicken left from the roast dinner (about 400 to 500g, pulled into chunks). No roast this week? Use a pack of chicken breasts, diced and fried until cooked.",
+    "Heat the oven to 200C (180C fan). Soften the sliced onion and leek in the butter for 8 minutes.",
+    "Make the gravy with 400ml boiling water. Stir in the chicken, the leek and onion and the frozen veg, season, and tip into a pie dish.",
+    "Unroll the pastry over the top, trim, press the edges and cut a small slit. Bake for 25 to 30 minutes until puffed and golden.",
+    "Meanwhile boil the potatoes for 15 to 20 minutes (mash them if you like) and serve with the pie."
+   ],
+   "leftoverOf": "roast-chicken-dinner",
+   "leftover": [
+    "chicken-breast"
+   ]
+  },
+  {
+   "id": "leftover-chicken-stir-fry",
+   "name": "Chicken noodle stir fry (leftover roast)",
+   "servings": 4,
+   "minutes": 15,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 560,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "egg-noodles",
+     "qty": 300
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "carrot",
+     "qty": 200
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    },
+    {
+     "id": "stir-fry-sauce",
+     "qty": 120
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Made with the chicken left from the roast dinner, shredded. No roast this week? Slice a pack of chicken breasts thinly and stir-fry for 6 to 8 minutes first.",
+    "Cook the noodles as the pack says, drain and rinse in cold water.",
+    "Heat the oil in a wok on a high heat. Stir-fry the sliced onion, carrot ribbons and red pepper for 3 to 4 minutes.",
+    "Add the chicken and noodles and toss for 2 minutes until piping hot, then stir in the stir fry sauce. Scatter with sliced spring onion and serve."
+   ],
+   "leftoverOf": "roast-chicken-dinner",
+   "leftover": [
+    "chicken-breast"
+   ]
+  },
+  {
    "id": "cheesy-bean-jackets",
    "name": "Jacket potatoes with cheesy beans",
    "servings": 4,

@@ -17,9 +17,29 @@ export const recipeMap = (state) => new Map(state.recipes.map((r) => [r.id, r]))
 export const isBatch = (r) => !!r && (r.tags || []).includes('batch');
 export const FREEZER = '~';
 export const freezerKey = (id) => FREEZER + id;
-export const keyRecipe = (key) => (key.startsWith(FREEZER) ? key.slice(1) : key);
 export const dayKey = (d) => (d.recipeId ? (d.freezer ? freezerKey(d.recipeId) : d.recipeId) : null);
 export const freshIngredients = (r) => r.ingredients.filter((x) => (r.fresh || []).includes(x.id));
+
+// Leftovers: a recipe with leftoverOf (e.g. a chicken pie after the roast)
+// skips the ingredients in recipe.leftover when that recipe is cooked earlier
+// in the same week. Plan keys mark such nights with a leading '^'.
+export const LEFTOVER = '^';
+export const keyRecipe = (key) => (key.startsWith(FREEZER) || key.startsWith(LEFTOVER) ? key.slice(1) : key);
+const usesFor = (r, key) => (key.startsWith(FREEZER) ? freshIngredients(r)
+  : key.startsWith(LEFTOVER) ? r.ingredients.filter((x) => !(r.leftover || []).includes(x.id))
+    : r.ingredients);
+
+// Plan keys for a week of days, in order, marking leftover nights.
+export function planKeys(days, recipes) {
+  const cooked = new Set();
+  return days.map((d) => {
+    if (!d.recipeId) return null;
+    const r = recipes.get(d.recipeId);
+    const key = r?.leftoverOf && cooked.has(r.leftoverOf) && !d.freezer ? LEFTOVER + d.recipeId : dayKey(d);
+    if (!d.freezer) cooked.add(d.recipeId);
+    return key;
+  });
+}
 
 const valid = (p) => p && Number(p.size) > 0 && Number(p.price) >= 0;
 
@@ -39,11 +59,11 @@ export const scaleFor = (recipe, household) => household / (recipe.servings || h
 
 // Cost of the portions only, for one meal (staples excluded).
 // For a batch recipe this is the whole batch; freezer: true gives the fresh extras only.
-export function portionCost(state, recipe, ings = ingredientMap(state), { freezer = false } = {}) {
+export function portionCost(state, recipe, ings = ingredientMap(state), { freezer = false, leftover = false } = {}) {
   const { store, household } = state.settings;
   const k = scaleFor(recipe, household);
   let cost = 0;
-  for (const { id, qty } of freezer ? freshIngredients(recipe) : recipe.ingredients) {
+  for (const { id, qty } of usesFor(recipe, freezer ? FREEZER : leftover ? LEFTOVER : '')) {
     const ing = ings.get(id);
     if (!ing || ing.staple) continue;
     const p = packFor(ing, store);
@@ -59,10 +79,9 @@ export function needs(state, recipeIds, recipes = recipeMap(state)) {
   for (const key of recipeIds) {
     const r = recipes.get(keyRecipe(key));
     if (!r) continue;
-    const thawed = key.startsWith(FREEZER);
     const k = scaleFor(r, state.settings.household);
-    const label = thawed ? `${r.name} (from the freezer)` : r.name;
-    for (const { id, qty } of thawed ? freshIngredients(r) : r.ingredients) {
+    const label = key.startsWith(FREEZER) ? `${r.name} (from the freezer)` : r.name;
+    for (const { id, qty } of usesFor(r, key)) {
       const e = out.get(id) || { qty: 0, meals: [] };
       e.qty += qty * k;
       if (!e.meals.includes(label)) e.meals.push(label);
@@ -123,7 +142,7 @@ export function basket(state, recipeIds) {
   return { items, staples, missing, total };
 }
 
-export const planRecipeIds = (state) => state.plan.days.map(dayKey).filter(Boolean);
+export const planRecipeIds = (state) => planKeys(state.plan.days, recipeMap(state)).filter(Boolean);
 
 // Batch dinners in the freezer that aren't on this week's plan yet.
 export function freezerWaiting(state) {

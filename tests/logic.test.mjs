@@ -177,3 +177,22 @@ test('seed meat amounts are whole standard packs', () => {
     assert.ok(Math.abs(x.qty / size - Math.round(x.qty / size)) < 0.02, `${r.id}: ${x.qty}g of ${x.id} (packs of ${size}g)`);
   }
 });
+
+test('leftover roast chicken: the pie after the roast buys no chicken', async () => {
+  const { planRecipeIds } = await import('../js/pricing.js');
+  const s = fresh({ store: 'lidl' });
+  s.plan.days[0] = { recipeId: 'leftover-chicken-pie', locked: false };
+  assert.ok(basket(s, planRecipeIds(s)).items.some((x) => x.ing.id === 'chicken-breast'), 'no roast: buys chicken');
+  s.plan.days[0] = { recipeId: 'roast-chicken-dinner', locked: false };
+  s.plan.days[1] = { recipeId: 'leftover-chicken-pie', locked: false };
+  assert.deepEqual(planRecipeIds(s), ['roast-chicken-dinner', '^leftover-chicken-pie']);
+  assert.ok(!basket(s, planRecipeIds(s)).items.some((x) => x.ing.id === 'chicken-breast'));
+  // Auto-plan always cooks the roast before the leftovers night.
+  for (let n = 0; n < 10; n++) {
+    const res = autoPlan(fresh({ store: 'lidl' }));
+    const ids = res.days.map((d) => d.recipeId);
+    for (const id of ['leftover-chicken-pie', 'leftover-chicken-stir-fry']) {
+      if (ids.includes(id) && ids.includes('roast-chicken-dinner')) assert.ok(ids.indexOf('roast-chicken-dinner') < ids.indexOf(id), ids.join());
+    }
+  }
+});

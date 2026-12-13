@@ -2020,6 +2020,122 @@
    "eachWeight": 40
   },
   {
+   "id": "leek",
+   "name": "Leeks",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 500,
+     "price": 0.99
+    },
+    "morrisons": {
+     "size": 500,
+     "price": 1.14
+    },
+    "tesco": {
+     "size": 500,
+     "price": 1.1
+    },
+    "sainsburys": {
+     "size": 500,
+     "price": 1.09
+    },
+    "asda": {
+     "size": 500,
+     "price": 1.04
+    },
+    "aldi": {
+     "size": 500,
+     "price": 0.99
+    }
+   },
+   "aliases": [
+    "leek",
+    "leeks"
+   ],
+   "eachWeight": 250
+  },
+  {
+   "id": "puff-pastry",
+   "name": "Ready-rolled puff pastry",
+   "unit": "g",
+   "aisle": "Dairy & eggs",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 320,
+     "price": 1.24
+    },
+    "morrisons": {
+     "size": 320,
+     "price": 1.34
+    },
+    "tesco": {
+     "size": 320,
+     "price": 1.35
+    },
+    "sainsburys": {
+     "size": 320,
+     "price": 1.39
+    },
+    "asda": {
+     "size": 320,
+     "price": 1.29
+    },
+    "aldi": {
+     "size": 320,
+     "price": 1.19
+    }
+   },
+   "aliases": [
+    "puff pastry",
+    "ready rolled puff pastry",
+    "pastry"
+   ]
+  },
+  {
+   "id": "stir-fry-sauce",
+   "name": "Stir fry sauce (pouch)",
+   "unit": "g",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 120,
+     "price": 0.74
+    },
+    "morrisons": {
+     "size": 120,
+     "price": 0.84
+    },
+    "tesco": {
+     "size": 120,
+     "price": 0.85
+    },
+    "sainsburys": {
+     "size": 120,
+     "price": 0.89
+    },
+    "asda": {
+     "size": 120,
+     "price": 0.79
+    },
+    "aldi": {
+     "size": 120,
+     "price": 0.79
+    }
+   },
+   "aliases": [
+    "stir fry sauce",
+    "stir-fry sauce",
+    "stirfry sauce",
+    "sweet and sour sauce",
+    "black bean sauce"
+   ]
+  },
+  {
    "id": "whole-chicken",
    "name": "Whole chicken (about 1.6kg)",
    "unit": "each",
