@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 4;
+export const SCHEMA = 5;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -159,6 +159,15 @@ function migrate(s, seed) {
     // v4: bacon pesto pasta, and receipt name -> ingredient memory.
     addNewSeed(s, seed);
     s.receiptMap = s.receiptMap || {};
+  }
+  if ((s.schema || 1) < 5) {
+    // v5: salmon in wine and cream sauce, pork lettuce wraps, crispy chicken and rice, and the BBC Good
+    // Food chilli con carne replaces the original chilli unless it was edited.
+    addNewSeed(s, seed);
+    const OLD_CHILLI = 'beef-mince:500|kidney-beans:800|chopped-tomatoes:400|onion:150|pepper:1|rice:300|chilli-powder:5|cumin:3|tomato-puree:30|stock-cube:1|oil:15';
+    const i = s.recipes.findIndex((r) => r.id === 'chilli');
+    const fresh = seed.recipes.find((r) => r.id === 'chilli');
+    if (i >= 0 && fresh && s.recipes[i].ingredients.map((x) => `${x.id}:${x.qty}`).join('|') === OLD_CHILLI) s.recipes[i] = fresh;
   }
   s.schema = SCHEMA;
   return s;

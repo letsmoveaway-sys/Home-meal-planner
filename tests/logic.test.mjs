@@ -37,7 +37,7 @@ test('shopping list rounds up to whole packs and shares packs between meals', ()
   // onions: 150 + 150 from one 1kg bag, with leftovers
   const onion = two.items.find((x) => x.ing.id === 'onion');
   assert.equal(onion.packs, 1);
-  assert.equal(onion.leftover, 700);
+  assert.equal(onion.leftover, 550); // 150g (bolognese) + 300g (chilli) from a 1kg bag
 });
 
 test('staples are listed separately and not in the total', () => {
