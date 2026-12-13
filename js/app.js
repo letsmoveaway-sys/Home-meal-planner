@@ -4,7 +4,7 @@ import * as store from './store.js';
 import { DIETS } from './store.js';
 import { DAYS, esc, money, qtyLabel, slug, now, clone } from './util.js';
 import { ingredientMap, recipeMap, portionCost, packFor, scaleFor, planRecipeIds, basket } from './pricing.js';
-import { autoPlan, rankForSlot, eligible } from './planner.js';
+import { autoPlan, rankForSlot, eligible, PROTEINS } from './planner.js';
 import { currentBasket, byAisle, listLines, applyPaid, itemLine } from './shopping.js';
 import { shortcutUrl, copyText, SHORTCUT_NAME } from './ios.js';
 import { parseLine, matchIngredient, toQty, splitRecipeText } from './parse.js';
@@ -25,6 +25,9 @@ const ICON = {
   trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
 };
 
+const TAG_LABEL = { easy: 'easy night' };
+const tagHtml = (t) => `<span class="tag ${t === 'easy' ? 'easy' : ''}">${esc(TAG_LABEL[t] || t)}</span>`;
+const ratingHtml = (r) => (r.rating ? `<span class="rating" title="${esc(r.sourceName || '')}">★ ${r.rating.toFixed(2)} <span class="muted">(${Number(r.ratingCount || 0).toLocaleString('en-GB')})</span></span>` : '');
 const storeName = (id = state.settings.store) => state.supermarkets.find((s) => s.id === id)?.name || id;
 const persist = () => store.save(state);
 
@@ -65,7 +68,7 @@ function viewPlan() {
       <div class="grow tap" data-act="open-recipe" data-id="${esc(r.id)}">
         <div class="dname">${DAYS[i]}</div>
         <div class="meal">${esc(r.name)}</div>
-        <div class="meta">${money(portionCost(state, r, ings))} of ingredients · ${r.minutes || '?'} min</div>
+        <div class="meta">${money(portionCost(state, r, ings))} of ingredients · ${r.minutes || '?'} min${(r.tags || []).includes('easy') ? ' · <span class="tag easy">easy night</span>' : ''}</div>
       </div>
       <button class="icon-btn ${d.locked ? 'on' : ''}" data-act="lock" data-day="${i}" aria-label="${d.locked ? 'Unlock' : 'Lock'} ${DAYS[i]}" aria-pressed="${d.locked}">${d.locked ? ICON.lock : ICON.unlock}</button>
       <button class="icon-btn" data-act="pick" data-day="${i}" aria-label="Change ${DAYS[i]}">${ICON.swap}</button>
@@ -166,8 +169,8 @@ function viewRecipes() {
   <ul class="list">${list.map((r) => `
     <li class="card tap" data-act="open-recipe" data-id="${esc(r.id)}">
       <div class="row spread"><h3>${esc(r.name)}</h3><span class="nowrap">${money(portionCost(state, r, ings))}</span></div>
-      <div class="small muted">${r.minutes || '?'} min · serves ${state.settings.household} (recipe serves ${r.servings})</div>
-      <div>${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${eligible(r, state.settings) ? '' : '<span class="tag warn">doesn’t match settings</span>'}</div>
+      <div class="small muted">${r.minutes || '?'} min${r.rating ? ' · ' + ratingHtml(r) : ''}${r.sourceName ? ` · ${esc(r.sourceName)}` : ''}</div>
+      <div>${(r.tags || []).map(tagHtml).join('')}${eligible(r, state.settings) ? '' : '<span class="tag warn">doesn’t match settings</span>'}</div>
     </li>`).join('') || '<p class="muted">No recipes match.</p>'}</ul>`;
 }
 
@@ -186,14 +189,15 @@ function viewRecipe(id) {
   return `
   <a class="back" href="#recipes">‹ Recipes</a>
   <header class="top"><div><h1>${esc(r.name)}</h1><div class="sub">${r.minutes || '?'} min · for ${state.settings.household} · ${money(portionCost(state, r, ings))} of ingredients${r.kcal ? ` · ${r.kcal} kcal, ${r.protein || '?'}g protein each` : ''}</div></div></header>
-  <div>${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div>${(r.tags || []).map(tagHtml).join('')}</div>
+  ${r.source ? `<p class="small">Based on <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.sourceName || 'the original recipe')}</a>${r.rating ? ` · ${ratingHtml(r)} ratings there` : ''}</p>` : ''}
   <div class="btns"><button class="btn primary" data-act="add-to-plan" data-id="${esc(r.id)}">Add to this week</button><a class="btn" href="#recipe-edit/${esc(r.id)}">Edit</a></div>
   <h2>Ingredients</h2>
   <ul class="card list">${rows}</ul>
   <h2>How to make it</h2>
   <ol class="card steps method">${(r.method || []).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="muted">No method yet. Tap Edit to add the steps.</li>'}</ol>
   ${r.servings !== state.settings.household && (r.method || []).length ? `<p class="small muted">Amounts in the steps are for ${r.servings} servings; the ingredient list above is for ${state.settings.household}.</p>` : ''}
-  ${r.source ? `<p class="small"><a href="${esc(r.source)}" target="_blank" rel="noopener">Original recipe</a> · ${esc(new URL(r.source).hostname.replace(/^www\./, ''))}</p>` : ''}`;
+`;
 }
 
 function viewRecipeEdit(id) {
@@ -254,6 +258,7 @@ function viewRecipeEdit(id) {
       <label class="field"><span>Serves</span><input name="servings" type="number" inputmode="numeric" min="1" step="1" required value="${esc(d.servings)}" data-draft="servings"></label>
       <label class="field"><span>Minutes</span><input name="minutes" type="number" inputmode="numeric" min="0" step="5" value="${esc(d.minutes)}" data-draft="minutes"></label>
     </div>
+    <div class="chips"><button type="button" class="chip diet ${d.tags.includes('easy') ? 'on' : ''}" data-act="draft-tag" data-tag="easy">Easy night (little effort)</button></div>
     <h2>Ingredients <span class="small muted">(for ${esc(d.servings || '?')} servings)</span></h2>
     ${rows || '<p class="small muted">None yet. Paste above, or add them one at a time.</p>'}
     <button type="button" class="btn sm" data-act="draft-add">+ Ingredient</button>
@@ -404,6 +409,10 @@ function viewSettings() {
       <label class="field"><span>Compare with</span><select data-setting="compareStore"><option value="">None</option>${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.compareStore ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
     </div>
   </section>
+  <h2>We mostly eat</h2>
+  <p class="small muted">Auto-plan leans towards these while staying under budget.</p>
+  <div class="chips">${PROTEINS.map(([k, label]) => `<button class="chip diet ${(s.prefer || []).includes(k) ? 'on' : ''}" data-act="toggle-prefer" data-k="${k}" aria-pressed="${(s.prefer || []).includes(k)}">${label}</button>`).join('')}</div>
+  <label class="field"><span>Easy nights a week</span><select data-setting="easyNights">${[0, 1, 2, 3].map((n) => `<option value="${n}" ${Number(s.easyNights) === n ? 'selected' : ''}>${n === 0 ? 'None' : n}</option>`).join('')}</select></label>
   <h2>Diet</h2>
   <p class="small muted">Auto-plan only picks recipes tagged with every diet you choose.</p>
   <div class="chips">${DIETS.map(([t, label]) => `<button class="chip diet ${s.diets.includes(t) ? 'on' : ''}" data-act="toggle-diet" data-tag="${t}" aria-pressed="${s.diets.includes(t)}">${label}</button>`).join('')}</div>
@@ -522,6 +531,11 @@ const actions = {
     state.settings.diets = d.includes(t) ? d.filter((x) => x !== t) : [...d, t];
     persist(); render();
   },
+  'toggle-prefer': (el) => {
+    const k = el.dataset.k; const d = state.settings.prefer || [];
+    state.settings.prefer = d.includes(k) ? d.filter((x) => x !== k) : [...d, k];
+    persist(); render();
+  },
   'toggle-dislike': (el) => {
     const id = el.dataset.id; const d = state.settings.dislikes;
     state.settings.dislikes = d.includes(id) ? d.filter((x) => x !== id) : [...d, id];
@@ -572,6 +586,7 @@ document.addEventListener('change', async (e) => {
     let v = t.value;
     if (k === 'budget') v = Math.max(0, parseFloat(v) || 0);
     if (k === 'household') v = Math.min(12, Math.max(1, parseInt(v, 10) || 1));
+    if (k === 'easyNights') v = parseInt(v, 10) || 0;
     state.settings[k] = v;
     persist(); render();
   } else if (t.dataset.check) {

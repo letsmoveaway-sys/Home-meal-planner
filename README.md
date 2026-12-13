@@ -7,7 +7,7 @@ Plan a week of dinners for the household under a weekly budget, then get a shopp
 ## What it does
 
 - **Settings:** weekly budget, number of people, supermarket (Lidl by default, plus Morrisons, Tesco, Sainsbury's, Asda and Aldi), a second supermarket to compare against (Morrisons by default), diets and dislikes.
-- **Recipes:** 16 cheap UK family dinners to start, scaled to your household, each with step-by-step method. Add your own by pasting a recipe link, pasting the recipe text, or picking ingredients by hand.
+- **Recipes:** 29 UK family dinners to start (lots of chicken, salmon, curries, Asian dishes, tray bakes and easy nights, many based on highly rated recipes with the rating shown), scaled to your household, each with step-by-step method. Add your own by pasting a recipe link, pasting the recipe text, or picking ingredients by hand.
 - **Prices:** pack size and pack price for every ingredient at every supermarket. All editable.
 - **Plan:** 7 dinners with a running total against your budget. Lock the ones you want to keep.
 - **Auto-plan:** "Fill my week under £X" picks dinners that share ingredients, so you buy fewer packs and waste less.

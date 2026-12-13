@@ -35,6 +35,7 @@
   "Bakery",
   "Frozen",
   "Tins & jars",
+  "World foods",
   "Pasta, rice & grains",
   "Pantry"
  ],
@@ -1321,6 +1322,517 @@
    ]
   },
   {
+   "id": "salmon",
+   "name": "Salmon fillets (4 pack)",
+   "unit": "g",
+   "aisle": "Meat & fish",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 480,
+     "price": 5.19
+    },
+    "morrisons": {
+     "size": 480,
+     "price": 5.99
+    },
+    "tesco": {
+     "size": 480,
+     "price": 6.0
+    },
+    "sainsburys": {
+     "size": 480,
+     "price": 6.14
+    },
+    "asda": {
+     "size": 480,
+     "price": 5.64
+    },
+    "aldi": {
+     "size": 480,
+     "price": 5.39
+    }
+   },
+   "aliases": [
+    "salmon",
+    "salmon fillet",
+    "salmon fillets",
+    "salmon fillets skinless"
+   ]
+  },
+  {
+   "id": "fish-fingers",
+   "name": "Fish fingers (10 pack)",
+   "unit": "each",
+   "aisle": "Frozen",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 10,
+     "price": 1.84
+    },
+    "morrisons": {
+     "size": 10,
+     "price": 2.14
+    },
+    "tesco": {
+     "size": 10,
+     "price": 2.1
+    },
+    "sainsburys": {
+     "size": 10,
+     "price": 2.19
+    },
+    "asda": {
+     "size": 10,
+     "price": 2.04
+    },
+    "aldi": {
+     "size": 10,
+     "price": 1.89
+    }
+   },
+   "aliases": [
+    "fish fingers",
+    "fish finger"
+   ]
+  },
+  {
+   "id": "double-cream",
+   "name": "Double cream",
+   "unit": "ml",
+   "aisle": "Dairy & eggs",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 300,
+     "price": 1.19
+    },
+    "morrisons": {
+     "size": 300,
+     "price": 1.44
+    },
+    "tesco": {
+     "size": 300,
+     "price": 1.4
+    },
+    "sainsburys": {
+     "size": 300,
+     "price": 1.49
+    },
+    "asda": {
+     "size": 300,
+     "price": 1.39
+    },
+    "aldi": {
+     "size": 300,
+     "price": 1.24
+    }
+   },
+   "aliases": [
+    "double cream",
+    "single cream",
+    "cream",
+    "heavy cream",
+    "whipping cream",
+    "thickened cream"
+   ]
+  },
+  {
+   "id": "parmesan",
+   "name": "Italian hard cheese (parmesan-style)",
+   "unit": "g",
+   "aisle": "Dairy & eggs",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 180,
+     "price": 1.89
+    },
+    "morrisons": {
+     "size": 180,
+     "price": 2.34
+    },
+    "tesco": {
+     "size": 180,
+     "price": 2.2
+    },
+    "sainsburys": {
+     "size": 180,
+     "price": 2.24
+    },
+    "asda": {
+     "size": 180,
+     "price": 2.14
+    },
+    "aldi": {
+     "size": 180,
+     "price": 1.89
+    }
+   },
+   "aliases": [
+    "parmesan",
+    "parmigiano",
+    "grana padano",
+    "italian hard cheese"
+   ]
+  },
+  {
+   "id": "naan",
+   "name": "Plain naan breads (4 pack)",
+   "unit": "each",
+   "aisle": "Bakery",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 4,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 4,
+     "price": 1.04
+    },
+    "tesco": {
+     "size": 4,
+     "price": 1.05
+    },
+    "sainsburys": {
+     "size": 4,
+     "price": 1.09
+    },
+    "asda": {
+     "size": 4,
+     "price": 0.99
+    },
+    "aldi": {
+     "size": 4,
+     "price": 0.94
+    }
+   },
+   "aliases": [
+    "naan",
+    "naan bread",
+    "naans",
+    "naan breads"
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemons (4 pack)",
+   "unit": "each",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 4,
+     "price": 0.99
+    },
+    "morrisons": {
+     "size": 4,
+     "price": 1.09
+    },
+    "tesco": {
+     "size": 4,
+     "price": 1.1
+    },
+    "sainsburys": {
+     "size": 4,
+     "price": 1.19
+    },
+    "asda": {
+     "size": 4,
+     "price": 1.09
+    },
+    "aldi": {
+     "size": 4,
+     "price": 0.94
+    }
+   },
+   "aliases": [
+    "lemon",
+    "lemons",
+    "lemon juice",
+    "lemon zest",
+    "lime",
+    "limes",
+    "lime juice"
+   ]
+  },
+  {
+   "id": "green-beans",
+   "name": "Fine green beans",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 200,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 200,
+     "price": 1.04
+    },
+    "tesco": {
+     "size": 200,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 200,
+     "price": 0.99
+    },
+    "asda": {
+     "size": 200,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 200,
+     "price": 0.89
+    }
+   },
+   "aliases": [
+    "green beans",
+    "fine beans",
+    "french beans",
+    "runner beans"
+   ]
+  },
+  {
+   "id": "spring-onions",
+   "name": "Spring onions (bunch)",
+   "unit": "each",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 1,
+     "price": 0.45
+    },
+    "morrisons": {
+     "size": 1,
+     "price": 0.54
+    },
+    "tesco": {
+     "size": 1,
+     "price": 0.55
+    },
+    "sainsburys": {
+     "size": 1,
+     "price": 0.54
+    },
+    "asda": {
+     "size": 1,
+     "price": 0.49
+    },
+    "aldi": {
+     "size": 1,
+     "price": 0.45
+    }
+   },
+   "aliases": [
+    "spring onion",
+    "spring onions",
+    "green onion",
+    "green onions",
+    "scallions"
+   ]
+  },
+  {
+   "id": "thai-curry-paste",
+   "name": "Thai curry paste (red or green)",
+   "unit": "g",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 195,
+     "price": 1.29
+    },
+    "morrisons": {
+     "size": 195,
+     "price": 1.54
+    },
+    "tesco": {
+     "size": 195,
+     "price": 1.5
+    },
+    "sainsburys": {
+     "size": 195,
+     "price": 1.59
+    },
+    "asda": {
+     "size": 195,
+     "price": 1.39
+    },
+    "aldi": {
+     "size": 195,
+     "price": 1.34
+    }
+   },
+   "aliases": [
+    "thai curry paste",
+    "thai red curry paste",
+    "thai green curry paste",
+    "red curry paste",
+    "green curry paste",
+    "curry paste"
+   ]
+  },
+  {
+   "id": "sweet-chilli",
+   "name": "Sweet chilli sauce",
+   "unit": "ml",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 285,
+     "price": 0.94
+    },
+    "morrisons": {
+     "size": 285,
+     "price": 1.09
+    },
+    "tesco": {
+     "size": 285,
+     "price": 1.1
+    },
+    "sainsburys": {
+     "size": 285,
+     "price": 1.14
+    },
+    "asda": {
+     "size": 285,
+     "price": 1.04
+    },
+    "aldi": {
+     "size": 285,
+     "price": 0.94
+    }
+   },
+   "aliases": [
+    "sweet chilli sauce",
+    "sweet chili sauce",
+    "sweet chilli"
+   ]
+  },
+  {
+   "id": "baked-beans",
+   "name": "Baked beans (415g tin)",
+   "unit": "g",
+   "aisle": "Tins & jars",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 415,
+     "price": 0.54
+    },
+    "morrisons": {
+     "size": 415,
+     "price": 0.59
+    },
+    "tesco": {
+     "size": 415,
+     "price": 0.6
+    },
+    "sainsburys": {
+     "size": 415,
+     "price": 0.64
+    },
+    "asda": {
+     "size": 415,
+     "price": 0.59
+    },
+    "aldi": {
+     "size": 415,
+     "price": 0.54
+    }
+   },
+   "aliases": [
+    "baked beans",
+    "beans in tomato sauce"
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger paste",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 125,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 125,
+     "price": 1.04
+    },
+    "tesco": {
+     "size": 125,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 125,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 125,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 125,
+     "price": 0.89
+    }
+   },
+   "aliases": [
+    "ginger",
+    "fresh ginger",
+    "ginger paste",
+    "root ginger",
+    "grated ginger"
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Clear honey",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 340,
+     "price": 1.24
+    },
+    "morrisons": {
+     "size": 340,
+     "price": 1.49
+    },
+    "tesco": {
+     "size": 340,
+     "price": 1.45
+    },
+    "sainsburys": {
+     "size": 340,
+     "price": 1.49
+    },
+    "asda": {
+     "size": 340,
+     "price": 1.39
+    },
+    "aldi": {
+     "size": 340,
+     "price": 1.29
+    }
+   },
+   "aliases": [
+    "honey",
+    "clear honey",
+    "runny honey",
+    "maple syrup"
+   ]
+  },
+  {
    "id": "rice",
    "name": "Long grain rice",
    "unit": "g",
@@ -1820,8 +2332,10 @@
    "aliases": [
     "curry powder",
     "garam masala",
-    "curry paste",
-    "turmeric"
+    "turmeric",
+    "ground coriander",
+    "tandoori spice",
+    "tikka spice"
    ]
   },
   {
