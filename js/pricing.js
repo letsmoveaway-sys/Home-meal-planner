@@ -91,6 +91,32 @@ export function needs(state, recipeIds, recipes = recipeMap(state)) {
   return out;
 }
 
+// Multi-buy offers, e.g. Morrisons meat "3 for £10": { store, name, count,
+// price, items: [ingredient ids], on }. The dearest qualifying packs go into
+// the deal first; a group only counts when the deal is cheaper.
+export function applyOffers(state, store, bought) {
+  const offers = (state.offers || []).filter((o) => o.on !== false && o.store === store && o.count > 1 && o.price >= 0);
+  if (!offers.length) return { saving: 0, used: [] };
+  let pool = [];
+  for (const b of bought) for (let n = 0; n < b.packs; n++) pool.push({ id: b.id, price: b.price });
+  let saving = 0;
+  const used = [];
+  for (const o of offers) {
+    const items = new Set(o.items || []);
+    const fits = pool.filter((x) => items.has(x.id)).sort((a, b) => b.price - a.price);
+    let groups = 0; let saved = 0; const taken = new Set();
+    for (let i = 0; i + o.count <= fits.length; i += o.count) {
+      const group = fits.slice(i, i + o.count);
+      const full = group.reduce((n, x) => n + x.price, 0);
+      if (full - o.price <= 0.005) break;
+      groups++; saved += full - o.price; group.forEach((x) => taken.add(x));
+    }
+    if (groups) { used.push({ offer: o, groups, saving: saved, ids: [...new Set([...taken].map((x) => x.id))] }); saving += saved; }
+    pool = pool.filter((x) => !taken.has(x));
+  }
+  return { saving, used };
+}
+
 // Fresh food that goes off within the week if it isn't used up.
 export const PERISHABLE = new Set(['Fruit & veg', 'Meat & fish', 'Dairy & eggs', 'Bakery']);
 
@@ -100,6 +126,7 @@ export function basketTotal(state, recipeIds, ings, recipes, { waste: wantWaste 
   const store = state.settings.store;
   let total = 0;
   let waste = 0;
+  const bought = [];
   for (const [id, { qty }] of needs(state, recipeIds, recipes)) {
     const ing = ings.get(id);
     if (!ing || ing.staple) continue;
@@ -107,8 +134,10 @@ export function basketTotal(state, recipeIds, ings, recipes, { waste: wantWaste 
     if (!p) continue;
     const packs = Math.ceil(qty / p.size - EPS);
     total += packs * p.price;
+    bought.push({ id, packs, price: p.price });
     if (PERISHABLE.has(ing.aisle)) waste += ((packs * p.size - qty) / p.size) * p.price;
   }
+  if (state.offers?.length) total -= applyOffers(state, store, bought).saving;
   return wantWaste ? { total, waste } : total;
 }
 
@@ -139,7 +168,9 @@ export function basket(state, recipeIds) {
     total += cost;
     items.push({ ing, need: qty, meals, packs, size: p.size, price: p.price, cost, leftover: packs * p.size - qty, fallback: p.fallback ? p.store : null });
   }
-  return { items, staples, missing, total };
+  const deals = applyOffers(state, store, items.map((it) => ({ id: it.ing.id, packs: it.packs, price: it.price })));
+  total -= deals.saving;
+  return { items, staples, missing, total, offers: deals.used, saving: deals.saving };
 }
 
 export const planRecipeIds = (state) => planKeys(state.plan.days, recipeMap(state)).filter(Boolean);

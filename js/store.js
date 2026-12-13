@@ -30,6 +30,12 @@ export const DIETS = [
   ['dairy-free', 'Dairy-free'],
 ];
 
+// Multi-buy deals that the totals and auto-plan take into account. Edit them in Settings.
+export const DEFAULT_OFFERS = [
+  { id: 'morrisons-meat-3-for-10', store: 'morrisons', name: 'Market Street meat 3 for £10', count: 3, price: 10, on: true,
+    items: ['chicken-breast', 'chicken-thigh', 'beef-mince', 'pork-mince', 'pork-sausages', 'bacon'] },
+];
+
 const emptyPlan = () => ({ days: Array.from({ length: 7 }, () => ({ recipeId: null, locked: false })) });
 const emptyShopping = () => ({ checked: {}, paid: {} });
 
@@ -63,6 +69,7 @@ export function freshState(seed) {
     plan: emptyPlan(),
     shopping: emptyShopping(),
     priceLog: [],
+    offers: clone(DEFAULT_OFFERS),
     freezer: [], // batch-cooked dinners waiting to be eaten: { recipeId, made }
     receiptMap: {}, // normalised receipt line -> ingredient id, learned when you confirm a receipt
     seedSeen: [...seed.recipes.map((r) => r.id), ...seed.ingredients.map((i) => i.id)],
@@ -78,6 +85,7 @@ function normalise(s, seed) {
   out.shopping = { ...emptyShopping(), ...(s.shopping || {}) };
   out.priceLog = Array.isArray(s.priceLog) ? s.priceLog : [];
   out.freezer = Array.isArray(s.freezer) ? s.freezer : [];
+  out.offers = Array.isArray(s.offers) ? s.offers : clone(DEFAULT_OFFERS);
   return out;
 }
 
@@ -206,6 +214,7 @@ function migrate(s, seed) {
       if (i >= 0 && fresh && sig(s.recipes[i]) === old) s.recipes[i] = fresh;
     }
     s.freezer = s.freezer || [];
+    s.offers = s.offers || clone(DEFAULT_OFFERS);
     const thigh = s.ingredients.find((i) => i.id === 'chicken-thigh');
     const newThigh = seed.ingredients.find((i) => i.id === 'chicken-thigh');
     const paidFor = (s.priceLog || []).some((l) => l.id === 'chicken-thigh' || l.ingredientId === 'chicken-thigh');

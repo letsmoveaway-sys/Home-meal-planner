@@ -51,14 +51,15 @@ $sheet.addEventListener('click', (e) => { if (e.target === $sheet) closeSheet();
 function viewPlan() {
   const ings = ingredientMap(state);
   const recipes = recipeMap(state);
-  const { total, staples } = basket(state, planRecipeIds(state));
+  const { total, staples, offers: deals } = basket(state, planRecipeIds(state));
   const budget = Number(state.settings.budget) || 0;
   const pct = budget ? Math.min(100, (total / budget) * 100) : 0;
   const over = total > budget;
   const filled = state.plan.days.filter((d) => d.recipeId).length;
   const cmp = state.settings.compareStore;
-  const cmpTotal = cmp && cmp !== state.settings.store && filled
-    ? basket({ ...state, settings: { ...state.settings, store: cmp } }, planRecipeIds(state)).total : null;
+  const cmpBasket = cmp && cmp !== state.settings.store && filled
+    ? basket({ ...state, settings: { ...state.settings, store: cmp } }, planRecipeIds(state)) : null;
+  const cmpTotal = cmpBasket?.total ?? null;
 
   const keys = planKeys(state.plan.days, recipes);
   const days = state.plan.days.map((d, i) => {
@@ -93,7 +94,8 @@ function viewPlan() {
     <div class="row spread"><span class="big">${money(total)}</span><span class="muted">of ${money(budget)}</span></div>
     <div class="meter ${over ? 'over' : ''}"><i style="width:${pct}%"></i></div>
     <div class="small">${over ? `<span class="over-text">${money(total - budget)} over budget</span>` : `${money(budget - total)} left`} · whole packs from the shopping list${staples.length ? ', pantry staples not included' : ''}</div>
-    ${cmpTotal != null ? `<div class="small compare">Same week at ${esc(storeName(cmp))}: <strong>${money(cmpTotal)}</strong> ${cmpTotal < total ? `<span class="tag">${money(total - cmpTotal)} cheaper</span>` : cmpTotal > total ? `<span class="muted">(${money(cmpTotal - total)} more)</span>` : ''}</div>` : ''}
+    ${deals.length ? `<div class="small compare">Includes ${deals.map((d) => `${esc(d.offer.name)} (saves ${money(d.saving)})`).join(', ')}</div>` : ''}
+    ${cmpTotal != null ? `<div class="small compare">Same week at ${esc(storeName(cmp))}${cmpBasket.offers.length ? ` with ${cmpBasket.offers.map((d) => esc(d.offer.name)).join(', ')}` : ''}: <strong>${money(cmpTotal)}</strong> ${cmpTotal < total ? `<span class="tag">${money(total - cmpTotal)} cheaper</span>` : cmpTotal > total ? `<span class="muted">(${money(cmpTotal - total)} more)</span>` : ''}</div>` : ''}
   </section>
   <div class="btns">
     <button class="btn primary" data-act="autoplan">Fill my week under ${money(budget)}</button>
@@ -121,6 +123,22 @@ function wasteHtml(recipes) {
   return `<h2>Left over this week <span class="small muted">about ${money(total)} of fresh food</span></h2>
   <ul class="card list">${rows}</ul>
   <p class="small muted">Swap a dinner for one that uses these up, or freeze them. Auto-plan already picks dinners that share fresh ingredients.</p>`;
+}
+
+function offerSheet(n) {
+  const o = n === 'new' ? { name: '', store: state.settings.compareStore || state.settings.store, count: 3, price: 10, items: [] } : state.offers[+n];
+  const items = state.ingredients.filter((i) => !i.staple)
+    .sort((a, b) => (b.aisle === 'Meat & fish') - (a.aisle === 'Meat & fish') || a.name.localeCompare(b.name));
+  openSheet(n === 'new' ? 'Add an offer' : 'Edit offer', `
+    <label class="field"><span>Name</span><input data-offer="name" value="${esc(o.name)}" placeholder="Meat 3 for £10"></label>
+    <div class="grid3">
+      <label class="field"><span>Shop</span><select data-offer="store">${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === o.store ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Buy</span><input data-offer="count" type="number" inputmode="numeric" min="2" step="1" value="${esc(o.count)}"></label>
+      <label class="field"><span>For £</span><input data-offer="price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(o.price)}"></label>
+    </div>
+    <p class="small muted">Which items count towards it?</p>
+    <div class="chips">${items.map((i) => `<button type="button" class="chip diet ${(o.items || []).includes(i.id) ? 'on' : ''}" data-act="offer-item" data-id="${esc(i.id)}" aria-pressed="${(o.items || []).includes(i.id)}">${esc(i.name)}</button>`).join('')}</div>
+    <div class="btns"><button class="btn primary" data-act="offer-save" data-n="${n}">Save offer</button>${n === 'new' ? '' : `<button class="btn danger" data-act="offer-delete" data-n="${n}">Delete</button>`}</div>`);
 }
 
 // Batch dinners in the freezer, and the ones not on this week's plan yet.
@@ -172,7 +190,8 @@ function viewShop() {
       const id = it.ing.id;
       const leftoverMeaningful = it.leftover > it.size * 0.1;
       const leftover = leftoverMeaningful ? ` · about ${qtyLabel(it.leftover, it.ing.unit)} spare` : '';
-      const fb = it.fallback ? ` · <span class="tag warn">price from ${esc(storeName(it.fallback))}</span>` : '';
+      const deal = (b.offers || []).find((d) => d.ids.includes(id));
+      const fb = (deal ? ` · <span class="tag easy">${esc(deal.offer.name)}</span>` : '') + (it.fallback ? ` · <span class="tag warn">price from ${esc(storeName(it.fallback))}</span>` : '');
       const paid = ui.paidMode ? `<span class="inline-money">£<input type="number" inputmode="decimal" step="0.01" min="0" placeholder="${it.cost.toFixed(2)}" value="${esc(state.shopping.paid[id] ?? '')}" data-paid="${esc(id)}" aria-label="Price paid for ${esc(it.ing.name)}"></span>` : `<span class="nowrap">${money(it.cost)}</span>`;
       return `<div class="item ${checked[id] ? 'done' : ''}">
         <label><input type="checkbox" data-check="${esc(id)}" ${checked[id] ? 'checked' : ''}>
@@ -198,6 +217,7 @@ function viewShop() {
     <button class="btn" data-act="copy-list">Copy list</button>
   </div>
   ${missing}
+  ${(b.offers || []).length ? `<div class="notice small">${b.offers.map((d) => `<strong>${esc(d.offer.name)}</strong>: ${d.groups} deal${d.groups === 1 ? '' : 's'}, saves ${money(d.saving)}. Pick the deal packs (sizes can differ from the list).`).join('<br>')}</div>` : ''}
   ${ui.paidMode ? `<div class="notice info">Type what you paid for each item (the total for all its packs). Leave blank to keep the current price.</div>` : ''}
   ${groups}
   ${staples}
@@ -562,6 +582,14 @@ function viewSettings() {
       <label class="field"><span>Compare with</span><select data-setting="compareStore"><option value="">None</option>${state.supermarkets.map((m) => `<option value="${m.id}" ${m.id === s.compareStore ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
     </div>
   </section>
+  <h2>Offers</h2>
+  <p class="small muted">Multi-buy deals the totals and auto-plan use, like Morrisons’ meat 3 for £10. Turn one off when it ends.</p>
+  <div class="card">${(state.offers || []).map((o, n) => `
+    <div class="item"><label class="grow"><input type="checkbox" data-offer-on="${n}" ${o.on !== false ? 'checked' : ''}> <span class="name">${esc(o.name)}</span><br>
+      <span class="meta">${esc(storeName(o.store))} · ${o.count} for ${money(o.price)} · ${(o.items || []).length} items</span></label>
+      <button class="btn sm" data-act="offer-edit" data-n="${n}">Edit</button></div>`).join('') || '<p class="small muted">No offers yet.</p>'}
+    <button class="btn sm" data-act="offer-edit" data-n="new">+ Add an offer</button>
+  </div>
   <h2>We mostly eat</h2>
   <p class="small muted">Auto-plan leans towards these while staying under budget.</p>
   <div class="chips">${PROTEINS.map(([k, label]) => `<button class="chip diet ${(s.prefer || []).includes(k) ? 'on' : ''}" data-act="toggle-prefer" data-k="${k}" aria-pressed="${(s.prefer || []).includes(k)}">${label}</button>`).join('')}</div>
@@ -642,6 +670,23 @@ const actions = {
     state.plan.days = state.plan.days.map((d) => (d.locked ? d : { recipeId: null, locked: false }));
     persist(); render();
   },
+  'offer-edit': (el) => offerSheet(el.dataset.n),
+  'offer-item': (el) => { el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on')); },
+  'offer-save': (el) => {
+    const f = $sheet;
+    const v = (k) => f.querySelector(`[data-offer="${k}"]`).value;
+    const o = {
+      id: el.dataset.n === 'new' ? `offer-${Date.now()}` : state.offers[+el.dataset.n].id,
+      name: v('name').trim() || `${v('count')} for £${v('price')}`, store: v('store'),
+      count: Math.max(2, parseInt(v('count'), 10) || 2), price: Math.max(0, parseFloat(v('price')) || 0), on: true,
+      items: [...f.querySelectorAll('[data-act="offer-item"].on')].map((b) => b.dataset.id),
+    };
+    if (!o.items.length) return toast('Pick the items the offer covers');
+    state.offers = state.offers || [];
+    if (el.dataset.n === 'new') state.offers.push(o); else state.offers[+el.dataset.n] = o;
+    persist(); closeSheet(); render(); toast('Offer saved');
+  },
+  'offer-delete': (el) => { state.offers.splice(+el.dataset.n, 1); persist(); closeSheet(); render(); },
   'start-week': () => {
     const cooking = state.plan.days.filter((d) => d.recipeId && !d.freezer && isBatch(recipeMap(state).get(d.recipeId))).length;
     if (!confirm(`Start next week? The plan and shopping ticks are cleared${cooking ? `, and ${cooking} batch-cooked dinner${cooking === 1 ? ' goes' : 's go'} in the freezer for next week` : ''}.`)) return;
@@ -786,6 +831,9 @@ document.addEventListener('change', async (e) => {
     if (k === 'household') v = Math.min(12, Math.max(1, parseInt(v, 10) || 1));
     if (k === 'easyNights') v = parseInt(v, 10) || 0;
     state.settings[k] = v;
+    persist(); render();
+  } else if (t.dataset.offerOn !== undefined) {
+    state.offers[+t.dataset.offerOn].on = t.checked;
     persist(); render();
   } else if (t.dataset.check) {
     state.shopping.checked[t.dataset.check] = t.checked;

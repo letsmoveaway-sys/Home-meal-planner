@@ -196,3 +196,20 @@ test('leftover roast chicken: the pie after the roast buys no chicken', async ()
     }
   }
 });
+
+test('multi-buy offers lower the total when they help', async () => {
+  const { DEFAULT_OFFERS } = await import('../js/store.js');
+  const s = fresh({ store: 'morrisons' });
+  s.plan.days[0] = { recipeId: 'chilli', locked: false }; // 2 packs of mince
+  s.plan.days[1] = { recipeId: 'honey-garlic-chicken', locked: false }; // 1 pack of chicken breast
+  const keys = ['chilli', 'honey-garlic-chicken'];
+  const before = basket(s, keys).total;
+  s.offers = structuredClone(DEFAULT_OFFERS);
+  const b = basket(s, keys);
+  assert.equal(b.offers.length, 1);
+  assert.equal(b.offers[0].groups, 1);
+  const meat = b.items.filter((x) => ['beef-mince', 'chicken-breast'].includes(x.ing.id)).reduce((n, x) => n + x.cost, 0);
+  assert.ok(Math.abs(before - b.total - (meat - 10)) < 1e-9, `${before} ${b.total} ${meat}`);
+  // Not at Lidl
+  assert.equal(basket({ ...s, settings: { ...s.settings, store: 'lidl' } }, keys).offers.length, 0);
+});

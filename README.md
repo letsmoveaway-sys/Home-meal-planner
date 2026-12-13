@@ -11,6 +11,8 @@ Plan a week of dinners for the household under a weekly budget, then get a shopp
 - **Prices:** pack size and pack price for every ingredient at every supermarket. All editable.
 - **Plan:** 7 dinners with a running total against your budget. Lock the ones you want to keep.
 - **Auto-plan:** "Fill my week under £X" picks dinners that share ingredients and use up the fresh food it buys, so you buy fewer packs and waste less.
+- **Leftovers:** recipes like the chicken and leek pie and the chicken noodle stir fry use up the roast chicken. Planned after the roast in the same week, the chicken comes off the list; auto-plan pairs them for you.
+- **Offers:** multi-buy deals (Morrisons' meat 3 for £10 is set up) count in the totals, the store comparison and auto-plan. Add, edit or turn them off in Settings.
 - **Less waste:** the plan shows the fresh food left over this week (with its value) and dinners that would use it up. Recipe meat amounts are whole standard packs, and recipe pages show amounts as you'd buy and cook them ("2 medium onions", "1 pack (650g, about 4)", "2 tins", "1 tbsp").
 - **Batch cooking:** recipes marked "Batch cook" (spag bol, chilli) make two dinners. Cook it all, freeze half, and tap "Start next week": the frozen half is planned in for the next week, and only the fresh extras (pasta, rice) go on that week's list. Auto-plan counts a freezer night as an easy night.
 - **Shopping list:** merges every meal's ingredients, rounds up to whole packs, groups by aisle and shows what will be left over.
