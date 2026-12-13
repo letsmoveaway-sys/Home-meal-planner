@@ -3,61 +3,75 @@
  "recipes": [
   {
    "id": "spag-bol",
-   "name": "Spaghetti bolognese",
+   "name": "Spag bol (batch cook)",
    "servings": 4,
-   "minutes": 40,
+   "minutes": 60,
    "tags": [
-    "dairy-free"
+    "dairy-free",
+    "batch"
    ],
    "kcal": 620,
    "protein": 36,
    "ingredients": [
     {
      "id": "beef-mince",
-     "qty": 500
+     "qty": 750
     },
     {
      "id": "onion",
-     "qty": 150
+     "qty": 300
     },
     {
      "id": "carrot",
-     "qty": 150
+     "qty": 200
+    },
+    {
+     "id": "celery",
+     "qty": 80
+    },
+    {
+     "id": "garlic",
+     "qty": 0.3
     },
     {
      "id": "chopped-tomatoes",
      "qty": 800
     },
     {
-     "id": "spaghetti",
-     "qty": 400
-    },
-    {
-     "id": "garlic",
-     "qty": 0.5
-    },
-    {
      "id": "tomato-puree",
-     "qty": 30
-    },
-    {
-     "id": "mixed-herbs",
-     "qty": 2
+     "qty": 60
     },
     {
      "id": "stock-cube",
      "qty": 1
     },
     {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
      "id": "oil",
      "qty": 15
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    },
+    {
+     "id": "spaghetti",
+     "qty": 400
     }
    ],
    "method": [
-    "Fry the chopped onion and grated carrot in the oil for 5 minutes, add the garlic.",
-    "Add the mince and brown it, breaking it up.",
-    "Stir in the tomato puree, tomatoes, herbs and crumbled stock cube. Simmer for 20 minutes.",
-    "Cook the spaghetti, drain and serve with the sauce."
+    "This makes enough sauce for two dinners: eat half tonight and freeze half for next week.",
+    "Finely chop the onions, carrots and celery. Soften them in the oil in a large pan for 8 to 10 minutes, then add the crushed garlic for a minute.",
+    "Turn up the heat, add the mince and brown it well, breaking it up.",
+    "Stir in the tomato paste, the tinned tomatoes, the beef stock cube dissolved in 250ml hot water, and the herbs. Simmer gently for 30 to 40 minutes, stirring now and then, until rich and thick. Season to taste.",
+    "Cook the spaghetti and serve with half the sauce. Cool the other half and freeze it in a labelled tub.",
+    "Freezer night: defrost the sauce in the fridge overnight (or in the microwave), reheat until piping hot, and cook fresh spaghetti."
+   ],
+   "fresh": [
+    "spaghetti"
    ]
   },
   {
@@ -73,8 +87,8 @@
    "protein": 38,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 600
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "potato",
@@ -177,67 +191,68 @@
   },
   {
    "id": "chilli",
-   "name": "Chilli con carne",
+   "name": "Chilli con carne (batch cook)",
    "servings": 4,
-   "minutes": 60,
+   "minutes": 70,
    "tags": [
     "gluten-free",
-    "dairy-free"
+    "dairy-free",
+    "batch"
    ],
    "kcal": 640,
    "protein": 38,
    "ingredients": [
     {
      "id": "onion",
-     "qty": 300
+     "qty": 600
     },
     {
      "id": "pepper",
-     "qty": 1
+     "qty": 2
     },
     {
      "id": "garlic",
-     "qty": 0.2
+     "qty": 0.4
     },
     {
      "id": "oil",
-     "qty": 15
-    },
-    {
-     "id": "chilli-powder",
-     "qty": 4
-    },
-    {
-     "id": "paprika",
-     "qty": 3
-    },
-    {
-     "id": "cumin",
-     "qty": 3
-    },
-    {
-     "id": "beef-mince",
-     "qty": 500
-    },
-    {
-     "id": "stock-cube",
-     "qty": 1
-    },
-    {
-     "id": "chopped-tomatoes",
-     "qty": 400
-    },
-    {
-     "id": "mixed-herbs",
-     "qty": 1
-    },
-    {
-     "id": "tomato-puree",
      "qty": 30
     },
     {
-     "id": "kidney-beans",
+     "id": "chilli-powder",
+     "qty": 8
+    },
+    {
+     "id": "paprika",
+     "qty": 6
+    },
+    {
+     "id": "cumin",
+     "qty": 6
+    },
+    {
+     "id": "beef-mince",
+     "qty": 1000
+    },
+    {
+     "id": "stock-cube",
+     "qty": 2
+    },
+    {
+     "id": "chopped-tomatoes",
      "qty": 800
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 2
+    },
+    {
+     "id": "tomato-puree",
+     "qty": 60
+    },
+    {
+     "id": "kidney-beans",
+     "qty": 1600
     },
     {
      "id": "rice",
@@ -245,10 +260,15 @@
     }
    ],
    "method": [
-    "Chop the onions and pepper and crush the garlic. Soften the onions in the oil in a large pan for about 5 minutes, then add the garlic, pepper, chilli powder, paprika and cumin and cook for 5 more minutes.",
-    "Turn up the heat, add the mince and brown it well, breaking it up as it cooks.",
-    "Crumble the stock cube into 300ml hot water and pour it in with the chopped tomatoes, oregano (or mixed herbs), a teaspoon of sugar if you have it, and the tomato puree. Bring to the boil, then cover and simmer gently for 20 minutes, stirring now and then.",
-    "Drain and rinse the kidney beans, stir them in and simmer uncovered for 10 more minutes. Season, then rest for 10 minutes before serving with the rice."
+    "This is the BBC Good Food chilli doubled: eat half tonight and freeze half for next week.",
+    "Chop the onions and peppers and crush the garlic. Soften the onions in the oil in a large pan for about 5 minutes, then add the garlic, peppers, chilli powder, paprika and cumin and cook for 5 more minutes.",
+    "Turn up the heat, add the mince and brown it well in two batches, breaking it up as it cooks.",
+    "Crumble the stock cubes into 600ml hot water and pour it in with the chopped tomatoes, oregano (or mixed herbs), a teaspoon of sugar if you have it, and the tomato puree. Bring to the boil, then cover and simmer gently for 25 minutes, stirring now and then.",
+    "Drain and rinse the kidney beans, stir them in and simmer uncovered for 10 more minutes. Season, then rest for 10 minutes. Serve half with the rice; cool the rest and freeze it in a labelled tub.",
+    "Freezer night: defrost in the fridge overnight (or in the microwave), reheat until piping hot, and cook fresh rice."
+   ],
+   "fresh": [
+    "rice"
    ],
    "source": "https://www.bbcgoodfood.com/recipes/chilli-con-carne-recipe",
    "sourceName": "BBC Good Food"
@@ -311,7 +331,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "pepper",
@@ -582,7 +602,7 @@
     },
     {
      "id": "bacon",
-     "qty": 200
+     "qty": 300
     },
     {
      "id": "mushrooms",
@@ -724,8 +744,8 @@
    "protein": 36,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 400
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "egg-noodles",
@@ -886,8 +906,8 @@
    "protein": 44,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 750
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "yoghurt",
@@ -966,8 +986,8 @@
      "qty": 75
     },
     {
-     "id": "chicken-thigh",
-     "qty": 500
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "coconut-milk",
@@ -1026,8 +1046,8 @@
    "protein": 30,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 450
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "thai-curry-paste",
@@ -1084,8 +1104,8 @@
    "protein": 33,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 500
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "onion",
@@ -1149,7 +1169,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "flour",
@@ -1213,7 +1233,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "flour",
@@ -1277,8 +1297,8 @@
    "protein": 46,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 800
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "yoghurt",
@@ -1353,8 +1373,8 @@
    "protein": 42,
    "ingredients": [
     {
-     "id": "chicken-thigh",
-     "qty": 800
+     "id": "chicken-breast",
+     "qty": 650
     },
     {
      "id": "lemon",
@@ -1557,7 +1577,7 @@
     },
     {
      "id": "chicken-breast",
-     "qty": 300
+     "qty": 650
     },
     {
      "id": "pesto",
@@ -1599,7 +1619,7 @@
     },
     {
      "id": "bacon",
-     "qty": 200
+     "qty": 300
     },
     {
      "id": "garlic",
@@ -1720,7 +1740,7 @@
    "ingredients": [
     {
      "id": "pork-mince",
-     "qty": 450
+     "qty": 500
     },
     {
      "id": "water-chestnuts",
@@ -1797,7 +1817,7 @@
    "ingredients": [
     {
      "id": "chicken-breast",
-     "qty": 500
+     "qty": 650
     },
     {
      "id": "garlic-powder",
@@ -1897,6 +1917,198 @@
     "While the chicken rests, turn the oven up to 220C (200C fan) and heat the Yorkshire puddings for the time on the pack. Boil the carrots for 15 minutes, adding the broccoli for the last 5 and the peas for the last 3.",
     "Make the gravy with boiling water, stirring in any juices from the chicken tray. Carve the chicken and serve with everything."
    ]
+  },
+  {
+   "id": "leftover-chicken-pie",
+   "name": "Chicken and leek pie (leftover roast)",
+   "servings": 4,
+   "minutes": 50,
+   "tags": [],
+   "kcal": 720,
+   "protein": 42,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "leek",
+     "qty": 250
+    },
+    {
+     "id": "mixed-veg",
+     "qty": 300
+    },
+    {
+     "id": "gravy",
+     "qty": 40
+    },
+    {
+     "id": "puff-pastry",
+     "qty": 320
+    },
+    {
+     "id": "butter",
+     "qty": 15
+    },
+    {
+     "id": "potato",
+     "qty": 800
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Made with the chicken left from the roast dinner (about 400 to 500g, pulled into chunks). No roast this week? Use a pack of chicken breasts, diced and fried until cooked.",
+    "Heat the oven to 200C (180C fan). Soften the sliced onion and leek in the butter for 8 minutes.",
+    "Make the gravy with 400ml boiling water. Stir in the chicken, the leek and onion and the frozen veg, season, and tip into a pie dish.",
+    "Unroll the pastry over the top, trim, press the edges and cut a small slit. Bake for 25 to 30 minutes until puffed and golden.",
+    "Meanwhile boil the potatoes for 15 to 20 minutes (mash them if you like) and serve with the pie."
+   ],
+   "leftoverOf": "roast-chicken-dinner",
+   "leftover": [
+    "chicken-breast"
+   ]
+  },
+  {
+   "id": "leftover-chicken-stir-fry",
+   "name": "Chicken noodle stir fry (leftover roast)",
+   "servings": 4,
+   "minutes": 15,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 560,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "egg-noodles",
+     "qty": 300
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "carrot",
+     "qty": 200
+    },
+    {
+     "id": "pepper",
+     "qty": 1
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    },
+    {
+     "id": "stir-fry-sauce",
+     "qty": 120
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Made with the chicken left from the roast dinner, shredded. No roast this week? Slice a pack of chicken breasts thinly and stir-fry for 6 to 8 minutes first.",
+    "Cook the noodles as the pack says, drain and rinse in cold water.",
+    "Heat the oil in a wok on a high heat. Stir-fry the sliced onion, carrot ribbons and red pepper for 3 to 4 minutes.",
+    "Add the chicken and noodles and toss for 2 minutes until piping hot, then stir in the stir fry sauce. Scatter with sliced spring onion and serve."
+   ],
+   "leftoverOf": "roast-chicken-dinner",
+   "leftover": [
+    "chicken-breast"
+   ]
+  },
+  {
+   "id": "satay-traybake",
+   "name": "Chicken satay traybake",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "dairy-free"
+   ],
+   "kcal": 775,
+   "protein": 48,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "pepper",
+     "qty": 3
+    },
+    {
+     "id": "onion",
+     "qty": 75
+    },
+    {
+     "id": "thai-curry-paste",
+     "qty": 60
+    },
+    {
+     "id": "curry-powder",
+     "qty": 3
+    },
+    {
+     "id": "lemon",
+     "qty": 1
+    },
+    {
+     "id": "fish-sauce",
+     "qty": 30
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 300
+    },
+    {
+     "id": "peanut-butter",
+     "qty": 60
+    },
+    {
+     "id": "garlic",
+     "qty": 0.3
+    },
+    {
+     "id": "ginger",
+     "qty": 15
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (or the air fryer to 200C). Dice the chicken, slice the peppers and onion (red onion is best).",
+    "In a baking tray, toss the chicken, peppers and onion with 2 tbsp of the red curry paste, the curry powder, half the lime juice, half the fish sauce and 4 tbsp of the coconut milk (or coconut cream) until coated.",
+    "Bake for 20 to 25 minutes (air fryer 12 to 15 minutes) until the chicken is cooked through and the peppers are tender. Put the rice on.",
+    "Mix the rest of the curry paste with the garlic, ginger, peanut butter, the rest of the lime juice and fish sauce, the rest of the coconut milk, and the chilli (fresh, sliced, or a pinch of flakes). Stir it through the tray.",
+    "Return to the oven for the last 10 minutes (air fryer 5 minutes) to heat the sauce through.",
+    "Serve with the rice, spooning over the extra sauce, topped with sliced spring onion."
+   ],
+   "sourceName": "Food In 5 | Bill"
   },
   {
    "id": "cheesy-bean-jackets",

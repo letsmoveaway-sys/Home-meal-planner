@@ -48,28 +48,28 @@
    "staple": false,
    "packs": {
     "lidl": {
-     "size": 1000,
-     "price": 5.04
+     "size": 600,
+     "price": 3.34
     },
     "morrisons": {
-     "size": 1000,
-     "price": 5.84
+     "size": 600,
+     "price": 3.89
     },
     "tesco": {
-     "size": 1000,
-     "price": 5.6
+     "size": 600,
+     "price": 3.75
     },
     "sainsburys": {
-     "size": 1000,
-     "price": 5.99
+     "size": 600,
+     "price": 3.99
     },
     "asda": {
-     "size": 1000,
-     "price": 5.49
+     "size": 600,
+     "price": 3.64
     },
     "aldi": {
-     "size": 1000,
-     "price": 4.99
+     "size": 600,
+     "price": 3.34
     }
    },
    "aliases": [
@@ -1126,7 +1126,9 @@
     }
    },
    "aliases": [
-    "coconut milk"
+    "coconut milk",
+    "coconut cream",
+    "light coconut milk"
    ]
   },
   {
@@ -1981,6 +1983,199 @@
    ]
   },
   {
+   "id": "celery",
+   "name": "Celery",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 400,
+     "price": 0.64
+    },
+    "morrisons": {
+     "size": 400,
+     "price": 0.74
+    },
+    "tesco": {
+     "size": 400,
+     "price": 0.75
+    },
+    "sainsburys": {
+     "size": 400,
+     "price": 0.79
+    },
+    "asda": {
+     "size": 400,
+     "price": 0.69
+    },
+    "aldi": {
+     "size": 400,
+     "price": 0.64
+    }
+   },
+   "aliases": [
+    "celery",
+    "celery stick",
+    "celery sticks"
+   ],
+   "eachWeight": 40
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Smooth peanut butter",
+   "unit": "g",
+   "aisle": "Tins & jars",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 340,
+     "price": 1.04
+    },
+    "morrisons": {
+     "size": 340,
+     "price": 1.14
+    },
+    "tesco": {
+     "size": 340,
+     "price": 1.15
+    },
+    "sainsburys": {
+     "size": 340,
+     "price": 1.24
+    },
+    "asda": {
+     "size": 340,
+     "price": 1.09
+    },
+    "aldi": {
+     "size": 340,
+     "price": 1.04
+    }
+   },
+   "aliases": [
+    "peanut butter",
+    "smooth peanut butter",
+    "crunchy peanut butter"
+   ]
+  },
+  {
+   "id": "leek",
+   "name": "Leeks",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 500,
+     "price": 0.99
+    },
+    "morrisons": {
+     "size": 500,
+     "price": 1.14
+    },
+    "tesco": {
+     "size": 500,
+     "price": 1.1
+    },
+    "sainsburys": {
+     "size": 500,
+     "price": 1.09
+    },
+    "asda": {
+     "size": 500,
+     "price": 1.04
+    },
+    "aldi": {
+     "size": 500,
+     "price": 0.99
+    }
+   },
+   "aliases": [
+    "leek",
+    "leeks"
+   ],
+   "eachWeight": 250
+  },
+  {
+   "id": "puff-pastry",
+   "name": "Ready-rolled puff pastry",
+   "unit": "g",
+   "aisle": "Dairy & eggs",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 320,
+     "price": 1.24
+    },
+    "morrisons": {
+     "size": 320,
+     "price": 1.34
+    },
+    "tesco": {
+     "size": 320,
+     "price": 1.35
+    },
+    "sainsburys": {
+     "size": 320,
+     "price": 1.39
+    },
+    "asda": {
+     "size": 320,
+     "price": 1.29
+    },
+    "aldi": {
+     "size": 320,
+     "price": 1.19
+    }
+   },
+   "aliases": [
+    "puff pastry",
+    "ready rolled puff pastry",
+    "pastry"
+   ]
+  },
+  {
+   "id": "stir-fry-sauce",
+   "name": "Stir fry sauce (pouch)",
+   "unit": "g",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 120,
+     "price": 0.74
+    },
+    "morrisons": {
+     "size": 120,
+     "price": 0.84
+    },
+    "tesco": {
+     "size": 120,
+     "price": 0.85
+    },
+    "sainsburys": {
+     "size": 120,
+     "price": 0.89
+    },
+    "asda": {
+     "size": 120,
+     "price": 0.79
+    },
+    "aldi": {
+     "size": 120,
+     "price": 0.79
+    }
+   },
+   "aliases": [
+    "stir fry sauce",
+    "stir-fry sauce",
+    "stirfry sauce",
+    "sweet and sour sauce",
+    "black bean sauce"
+   ]
+  },
+  {
    "id": "whole-chicken",
    "name": "Whole chicken (about 1.6kg)",
    "unit": "each",
@@ -2134,6 +2329,43 @@
     "cornflour",
     "cornstarch",
     "corn flour"
+   ]
+  },
+  {
+   "id": "fish-sauce",
+   "name": "Fish sauce",
+   "unit": "ml",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 150,
+     "price": 1.19
+    },
+    "morrisons": {
+     "size": 150,
+     "price": 1.34
+    },
+    "tesco": {
+     "size": 150,
+     "price": 1.35
+    },
+    "sainsburys": {
+     "size": 150,
+     "price": 1.39
+    },
+    "asda": {
+     "size": 150,
+     "price": 1.24
+    },
+    "aldi": {
+     "size": 150,
+     "price": 1.19
+    }
+   },
+   "aliases": [
+    "fish sauce",
+    "nam pla"
    ]
   },
   {
@@ -2796,7 +3028,14 @@
     "chilli powder",
     "chili powder",
     "chilli flakes",
-    "dried chilli"
+    "dried chilli",
+    "fresh chilli",
+    "fresh chillis",
+    "fresh chillies",
+    "red chilli",
+    "red chillies",
+    "chillies",
+    "chilli"
    ]
   },
   {
