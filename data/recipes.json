@@ -1836,6 +1836,69 @@
    ]
   },
   {
+   "id": "roast-chicken-dinner",
+   "name": "Roast chicken dinner",
+   "servings": 4,
+   "minutes": 105,
+   "tags": [],
+   "kcal": 880,
+   "protein": 58,
+   "ingredients": [
+    {
+     "id": "whole-chicken",
+     "qty": 1
+    },
+    {
+     "id": "potato",
+     "qty": 1200
+    },
+    {
+     "id": "carrot",
+     "qty": 400
+    },
+    {
+     "id": "broccoli",
+     "qty": 360
+    },
+    {
+     "id": "peas",
+     "qty": 300
+    },
+    {
+     "id": "stuffing",
+     "qty": 170
+    },
+    {
+     "id": "yorkshire-puddings",
+     "qty": 8
+    },
+    {
+     "id": "gravy",
+     "qty": 50
+    },
+    {
+     "id": "oil",
+     "qty": 60
+    },
+    {
+     "id": "butter",
+     "qty": 15
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 3
+    }
+   ],
+   "method": [
+    "Heat the oven to 200C (180C fan). Take the chicken out of the fridge 20 minutes before. Rub it with the butter and season well with salt and pepper.",
+    "Roast the chicken for 20 minutes per 500g plus 20 minutes (about 1 hour 25 minutes for 1.6kg), until the juices run clear when you pierce the thickest part of the thigh. Rest it under foil for 15 minutes.",
+    "Meanwhile peel the potatoes, cut into large chunks and boil for 8 minutes. Drain, shake to rough up the edges, then toss in a tray with the hot oil and roast for 50 to 60 minutes, turning once, until crisp.",
+    "Make up the stuffing with boiling water as the pack says, shape into balls and bake for the last 25 minutes alongside the potatoes.",
+    "While the chicken rests, turn the oven up to 220C (200C fan) and heat the Yorkshire puddings for the time on the pack. Boil the carrots for 15 minutes, adding the broccoli for the last 5 and the peas for the last 3.",
+    "Make the gravy with boiling water, stirring in any juices from the chicken tray. Carve the chicken and serve with everything."
+   ]
+  },
+  {
    "id": "cheesy-bean-jackets",
    "name": "Jacket potatoes with cheesy beans",
    "servings": 4,

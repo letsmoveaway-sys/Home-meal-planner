@@ -1981,6 +1981,124 @@
    ]
   },
   {
+   "id": "whole-chicken",
+   "name": "Whole chicken (about 1.6kg)",
+   "unit": "each",
+   "aisle": "Meat & fish",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 1,
+     "price": 4.49
+    },
+    "morrisons": {
+     "size": 1,
+     "price": 5.54
+    },
+    "tesco": {
+     "size": 1,
+     "price": 5.25
+    },
+    "sainsburys": {
+     "size": 1,
+     "price": 5.34
+    },
+    "asda": {
+     "size": 1,
+     "price": 5.14
+    },
+    "aldi": {
+     "size": 1,
+     "price": 4.64
+    }
+   },
+   "aliases": [
+    "whole chicken",
+    "roast chicken",
+    "roasting chicken",
+    "chicken whole"
+   ],
+   "itemWeight": 1600
+  },
+  {
+   "id": "stuffing",
+   "name": "Sage and onion stuffing mix",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 170,
+     "price": 0.74
+    },
+    "morrisons": {
+     "size": 170,
+     "price": 0.84
+    },
+    "tesco": {
+     "size": 170,
+     "price": 0.85
+    },
+    "sainsburys": {
+     "size": 170,
+     "price": 0.89
+    },
+    "asda": {
+     "size": 170,
+     "price": 0.79
+    },
+    "aldi": {
+     "size": 170,
+     "price": 0.69
+    }
+   },
+   "aliases": [
+    "stuffing",
+    "sage and onion stuffing",
+    "stuffing mix",
+    "paxo"
+   ]
+  },
+  {
+   "id": "yorkshire-puddings",
+   "name": "Yorkshire puddings (frozen, 12)",
+   "unit": "each",
+   "aisle": "Frozen",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 12,
+     "price": 1.19
+    },
+    "morrisons": {
+     "size": 12,
+     "price": 1.39
+    },
+    "tesco": {
+     "size": 12,
+     "price": 1.35
+    },
+    "sainsburys": {
+     "size": 12,
+     "price": 1.34
+    },
+    "asda": {
+     "size": 12,
+     "price": 1.34
+    },
+    "aldi": {
+     "size": 12,
+     "price": 1.14
+    }
+   },
+   "aliases": [
+    "yorkshire puddings",
+    "yorkshire pudding",
+    "yorkshires",
+    "yorkies"
+   ]
+  },
+  {
    "id": "cornflour",
    "name": "Cornflour",
    "unit": "g",
