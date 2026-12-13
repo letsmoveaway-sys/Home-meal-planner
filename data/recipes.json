@@ -515,7 +515,8 @@
    "tags": [
     "vegetarian",
     "pescatarian",
-    "dairy-free"
+    "dairy-free",
+    "easy"
    ],
    "kcal": 480,
    "protein": 16,
@@ -605,7 +606,8 @@
    "tags": [
     "pescatarian",
     "gluten-free",
-    "dairy-free"
+    "dairy-free",
+    "easy"
    ],
    "kcal": 560,
    "protein": 32,
@@ -856,6 +858,790 @@
     "Fry the onion, grated carrot and chopped mushrooms in the oil for 8 minutes, add the garlic.",
     "Add the rinsed lentils, passata, herbs, crumbled stock cube and 400ml water. Simmer for 20 minutes.",
     "Cook the spaghetti and serve with the sauce."
+   ]
+  },
+  {
+   "id": "butter-chicken",
+   "name": "Butter chicken",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "gluten-free"
+   ],
+   "kcal": 720,
+   "protein": 44,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 750
+    },
+    {
+     "id": "yoghurt",
+     "qty": 125
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "curry-powder",
+     "qty": 10
+    },
+    {
+     "id": "cumin",
+     "qty": 2
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 1
+    },
+    {
+     "id": "ginger",
+     "qty": 15
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "butter",
+     "qty": 30
+    },
+    {
+     "id": "passata",
+     "qty": 250
+    },
+    {
+     "id": "double-cream",
+     "qty": 250
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 3
+    }
+   ],
+   "method": [
+    "Mix the yoghurt, lemon juice, curry powder (or garam masala), cumin, chilli, ginger and crushed garlic. Stir in the chicken pieces. Leave for at least 20 minutes, or overnight in the fridge for the best flavour.",
+    "Melt the butter in a large pan on a high heat. Add the chicken, shaking off the extra marinade, and brown it all over for about 4 minutes.",
+    "Pour in the passata and any leftover marinade and simmer for 10 minutes.",
+    "Stir in the cream, season, and simmer for 5 more minutes until thick. Meanwhile cook the rice and serve together."
+   ],
+   "source": "https://www.recipetineats.com/butter-chicken/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.96,
+   "ratingCount": 1149
+  },
+  {
+   "id": "thai-red-curry",
+   "name": "Thai red chicken curry with sweet potato",
+   "servings": 4,
+   "minutes": 30,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 620,
+   "protein": 32,
+   "ingredients": [
+    {
+     "id": "thai-curry-paste",
+     "qty": 75
+    },
+    {
+     "id": "chicken-thigh",
+     "qty": 500
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "sweet-potato",
+     "qty": 300
+    },
+    {
+     "id": "green-beans",
+     "qty": 120
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "ginger",
+     "qty": 10
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    }
+   ],
+   "method": [
+    "Heat the oil in a large pan and fry the curry paste, garlic and ginger for 2 minutes until it smells fragrant.",
+    "Add 250ml water with the stock cube and the coconut milk. Bring to a simmer.",
+    "Add the sweet potato in small cubes and simmer for 8 minutes, then add the sliced chicken and simmer for 5 minutes.",
+    "Add the green beans and cook for 3 minutes until just tender. Serve with the rice."
+   ],
+   "source": "https://www.recipetineats.com/thai-red-curry-with-chicken/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.94,
+   "ratingCount": 363
+  },
+  {
+   "id": "thai-green-curry",
+   "name": "Thai green chicken curry",
+   "servings": 4,
+   "minutes": 35,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 600,
+   "protein": 30,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 450
+    },
+    {
+     "id": "thai-curry-paste",
+     "qty": 40
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "potato",
+     "qty": 225
+    },
+    {
+     "id": "green-beans",
+     "qty": 100
+    },
+    {
+     "id": "garlic",
+     "qty": 0.1
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Boil the potato chunks for 5 minutes, add the green beans for the last 3 minutes, then drain.",
+    "Fry the garlic in the oil, then stir in the curry paste for a minute.",
+    "Pour in the coconut milk and bring to a simmer. Add the chicken pieces and cook for 10 to 12 minutes until cooked through.",
+    "Add the potatoes and beans to warm through, finish with a squeeze of lemon (or lime), and serve with rice."
+   ],
+   "source": "https://www.bbcgoodfoodme.com/recipes/thai-green-chicken-curry",
+   "sourceName": "BBC Good Food"
+  },
+  {
+   "id": "easy-chicken-curry",
+   "name": "Easy coconut chicken curry",
+   "servings": 4,
+   "minutes": 30,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 610,
+   "protein": 33,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 500
+    },
+    {
+     "id": "onion",
+     "qty": 75
+    },
+    {
+     "id": "curry-powder",
+     "qty": 20
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "peas",
+     "qty": 100
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "ginger",
+     "qty": 10
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "oil",
+     "qty": 20
+    }
+   ],
+   "method": [
+    "Fry the chopped onion, garlic and ginger in the oil for 2 minutes.",
+    "Add the sliced chicken and cook until it turns white, then stir in the curry powder for 1 minute.",
+    "Add the coconut milk and 375ml water with the stock cube. Simmer for 15 minutes until the sauce thickens.",
+    "Stir in the frozen peas for 2 minutes, then serve with rice."
+   ],
+   "source": "https://www.recipetineats.com/chicken-curry/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.9,
+   "ratingCount": 240
+  },
+  {
+   "id": "honey-garlic-chicken",
+   "name": "Honey garlic chicken with rice and broccoli",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 610,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 500
+    },
+    {
+     "id": "flour",
+     "qty": 30
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 15
+    },
+    {
+     "id": "honey",
+     "qty": 110
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    },
+    {
+     "id": "broccoli",
+     "qty": 360
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Put the rice on. Slice each chicken breast in half horizontally, season, and dust with the flour.",
+    "Fry the chicken in the oil for 2 to 3 minutes each side until golden, then turn the heat down.",
+    "Add the garlic, then the honey, soy sauce and a squeeze of lemon. Let it bubble for a minute until it turns sticky and coats the chicken.",
+    "Steam or boil the broccoli and serve with the rice and chicken."
+   ],
+   "source": "https://www.recipetineats.com/honey-garlic-chicken/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.97,
+   "ratingCount": 847
+  },
+  {
+   "id": "sticky-chilli-chicken",
+   "name": "Sticky sweet chilli chicken",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 580,
+   "protein": 36,
+   "ingredients": [
+    {
+     "id": "chicken-breast",
+     "qty": 500
+    },
+    {
+     "id": "flour",
+     "qty": 20
+    },
+    {
+     "id": "oil",
+     "qty": 25
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "ginger",
+     "qty": 10
+    },
+    {
+     "id": "sweet-chilli",
+     "qty": 120
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 15
+    },
+    {
+     "id": "honey",
+     "qty": 30
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    }
+   ],
+   "method": [
+    "Put the rice on. Cut the chicken into bite-size pieces, season and toss in the flour.",
+    "Fry the chicken in the oil on a high heat until golden and cooked, about 6 minutes. Lift it out.",
+    "Fry the garlic and ginger for 30 seconds, then add the sweet chilli sauce, soy, honey, a squeeze of lemon (or lime) and 120ml water. Simmer until syrupy.",
+    "Toss the chicken back in, scatter with sliced spring onions and serve with rice."
+   ],
+   "source": "https://www.recipetineats.com/asian-chilli-chicken/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.93,
+   "ratingCount": 109
+  },
+  {
+   "id": "tandoori-traybake",
+   "name": "Tandoori chicken traybake with naan",
+   "servings": 4,
+   "minutes": 50,
+   "tags": [],
+   "kcal": 690,
+   "protein": 46,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 800
+    },
+    {
+     "id": "yoghurt",
+     "qty": 300
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "curry-powder",
+     "qty": 15
+    },
+    {
+     "id": "paprika",
+     "qty": 8
+    },
+    {
+     "id": "cumin",
+     "qty": 4
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 1
+    },
+    {
+     "id": "ginger",
+     "qty": 10
+    },
+    {
+     "id": "garlic",
+     "qty": 0.4
+    },
+    {
+     "id": "onion",
+     "qty": 300
+    },
+    {
+     "id": "pepper",
+     "qty": 2
+    },
+    {
+     "id": "naan",
+     "qty": 4
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    }
+   ],
+   "method": [
+    "Mix the yoghurt, lemon juice, curry powder (or garam masala), paprika, cumin, chilli, ginger, crushed garlic and a pinch of salt. Coat the chicken and leave for at least 30 minutes, or overnight in the fridge.",
+    "Heat the oven to 220C (200C fan). Spread the onion wedges and pepper chunks in a large tray with the oil.",
+    "Lay the chicken on top and roast for 35 to 40 minutes until charred at the edges and cooked through.",
+    "Warm the naan in the oven for the last 3 minutes and serve."
+   ],
+   "source": "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.89,
+   "ratingCount": 90
+  },
+  {
+   "id": "lemon-garlic-traybake",
+   "name": "Lemon garlic chicken and potato traybake",
+   "servings": 4,
+   "minutes": 60,
+   "tags": [
+    "gluten-free",
+    "dairy-free"
+   ],
+   "kcal": 620,
+   "protein": 42,
+   "ingredients": [
+    {
+     "id": "chicken-thigh",
+     "qty": 800
+    },
+    {
+     "id": "lemon",
+     "qty": 2
+    },
+    {
+     "id": "garlic",
+     "qty": 0.6
+    },
+    {
+     "id": "honey",
+     "qty": 30
+    },
+    {
+     "id": "mixed-herbs",
+     "qty": 4
+    },
+    {
+     "id": "paprika",
+     "qty": 4
+    },
+    {
+     "id": "potato",
+     "qty": 700
+    },
+    {
+     "id": "onion",
+     "qty": 300
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "green-beans",
+     "qty": 200
+    },
+    {
+     "id": "oil",
+     "qty": 20
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 3
+    }
+   ],
+   "method": [
+    "Mix the lemon juice, crushed garlic, honey, herbs, paprika, oil, salt and pepper. Toss the chicken in it.",
+    "Heat the oven to 200C (180C fan). Put the potato chunks and onion wedges in a large tray, lay the chicken on top and pour over the marinade and 250ml water with the stock cube.",
+    "Roast for 45 minutes, basting once, until the chicken is golden and the potatoes are tender.",
+    "Add the green beans for the last 10 minutes."
+   ],
+   "source": "https://www.recipetineats.com/one-pan-lemon-garlic-chicken-potato-bake/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.83,
+   "ratingCount": 175
+  },
+  {
+   "id": "salmon-garlic-pasta",
+   "name": "Salmon pasta in creamy garlic sauce",
+   "servings": 4,
+   "minutes": 30,
+   "tags": [
+    "pescatarian"
+   ],
+   "kcal": 780,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "spaghetti",
+     "qty": 400
+    },
+    {
+     "id": "salmon",
+     "qty": 480
+    },
+    {
+     "id": "butter",
+     "qty": 15
+    },
+    {
+     "id": "flour",
+     "qty": 15
+    },
+    {
+     "id": "garlic",
+     "qty": 0.3
+    },
+    {
+     "id": "stock-cube",
+     "qty": 1
+    },
+    {
+     "id": "double-cream",
+     "qty": 300
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "parmesan",
+     "qty": 60
+    },
+    {
+     "id": "spinach",
+     "qty": 80
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    }
+   ],
+   "method": [
+    "Cook the spaghetti. Season the salmon and fry it in the oil for 3 to 4 minutes each side, then lift out and flake into chunks.",
+    "In the same pan melt the butter, add the garlic for 30 seconds, then stir in the flour.",
+    "Whisk in 120ml water with the stock cube, then the cream. Simmer until thickened, then stir in the lemon juice, grated cheese and spinach.",
+    "Toss in the drained spaghetti and the salmon, loosening with a splash of pasta water."
+   ],
+   "source": "https://www.saltandlavender.com/salmon-pasta-creamy-garlic-sauce/",
+   "sourceName": "Salt & Lavender",
+   "rating": 4.85,
+   "ratingCount": 99
+  },
+  {
+   "id": "teriyaki-salmon-noodles",
+   "name": "Teriyaki salmon noodles",
+   "servings": 4,
+   "minutes": 20,
+   "tags": [
+    "dairy-free",
+    "pescatarian",
+    "easy"
+   ],
+   "kcal": 620,
+   "protein": 36,
+   "ingredients": [
+    {
+     "id": "salmon",
+     "qty": 480
+    },
+    {
+     "id": "egg-noodles",
+     "qty": 300
+    },
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "garlic",
+     "qty": 0.1
+    },
+    {
+     "id": "broccoli",
+     "qty": 360
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 75
+    },
+    {
+     "id": "honey",
+     "qty": 30
+    },
+    {
+     "id": "oil",
+     "qty": 30
+    }
+   ],
+   "method": [
+    "Mix the soy sauce, honey and 2 tbsp water to make a quick teriyaki sauce. Cook the noodles and drain.",
+    "Cut the salmon into strips and fry in half the oil for 2 minutes, then lift out.",
+    "Fry the onion, garlic and small broccoli florets in the rest of the oil for 3 minutes.",
+    "Add the noodles, sauce and salmon and toss gently for a minute until glossy."
+   ],
+   "source": "https://www.recipetineats.com/teriyaki-salmon/",
+   "sourceName": "RecipeTin Eats",
+   "rating": 4.96,
+   "ratingCount": 49
+  },
+  {
+   "id": "pesto-chicken-pasta",
+   "name": "15-minute pesto chicken pasta",
+   "servings": 4,
+   "minutes": 15,
+   "tags": [
+    "easy"
+   ],
+   "kcal": 690,
+   "protein": 40,
+   "ingredients": [
+    {
+     "id": "pasta",
+     "qty": 400
+    },
+    {
+     "id": "chicken-breast",
+     "qty": 300
+    },
+    {
+     "id": "pesto",
+     "qty": 190
+    },
+    {
+     "id": "broccoli",
+     "qty": 360
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    },
+    {
+     "id": "parmesan",
+     "qty": 30
+    }
+   ],
+   "method": [
+    "Cook the pasta, adding the broccoli florets for the last 4 minutes.",
+    "Meanwhile slice the chicken thinly and fry in the oil for 6 to 8 minutes until cooked.",
+    "Drain the pasta and broccoli, keeping a cup of water. Stir in the pesto and chicken, loosening with a splash of the water. Top with grated cheese."
+   ]
+  },
+  {
+   "id": "cheesy-bean-jackets",
+   "name": "Jacket potatoes with cheesy beans",
+   "servings": 4,
+   "minutes": 10,
+   "tags": [
+    "vegetarian",
+    "pescatarian",
+    "gluten-free",
+    "easy"
+   ],
+   "kcal": 560,
+   "protein": 22,
+   "ingredients": [
+    {
+     "id": "potato",
+     "qty": 1000
+    },
+    {
+     "id": "baked-beans",
+     "qty": 830
+    },
+    {
+     "id": "cheddar",
+     "qty": 120
+    },
+    {
+     "id": "butter",
+     "qty": 20
+    }
+   ],
+   "method": [
+    "Prick the potatoes and microwave for 8 to 10 minutes, turning halfway, until soft (or bake at 200C for an hour).",
+    "Heat the beans.",
+    "Split the potatoes, add a little butter, spoon over the beans and top with grated cheese."
+   ]
+  },
+  {
+   "id": "fish-finger-wraps",
+   "name": "Fish finger wraps",
+   "servings": 4,
+   "minutes": 15,
+   "tags": [
+    "pescatarian",
+    "easy"
+   ],
+   "kcal": 560,
+   "protein": 24,
+   "ingredients": [
+    {
+     "id": "fish-fingers",
+     "qty": 12
+    },
+    {
+     "id": "wraps",
+     "qty": 8
+    },
+    {
+     "id": "yoghurt",
+     "qty": 100
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "spinach",
+     "qty": 60
+    }
+   ],
+   "method": [
+    "Cook the fish fingers in the oven or air fryer as the pack says.",
+    "Mix the yoghurt with a squeeze of lemon and some pepper.",
+    "Warm the wraps, then fill with spinach, the fish fingers and a spoon of the lemon yoghurt."
    ]
   }
  ]

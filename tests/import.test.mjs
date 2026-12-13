@@ -33,7 +33,7 @@ test('reads common ingredient lines', () => {
 test('unknown ingredients are left for the user', () => {
   assert.equal(read('2 courgettes')[0], null);
   assert.equal(read('400g tin butter beans')[0], null);
-  assert.equal(read('4 spring onions')[0], null);
+  assert.equal(read('4 spring onions')[0], 'spring-onions');
   assert.equal(read('1 tsp black pepper')[0], 'salt-pepper');
   assert.equal(read('2 tbsp tomato puree')[0], 'tomato-puree');
   assert.equal(read('200ml coconut milk')[0], 'coconut-milk');

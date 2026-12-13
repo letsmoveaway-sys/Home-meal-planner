@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -18,6 +18,8 @@ export const DEFAULT_SETTINGS = {
   compareStore: 'morrisons', // shown alongside on the plan; '' for none
   diets: [],      // e.g. ['vegetarian', 'gluten-free']
   dislikes: [],   // ingredient ids to avoid
+  prefer: ['chicken', 'fish'], // auto-plan leans towards these (see planner.js PROTEINS)
+  easyNights: 1,  // low-effort dinners auto-plan includes each week
 };
 
 export const DIETS = [
@@ -132,6 +134,23 @@ function migrate(s, seed) {
       const from = byId.get(ing.id);
       if (!from) continue;
       for (const k of ['aliases', 'eachWeight', 'itemWeight']) if (ing[k] == null && from[k] != null) ing[k] = from[k];
+    }
+  }
+  if ((s.schema || 1) < 3) {
+    // v3: new seed recipes and ingredients. Add any the save doesn't have;
+    // never overwrite something that's already there (it may have been edited).
+    const haveIng = new Set(s.ingredients.map((i) => i.id));
+    for (const ing of seed.ingredients) if (!haveIng.has(ing.id)) s.ingredients.push(ing);
+    const haveRec = new Set(s.recipes.map((r) => r.id));
+    for (const r of seed.recipes) if (!haveRec.has(r.id)) s.recipes.push(r);
+    for (const a of seed.aisles) if (!s.aisles.includes(a)) s.aisles.splice(Math.max(0, s.aisles.indexOf('Pasta, rice & grains')), 0, a);
+    // Alternative names aren't user-editable, so refresh them; tag the easy seed dinners.
+    const byId = new Map(seed.ingredients.map((i) => [i.id, i]));
+    for (const ing of s.ingredients) if (byId.has(ing.id)) ing.aliases = byId.get(ing.id).aliases || [];
+    const seedRec = new Map(seed.recipes.map((r) => [r.id, r]));
+    for (const r of s.recipes) {
+      const from = seedRec.get(r.id);
+      if (from && (from.tags || []).includes('easy') && !(r.tags || []).includes('easy')) r.tags = [...(r.tags || []), 'easy'];
     }
   }
   s.schema = SCHEMA;

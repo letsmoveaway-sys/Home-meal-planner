@@ -105,3 +105,21 @@ test('list lines and Shortcut link', () => {
   const url = shortcutUrl(['a', 'b c']);
   assert.equal(url, 'shortcuts://run-shortcut?name=Add%20Groceries&input=text&text=a%0Ab%20c');
 });
+
+test('auto-plan includes easy nights and leans towards preferred proteins', async () => {
+  const { proteinOf, isEasy } = await import('../js/planner.js');
+  const s = fresh({ store: 'lidl', prefer: ['chicken', 'fish'], easyNights: 2 });
+  for (let i = 0; i < 5; i++) {
+    const res = autoPlan(s);
+    const recs = res.days.map((d) => s.recipes.find((r) => r.id === d.recipeId));
+    assert.ok(recs.filter(isEasy).length >= 2, 'two easy nights');
+    assert.ok(recs.filter((r) => ['chicken', 'fish'].includes(proteinOf(r))).length >= 4, recs.map((r) => r.id).join());
+    assert.ok(res.total <= 45);
+  }
+});
+
+test('new recipes have rated sources', () => {
+  const rated = recipes.recipes.filter((r) => r.rating);
+  assert.ok(rated.length >= 9);
+  for (const r of rated) assert.ok(r.source.startsWith('https://') && r.ratingCount > 0 && r.rating >= 4.5, r.id);
+});

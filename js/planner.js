@@ -5,8 +5,9 @@
 // picking the meal that adds least to the real basket (whole packs), with a
 // little randomness so different passes find different weeks. A meal that
 // reuses half a bag of spinach adds almost nothing, so sharing wins on its own.
-// We keep the distinct weeks that fit the budget and pick one of the cheaper
-// ones at random, so pressing the button again gives a different good week.
+// Meals made from the proteins you prefer count as a little cheaper, and the
+// first picks can be reserved for easy nights. We keep the distinct weeks
+// that fit the budget and pick one of the best at random, so pressing the button again gives a different good week.
 
 import { basketTotal, ingredientMap, recipeMap } from './pricing.js';
 
@@ -16,6 +17,25 @@ export function eligible(recipe, settings) {
   const dislikes = new Set(settings.dislikes || []);
   return !recipe.ingredients.some((i) => dislikes.has(i.id));
 }
+
+// What a recipe is mainly built on, from its ingredients.
+export const PROTEINS = [
+  ['chicken', 'Chicken', ['chicken-thigh', 'chicken-breast']],
+  ['fish', 'Salmon & fish', ['salmon', 'white-fish', 'tuna', 'fish-fingers']],
+  ['beef', 'Beef', ['beef-mince']],
+  ['pork', 'Pork', ['pork-sausages', 'bacon']],
+  ['veggie', 'Veggie', []],
+];
+export function proteinOf(recipe) {
+  const ids = new Set(recipe.ingredients.map((i) => i.id));
+  for (const [key, , list] of PROTEINS) if (list.some((x) => ids.has(x))) return key;
+  return 'veggie';
+}
+export const isEasy = (r) => (r.tags || []).includes('easy');
+
+// Each preferred meal counts as this much cheaper when choosing, so the
+// planner spends the budget on what you like rather than the cheapest food.
+const PREFER_BONUS = 4;
 
 const shuffle = (a) => {
   for (let i = a.length - 1; i > 0; i--) {
@@ -33,6 +53,11 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
   const locked = days.filter((d) => d.locked && d.recipeId && recipes.has(d.recipeId)).map((d) => d.recipeId);
   const openIdx = days.map((d, i) => (d.locked && d.recipeId && recipes.has(d.recipeId) ? -1 : i)).filter((i) => i >= 0);
   const pool = state.recipes.filter((r) => eligible(r, state.settings)).map((r) => r.id);
+  const prefer = new Set(state.settings.prefer || []);
+  const bonus = (id) => (prefer.size && prefer.has(proteinOf(recipes.get(id))) ? PREFER_BONUS : 0);
+  const easyPool = pool.filter((id) => isEasy(recipes.get(id)));
+  const lockedEasy = locked.filter((id) => isEasy(recipes.get(id))).length;
+  const easyNeeded = easyPool.length ? Math.min(openIdx.length, Math.max(0, (Number(state.settings.easyNights) || 0) - lockedEasy)) : 0;
 
   if (!pool.length) return { error: 'No recipes match your diet and dislikes. Loosen them in Settings, or add a recipe.' };
   if (!openIdx.length) return { error: 'Every day is locked. Unlock a day to let auto-plan fill it.' };
@@ -43,13 +68,14 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
     const chosen = [...locked];
     let base = basketTotal(state, chosen, ings, recipes);
     for (let s = 0; s < openIdx.length; s++) {
-      let cands = pool.filter((id) => !chosen.includes(id));
-      if (!cands.length) cands = pool; // fewer recipes than days: allow repeats
+      const from = s < easyNeeded ? easyPool : pool; // easy nights first
+      let cands = from.filter((id) => !chosen.includes(id));
+      if (!cands.length) cands = from; // fewer recipes than days: allow repeats
       let best = null;
       let bestScore = Infinity;
       for (const id of cands) {
         const t = basketTotal(state, [...chosen, id], ings, recipes);
-        const score = (t - base) * (1 + Math.random() * noise) + Math.random() * 0.01;
+        const score = (t - base) * (1 + Math.random() * noise) - bonus(id) + Math.random() * 0.01;
         if (score < bestScore) { bestScore = score; best = { id, t }; }
       }
       chosen.push(best.id);
@@ -57,14 +83,16 @@ export function autoPlan(state, { passes = 250, keep = 8 } = {}) {
     }
     const picked = chosen.slice(locked.length);
     const key = [...picked].sort().join('|');
-    if (!seen.has(key)) seen.set(key, { picked, total: base });
+    const rank = base - picked.reduce((n, id) => n + bonus(id), 0);
+    if (!seen.has(key)) seen.set(key, { picked, total: base, rank });
   }
 
-  const results = [...seen.values()].sort((a, b) => a.total - b.total);
+  const results = [...seen.values()].sort((a, b) => a.rank - b.rank);
   const fits = results.filter((r) => r.total <= budget + 1e-9);
   // Pick from the cheaper part of what fits, so the budget leaves room for variety.
   const shortlist = fits.slice(0, Math.max(keep, Math.ceil(fits.length * 0.4)));
-  const choice = fits.length ? shortlist[Math.floor(Math.random() * shortlist.length)] : results[0];
+  const cheapest = [...results].sort((a, b) => a.total - b.total)[0];
+  const choice = fits.length ? shortlist[Math.floor(Math.random() * shortlist.length)] : cheapest;
 
   const assignment = days.map((d) => ({ ...d }));
   const order = shuffle([...choice.picked]);
