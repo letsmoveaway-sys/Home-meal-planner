@@ -2022,6 +2022,45 @@
    "eachWeight": 40
   },
   {
+   "id": "chicken-mince",
+   "name": "Chicken breast mince",
+   "unit": "g",
+   "aisle": "Meat & fish",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 500,
+     "price": 2.99
+    },
+    "morrisons": {
+     "size": 500,
+     "price": 3.59
+    },
+    "tesco": {
+     "size": 500,
+     "price": 3.4
+    },
+    "sainsburys": {
+     "size": 500,
+     "price": 3.44
+    },
+    "asda": {
+     "size": 500,
+     "price": 3.24
+    },
+    "aldi": {
+     "size": 500,
+     "price": 2.94
+    }
+   },
+   "aliases": [
+    "chicken mince",
+    "minced chicken",
+    "ground chicken",
+    "turkey mince"
+   ]
+  },
+  {
    "id": "peanut-butter",
    "name": "Smooth peanut butter",
    "unit": "g",
@@ -2329,6 +2368,123 @@
     "cornflour",
     "cornstarch",
     "corn flour"
+   ]
+  },
+  {
+   "id": "five-spice",
+   "name": "Chinese five spice",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 40,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 40,
+     "price": 0.99
+    },
+    "tesco": {
+     "size": 40,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 40,
+     "price": 0.99
+    },
+    "asda": {
+     "size": 40,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 40,
+     "price": 0.89
+    }
+   },
+   "aliases": [
+    "five spice",
+    "chinese five spice",
+    "chinese five-spice",
+    "5 spice"
+   ]
+  },
+  {
+   "id": "vinegar",
+   "name": "Rice or white wine vinegar",
+   "unit": "ml",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 350,
+     "price": 0.99
+    },
+    "morrisons": {
+     "size": 350,
+     "price": 1.09
+    },
+    "tesco": {
+     "size": 350,
+     "price": 1.1
+    },
+    "sainsburys": {
+     "size": 350,
+     "price": 1.19
+    },
+    "asda": {
+     "size": 350,
+     "price": 1.04
+    },
+    "aldi": {
+     "size": 350,
+     "price": 0.99
+    }
+   },
+   "aliases": [
+    "rice wine vinegar",
+    "rice vinegar",
+    "white wine vinegar",
+    "vinegar",
+    "cider vinegar"
+   ]
+  },
+  {
+   "id": "sesame-seeds",
+   "name": "Sesame seeds",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 100,
+     "price": 0.84
+    },
+    "morrisons": {
+     "size": 100,
+     "price": 1.04
+    },
+    "tesco": {
+     "size": 100,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 100,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 100,
+     "price": 0.99
+    },
+    "aldi": {
+     "size": 100,
+     "price": 0.84
+    }
+   },
+   "aliases": [
+    "sesame seeds",
+    "black and white sesame seeds",
+    "white sesame seeds"
    ]
   },
   {
