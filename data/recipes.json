@@ -2111,6 +2111,84 @@
    "sourceName": "Food In 5 | Bill"
   },
   {
+   "id": "sesame-chicken-mince",
+   "name": "Sesame chicken mince with sticky green beans",
+   "servings": 4,
+   "minutes": 25,
+   "tags": [
+    "dairy-free",
+    "easy"
+   ],
+   "kcal": 610,
+   "protein": 38,
+   "ingredients": [
+    {
+     "id": "chicken-mince",
+     "qty": 500
+    },
+    {
+     "id": "five-spice",
+     "qty": 2.5
+    },
+    {
+     "id": "garlic",
+     "qty": 0.2
+    },
+    {
+     "id": "onion",
+     "qty": 75
+    },
+    {
+     "id": "spring-onions",
+     "qty": 1
+    },
+    {
+     "id": "chilli-powder",
+     "qty": 1
+    },
+    {
+     "id": "sesame-oil",
+     "qty": 30
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 30
+    },
+    {
+     "id": "vinegar",
+     "qty": 30
+    },
+    {
+     "id": "honey",
+     "qty": 60
+    },
+    {
+     "id": "green-beans",
+     "qty": 400
+    },
+    {
+     "id": "sesame-seeds",
+     "qty": 10
+    },
+    {
+     "id": "rice",
+     "qty": 275
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    }
+   ],
+   "method": [
+    "Cook the rice as the packet says and keep it warm.",
+    "Heat the oil in a large frying pan or wok. Fry the chicken mince with the chopped red onion, garlic and five spice, breaking it up, until browned.",
+    "Stir in the sesame oil, soy sauce, vinegar, 2 tbsp of the honey, most of the sliced spring onion and the chillies (3 small fresh ones, or a pinch of flakes). Cook until sticky and caramelised, then tip into a bowl.",
+    "In the same pan, char the chopped green beans on a high heat for 4 to 5 minutes, then toss with the last tbsp of honey and the sesame seeds until sticky.",
+    "Serve the chicken and beans over the rice with the rest of the spring onion and a splash of soy sauce."
+   ],
+   "sourceName": "Food In 5 | Bill"
+  },
+  {
    "id": "cheesy-bean-jackets",
    "name": "Jacket potatoes with cheesy beans",
    "servings": 4,

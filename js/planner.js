@@ -20,7 +20,7 @@ export function eligible(recipe, settings) {
 
 // What a recipe is mainly built on, from its ingredients.
 export const PROTEINS = [
-  ['chicken', 'Chicken', ['chicken-thigh', 'chicken-breast', 'whole-chicken']],
+  ['chicken', 'Chicken', ['chicken-thigh', 'chicken-breast', 'whole-chicken', 'chicken-mince']],
   ['fish', 'Salmon & fish', ['salmon', 'white-fish', 'tuna', 'fish-fingers']],
   ['beef', 'Beef', ['beef-mince']],
   ['pork', 'Pork', ['pork-sausages', 'bacon', 'pork-mince']],

@@ -49,7 +49,7 @@ const M = {
   garlic: { cloves: 10 }, // stored in bulbs
   'salt-pepper': { taste: true },
   // spoons (grams per teaspoon)
-  'tomato-puree': { tsp: 5 }, 'peanut-butter': { tsp: 5 }, honey: { tsp: 7 }, flour: { tsp: 3 }, cornflour: { tsp: 3 },
+  'tomato-puree': { tsp: 5 }, 'peanut-butter': { tsp: 5 }, 'five-spice': { tsp: 2.5 }, 'sesame-seeds': { tsp: 3 }, honey: { tsp: 7 }, flour: { tsp: 3 }, cornflour: { tsp: 3 },
   butter: { tsp: 5, upTo: 45 }, ginger: { tsp: 5 }, 'thai-curry-paste': { tsp: 5 },
   'curry-powder': { tsp: 2.5 }, paprika: { tsp: 2.5 }, cumin: { tsp: 2 }, 'chilli-powder': { tsp: 2.5 },
   'garlic-powder': { tsp: 3 }, 'mixed-herbs': { tsp: 1 }, gravy: { tsp: 4 }, parmesan: { tsp: 2, upTo: 20 },

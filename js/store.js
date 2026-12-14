@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 7;
+export const SCHEMA = 8;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -221,6 +221,10 @@ function migrate(s, seed) {
     const newThigh = seed.ingredients.find((i) => i.id === 'chicken-thigh');
     const paidFor = (s.priceLog || []).some((l) => l.id === 'chicken-thigh' || l.ingredientId === 'chicken-thigh');
     if (thigh && newThigh && !paidFor && Object.values(thigh.packs || {}).every((p) => +p.size === 1000)) thigh.packs = newThigh.packs;
+  }
+  if ((s.schema || 1) < 8) {
+    // v8: sesame chicken mince (chicken mince, five spice, vinegar, sesame seeds).
+    addNewSeed(s, seed);
   }
   s.schema = SCHEMA;
   return s;
