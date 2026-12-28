@@ -1677,6 +1677,7 @@
     "thai green curry paste",
     "red curry paste",
     "green curry paste",
+    "yellow curry paste",
     "curry paste"
    ]
   },
@@ -2058,6 +2059,123 @@
     "minced chicken",
     "ground chicken",
     "turkey mince"
+   ]
+  },
+  {
+   "id": "shallots",
+   "name": "Shallots",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 400,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 400,
+     "price": 0.99
+    },
+    "tesco": {
+     "size": 400,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 400,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 400,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 400,
+     "price": 0.89
+    }
+   },
+   "aliases": [
+    "shallot",
+    "shallots",
+    "banana shallots",
+    "echalion shallots"
+   ],
+   "eachWeight": 30
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass stalks",
+   "unit": "each",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 3,
+     "price": 0.84
+    },
+    "morrisons": {
+     "size": 3,
+     "price": 0.94
+    },
+    "tesco": {
+     "size": 3,
+     "price": 0.95
+    },
+    "sainsburys": {
+     "size": 3,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 3,
+     "price": 0.89
+    },
+    "aldi": {
+     "size": 3,
+     "price": 0.84
+    }
+   },
+   "aliases": [
+    "lemongrass",
+    "lemon grass",
+    "lemongrass stalks",
+    "lemongrass stalk",
+    "lemongrass stalks"
+   ]
+  },
+  {
+   "id": "lemongrass-paste",
+   "name": "Lemongrass paste",
+   "unit": "g",
+   "aisle": "World foods",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 95,
+     "price": 1.09
+    },
+    "morrisons": {
+     "size": 95,
+     "price": 1.29
+    },
+    "tesco": {
+     "size": 95,
+     "price": 1.25
+    },
+    "sainsburys": {
+     "size": 95,
+     "price": 1.29
+    },
+    "asda": {
+     "size": 95,
+     "price": 1.14
+    },
+    "aldi": {
+     "size": 95,
+     "price": 1.09
+    }
+   },
+   "aliases": [
+    "lemongrass paste",
+    "lemon grass paste"
    ]
   },
   {
@@ -2485,6 +2603,47 @@
     "sesame seeds",
     "black and white sesame seeds",
     "white sesame seeds"
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar (brown or white)",
+   "unit": "g",
+   "aisle": "Pantry",
+   "staple": true,
+   "packs": {
+    "lidl": {
+     "size": 1000,
+     "price": 0.99
+    },
+    "morrisons": {
+     "size": 1000,
+     "price": 1.14
+    },
+    "tesco": {
+     "size": 1000,
+     "price": 1.15
+    },
+    "sainsburys": {
+     "size": 1000,
+     "price": 1.19
+    },
+    "asda": {
+     "size": 1000,
+     "price": 1.09
+    },
+    "aldi": {
+     "size": 1000,
+     "price": 0.99
+    }
+   },
+   "aliases": [
+    "sugar",
+    "brown sugar",
+    "caster sugar",
+    "light brown sugar",
+    "soft brown sugar",
+    "granulated sugar"
    ]
   },
   {
