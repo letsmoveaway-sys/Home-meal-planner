@@ -2189,6 +2189,87 @@
    "sourceName": "Food In 5 | Bill"
   },
   {
+   "id": "lemongrass-broth-bowls",
+   "name": "Lemongrass broth bowls with yellow curry chicken",
+   "servings": 4,
+   "minutes": 40,
+   "tags": [
+    "dairy-free"
+   ],
+   "kcal": 640,
+   "protein": 42,
+   "ingredients": [
+    {
+     "id": "onion",
+     "qty": 150
+    },
+    {
+     "id": "ginger",
+     "qty": 10
+    },
+    {
+     "id": "lemongrass-paste",
+     "qty": 30
+    },
+    {
+     "id": "stock-cube",
+     "qty": 2
+    },
+    {
+     "id": "coconut-milk",
+     "qty": 400
+    },
+    {
+     "id": "sugar",
+     "qty": 35
+    },
+    {
+     "id": "soy-sauce",
+     "qty": 30
+    },
+    {
+     "id": "lemon",
+     "qty": 0.5
+    },
+    {
+     "id": "chicken-breast",
+     "qty": 650
+    },
+    {
+     "id": "thai-curry-paste",
+     "qty": 15
+    },
+    {
+     "id": "garlic-powder",
+     "qty": 3
+    },
+    {
+     "id": "salt-pepper",
+     "qty": 2
+    },
+    {
+     "id": "oil",
+     "qty": 15
+    },
+    {
+     "id": "rice",
+     "qty": 300
+    }
+   ],
+   "method": [
+    "Cook the rice as the packet says.",
+    "Roughly chop the onion (or 2 shallots) into big pieces and put them in a pan with the ginger and lemongrass (2 tbsp paste, or 2 stalks bashed and cut in chunks).",
+    "Add 720ml of stock made with the stock cubes and the coconut milk. Simmer gently for 20 to 30 minutes, then lift out the big pieces of onion and lemongrass.",
+    "Stir in the soy sauce, brown sugar and lime (or lemon) juice. Taste and add more soy or lime if it needs it.",
+    "Meanwhile coat the chicken in the curry paste (yellow, or red), garlic granules, salt and oil. Air fry at 200C for about 12 minutes, or fry in a pan, until cooked through. Cut into bite-sized pieces.",
+    "Put rice in each bowl, top with the chicken and pour over the broth. Add chilli crisp or crispy onions if you like."
+   ],
+   "source": "https://pinchofyum.com/lemongrass-broth-bowls-with-yellow-curry-chicken",
+   "sourceName": "Pinch of Yum",
+   "rating": 5.0,
+   "ratingCount": 49
+  },
+  {
    "id": "cheesy-bean-jackets",
    "name": "Jacket potatoes with cheesy beans",
    "servings": 4,

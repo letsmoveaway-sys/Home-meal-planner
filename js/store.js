@@ -9,7 +9,7 @@
 import { clone, now } from './util.js';
 
 const KEY = 'hmp:v1';
-export const SCHEMA = 8;
+export const SCHEMA = 9;
 
 export const DEFAULT_SETTINGS = {
   budget: 45,
@@ -224,6 +224,10 @@ function migrate(s, seed) {
   }
   if ((s.schema || 1) < 8) {
     // v8: sesame chicken mince (chicken mince, five spice, vinegar, sesame seeds).
+    addNewSeed(s, seed);
+  }
+  if ((s.schema || 1) < 9) {
+    // v9: lemongrass broth bowls (lemongrass paste, sugar).
     addNewSeed(s, seed);
   }
   s.schema = SCHEMA;
