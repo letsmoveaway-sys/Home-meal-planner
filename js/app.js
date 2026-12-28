@@ -338,6 +338,17 @@ function viewRecipes() {
     </li>`).join('') || '<p class="muted">No recipes match.</p>'}</ul>`;
 }
 
+// "or Onions 1 medium (150g)  [Use this]" under an ingredient with options.
+function altHtml(r, n, alts, k) {
+  if (!alts?.length) return '';
+  return alts.map((a, j) => {
+    const ing = state.ingredients.find((i) => i.id === a.id);
+    if (!ing) return '';
+    const f = friendlyQty(ing, a.qty * k, packFor(ing, state.settings.store)?.size);
+    return `<br><span class="small muted">or ${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))} ${esc(f.main)}${f.extra ? ` (${esc(f.extra)})` : ''}</span> <button class="btn sm" data-act="use-alt" data-id="${esc(r.id)}" data-n="${n}" data-j="${j}">Use this</button>`;
+  }).join('');
+}
+
 function viewRecipe(id) {
   const r = recipeMap(state).get(id);
   if (!r) return `<a class="back" href="#recipes">‹ Recipes</a><p>Recipe not found.</p>`;
@@ -345,7 +356,7 @@ function viewRecipe(id) {
   const k = scaleFor(r, state.settings.household);
   const batch = isBatch(r);
   const inFreezer = (state.freezer || []).filter((f) => f.recipeId === r.id).length;
-  const rows = r.ingredients.map(({ id: iid, qty }) => {
+  const rows = r.ingredients.map(({ id: iid, qty, or: alts }, n) => {
     const ing = ings.get(iid);
     if (!ing) return `<li class="item"><span class="muted">Unknown ingredient (${esc(iid)})</span></li>`;
     const p = packFor(ing, state.settings.store);
@@ -353,7 +364,7 @@ function viewRecipe(id) {
     const fresh = (batch && (r.fresh || []).includes(iid) ? ' <span class="tag">per dinner, cook fresh</span>' : '')
       + ((r.leftover || []).includes(iid) ? ' <span class="tag easy">or leftover roast chicken</span>' : '');
     const f = friendlyQty(ing, qty * k, p?.size);
-    return `<li class="item"><span class="grow"><span class="name">${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> <span>${esc(f.main)}</span>${f.extra ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}</span><span class="small muted">${cost}</span></li>`;
+    return `<li class="item"><span class="grow"><span class="name">${esc(ing.name.replace(/\s*\([^)]*\)\s*$/, ''))}</span> <span>${esc(f.main)}</span>${f.extra ? ` <span class="muted">(${esc(f.extra)})</span>` : ''}${ing.staple ? ' <span class="tag">pantry</span>' : ''}${fresh}${altHtml(r, n, alts, k)}</span><span class="small muted">${cost}</span></li>`;
   }).join('');
   return `
   <a class="back" href="#recipes">‹ Recipes</a>
@@ -687,6 +698,17 @@ const actions = {
     persist(); closeSheet(); render(); toast('Offer saved');
   },
   'offer-delete': (el) => { state.offers.splice(+el.dataset.n, 1); persist(); closeSheet(); render(); },
+  // Swap an ingredient for one of its options; the shopping list follows.
+  'use-alt': (el) => {
+    const r = state.recipes.find((x) => x.id === el.dataset.id);
+    const row = r?.ingredients[+el.dataset.n];
+    const alt = row?.or?.[+el.dataset.j];
+    if (!alt) return;
+    const name = state.ingredients.find((i) => i.id === alt.id)?.name || alt.id;
+    r.ingredients[+el.dataset.n] = { id: alt.id, qty: alt.qty, or: [{ id: row.id, qty: row.qty }, ...row.or.filter((_, j) => j !== +el.dataset.j)] };
+    r.updatedAt = now();
+    persist(); render(); toast(`Using ${name.toLowerCase()}`);
+  },
   'start-week': () => {
     const cooking = state.plan.days.filter((d) => d.recipeId && !d.freezer && isBatch(recipeMap(state).get(d.recipeId))).length;
     if (!confirm(`Start next week? The plan and shopping ticks are cleared${cooking ? `, and ${cooking} batch-cooked dinner${cooking === 1 ? ' goes' : 's go'} in the freezer for next week` : ''}.`)) return;
@@ -917,7 +939,7 @@ function saveRecipe() {
   // Create any new ingredients first, with a price for this supermarket if given.
   const store = state.settings.store;
   const ingredients = rows.map((x) => {
-    if (x.id !== NEW_ING) return { id: x.id, qty: parseFloat(x.qty) };
+    if (x.id !== NEW_ING) return { id: x.id, qty: parseFloat(x.qty), ...(x.or?.length ? { or: x.or } : {}) };
     const size = parseFloat(x.newSize);
     const price = parseFloat(x.newPrice);
     const name = x.newName.trim();

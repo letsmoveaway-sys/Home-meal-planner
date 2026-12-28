@@ -2200,16 +2200,28 @@
    "protein": 42,
    "ingredients": [
     {
-     "id": "onion",
-     "qty": 150
+     "id": "shallots",
+     "qty": 60,
+     "or": [
+      {
+       "id": "onion",
+       "qty": 150
+      }
+     ]
     },
     {
      "id": "ginger",
      "qty": 10
     },
     {
-     "id": "lemongrass-paste",
-     "qty": 30
+     "id": "lemongrass",
+     "qty": 2,
+     "or": [
+      {
+       "id": "lemongrass-paste",
+       "qty": 30
+      }
+     ]
     },
     {
      "id": "stock-cube",
@@ -2258,8 +2270,8 @@
    ],
    "method": [
     "Cook the rice as the packet says.",
-    "Roughly chop the onion (or 2 shallots) into big pieces and put them in a pan with the ginger and lemongrass (2 tbsp paste, or 2 stalks bashed and cut in chunks).",
-    "Add 720ml of stock made with the stock cubes and the coconut milk. Simmer gently for 20 to 30 minutes, then lift out the big pieces of onion and lemongrass.",
+    "Roughly chop the shallots (or onion) into big pieces and put them in a pan with the ginger and the lemongrass: bash the stalks and cut them into chunks, or use 2 tbsp of paste.",
+    "Add 720ml of stock made with the stock cubes and the coconut milk. Simmer gently for 20 to 30 minutes, then lift out the big pieces of shallot and lemongrass (paste just stays in).",
     "Stir in the soy sauce, brown sugar and lime (or lemon) juice. Taste and add more soy or lime if it needs it.",
     "Meanwhile coat the chicken in the curry paste (yellow, or red), garlic granules, salt and oil. Air fry at 200C for about 12 minutes, or fry in a pan, until cooked through. Cut into bite-sized pieces.",
     "Put rice in each bowl, top with the chicken and pour over the broth. Add chilli crisp or crispy onions if you like."

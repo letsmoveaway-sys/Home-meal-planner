@@ -213,3 +213,12 @@ test('multi-buy offers lower the total when they help', async () => {
   // Not at Lidl
   assert.equal(basket({ ...s, settings: { ...s.settings, store: 'lidl' } }, keys).offers.length, 0);
 });
+
+test('ingredient options are listed and the default is what gets bought', () => {
+  const r = recipes.recipes.find((x) => x.id === 'lemongrass-broth-bowls');
+  const ids = new Set(prices.ingredients.map((i) => i.id));
+  for (const x of r.ingredients) for (const a of x.or || []) assert.ok(ids.has(a.id), a.id);
+  assert.deepEqual(r.ingredients.filter((x) => x.or).map((x) => [x.id, x.or[0].id]), [['shallots', 'onion'], ['lemongrass', 'lemongrass-paste']]);
+  const b = basket(fresh(), ['lemongrass-broth-bowls']);
+  assert.ok(b.items.some((x) => x.ing.id === 'shallots') && !b.items.some((x) => x.ing.id === 'onion'));
+});

@@ -14,6 +14,8 @@ const M = {
   leek: { per: 250, one: 'medium', many: 'medium' },
   'puff-pastry': { per: 320, one: 'sheet', many: 'sheets' },
   'stir-fry-sauce': { per: 120, one: 'pouch', many: 'pouches' },
+  shallots: { per: 30, one: '', many: '' },
+  lemongrass: { one: 'stalk', many: 'stalks' },
   celery: { per: 40, one: 'stick', many: 'sticks' },
   'chicken-thigh': { per: 100, one: '', many: '', about: true },
   'chicken-breast': { per: 150, one: '', many: '', about: true },

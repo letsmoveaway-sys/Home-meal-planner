@@ -2062,6 +2062,86 @@
    ]
   },
   {
+   "id": "shallots",
+   "name": "Shallots",
+   "unit": "g",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 400,
+     "price": 0.89
+    },
+    "morrisons": {
+     "size": 400,
+     "price": 0.99
+    },
+    "tesco": {
+     "size": 400,
+     "price": 1.0
+    },
+    "sainsburys": {
+     "size": 400,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 400,
+     "price": 0.94
+    },
+    "aldi": {
+     "size": 400,
+     "price": 0.89
+    }
+   },
+   "aliases": [
+    "shallot",
+    "shallots",
+    "banana shallots",
+    "echalion shallots"
+   ],
+   "eachWeight": 30
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass stalks",
+   "unit": "each",
+   "aisle": "Fruit & veg",
+   "staple": false,
+   "packs": {
+    "lidl": {
+     "size": 3,
+     "price": 0.84
+    },
+    "morrisons": {
+     "size": 3,
+     "price": 0.94
+    },
+    "tesco": {
+     "size": 3,
+     "price": 0.95
+    },
+    "sainsburys": {
+     "size": 3,
+     "price": 1.04
+    },
+    "asda": {
+     "size": 3,
+     "price": 0.89
+    },
+    "aldi": {
+     "size": 3,
+     "price": 0.84
+    }
+   },
+   "aliases": [
+    "lemongrass",
+    "lemon grass",
+    "lemongrass stalks",
+    "lemongrass stalk",
+    "lemongrass stalks"
+   ]
+  },
+  {
    "id": "lemongrass-paste",
    "name": "Lemongrass paste",
    "unit": "g",
@@ -2094,11 +2174,8 @@
     }
    },
    "aliases": [
-    "lemongrass",
-    "lemon grass",
     "lemongrass paste",
-    "lemongrass stalks",
-    "lemongrass stalk"
+    "lemon grass paste"
    ]
   },
   {

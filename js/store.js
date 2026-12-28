@@ -227,7 +227,7 @@ function migrate(s, seed) {
     addNewSeed(s, seed);
   }
   if ((s.schema || 1) < 9) {
-    // v9: lemongrass broth bowls (lemongrass paste, sugar).
+    // v9: lemongrass broth bowls (shallots or onion, lemongrass stalks or paste, sugar).
     addNewSeed(s, seed);
   }
   s.schema = SCHEMA;
